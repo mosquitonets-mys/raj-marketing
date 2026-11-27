@@ -1,14 +1,43 @@
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a class="brand" href="index.html">Raj Marketing <span>Mysore</span></a>
-    <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About</a>
-      <a href="gallery.html">Gallery</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <a class="button button--light" href="estimate.html">Get Estimate</a>
-      <a class="button button--primary rm-whatsapp" data-message="Hello Raj Marketing Mysore. I would like to enquire about mosquito nets.">WhatsApp</a>
-      <button class="menu-button" id="menuButton" aria-label="Toggle menu" aria-expanded="false">☰</button>
-    </div>
+<header class="rm-header">
+  <div class="rm-header__inner">
+    <a class="rm-brand" href="index.html" aria-label="Raj Marketing Mysore home">
+      <img class="rm-brand__logo" src="assets/images/logo.png" alt="Raj Marketing Mysore logo"
+           onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <span class="rm-brand__monogram" hidden>RM</span>
+      <span class="rm-brand__copy">
+        <span class="rm-brand__name">Raj Marketing</span>
+        <span class="rm-brand__city">MYSORE</span>
+        <span class="rm-brand__tagline">Mosquito Nets for Windows &amp; Doors</span>
+      </span>
+    </a>
+    <button class="rm-menu-toggle" id="rmMenuToggle" type="button"
+            aria-label="Open navigation menu" aria-expanded="false" aria-controls="rmDrawer">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
+
+<div class="rm-menu-backdrop" id="rmMenuBackdrop" hidden></div>
+<aside class="rm-drawer" id="rmDrawer" aria-hidden="true" aria-label="Main navigation">
+  <div class="rm-drawer__profile">
+    <div class="rm-drawer__avatar">RM</div>
+    <div><strong>Raj Marketing Mysore</strong><small>Home &amp; business mosquito-net solutions</small></div>
+    <button class="rm-drawer__close" id="rmMenuClose" type="button" aria-label="Close menu">×</button>
+  </div>
+  <nav class="rm-drawer__nav">
+    <a href="index.html"><span class="rm-nav-icon">⌂</span> Home</a>
+    <a href="products.html"><span class="rm-nav-icon">▦</span> Products</a>
+    <a href="estimate.html"><span class="rm-nav-icon">▤</span> Get Estimate</a>
+    <a href="book-measurement.html"><span class="rm-nav-icon">⌖</span> Book Measurement</a>
+    <a href="buy.html"><span class="rm-nav-icon">＋</span> Request to Buy</a>
+    <a href="payment.html"><span class="rm-nav-icon">₹</span> Make Payment</a>
+    <a href="track-order.html"><span class="rm-nav-icon">◎</span> Track Order</a>
+    <a href="my-orders.html"><span class="rm-nav-icon">▣</span> My Orders</a>
+    <a href="dealer/login.html"><span class="rm-nav-icon">♙</span> Dealer Login</a>
+    <a href="contact.html"><span class="rm-nav-icon">☏</span> Contact Us</a>
+  </nav>
+  <div class="rm-drawer__bottom">
+    <a class="rm-drawer__whatsapp rm-whatsapp" data-message="Hello Raj Marketing Mysore. I need help with mosquito nets.">Chat on WhatsApp</a>
+    <small>Serving Mysore and nearby areas</small>
+  </div>
+</aside>
