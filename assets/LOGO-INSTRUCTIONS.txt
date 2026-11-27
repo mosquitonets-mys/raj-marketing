@@ -1,0 +1,1 @@
+Place your actual brand logo at assets/images/logo.png (transparent PNG recommended). Until then, the header shows an RM monogram fallback. logo-placeholder.svg is only a placeholder.
