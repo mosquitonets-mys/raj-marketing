@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payment | Raj Marketing Mysore</title><link rel="stylesheet" href="assets/css/main.css"><link rel="stylesheet" href="assets/css/header-footer.css"><script defer src="assets/js/config.js"></script><script defer src="assets/js/header-footer.js"></script><script defer src="https://checkout.razorpay.com/v1/checkout.js"></script><script defer src="assets/js/razorpay-checkout.js"></script></head>
+<body><div id="siteHeader"></div><main><section class="page-hero"><div class="container"><p class="eyebrow">Secure payment</p><h1>Pay an approved amount.</h1><p class="lead">Use this page only after Raj Marketing Mysore has confirmed your quotation or order amount.</p></div></section>
+<section class="section"><div class="container"><form class="form-card" id="payForm"><div class="form-grid">
+<div class="field"><label for="payName">Customer name</label><input id="payName" required></div>
+<div class="field"><label for="payMobile">Mobile number</label><input id="payMobile" maxlength="10" inputmode="numeric" required></div>
+<div class="field"><label for="payEmail">Email (optional)</label><input id="payEmail" type="email"></div>
+<div class="field"><label for="payAmount">Approved amount (₹)</label><input id="payAmount" type="number" min="1" step=".01" required></div>
+</div><p class="notice">Enter only the amount shown on your approved quotation or payment request. Do not pay an unconfirmed estimate.</p><button class="button button--primary">Continue to Razorpay</button><p id="paymentStatus" class="status-message" role="status"></p></form></div></section></main><div id="siteFooter"></div>
+<script>
+document.getElementById("payForm").addEventListener("submit",async e=>{
+ e.preventDefault();const amount=Number(document.getElementById("payAmount").value),phone=document.getElementById("payMobile").value;
+ if(!Number.isFinite(amount)||amount<=0||!/^[6-9]\\d{9}$/.test(phone)){document.getElementById("paymentStatus").textContent="Enter a valid approved amount and 10-digit mobile number.";return;}
+ if(typeof window.startRazorpayPayment!=="function"){document.getElementById("paymentStatus").textContent="Payment integration is not configured.";return;}
+ await window.startRazorpayPayment({amountPaise:Math.round(amount*100),customerName:document.getElementById("payName").value,customerEmail:document.getElementById("payEmail").value,customerPhone:phone});
+});
+</script></body></html>
