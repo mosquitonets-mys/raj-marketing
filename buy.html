@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Request to Buy | Raj Marketing Mysore</title><link rel="stylesheet" href="assets/css/main.css"><link rel="stylesheet" href="assets/css/header-footer.css"><script defer src="assets/js/config.js"></script><script defer src="assets/js/products.js"></script><script defer src="assets/js/header-footer.js"></script></head>
+<body><div id="siteHeader"></div><main><section class="page-hero"><div class="container"><p class="eyebrow">Product order enquiry</p><h1>Request to buy.</h1><p class="lead">Mosquito nets are made to suit opening measurements. Send your details to request a confirmed quotation before payment.</p></div></section>
+<section class="section"><div class="container"><form class="form-card" id="buyRequestForm"><div class="form-grid">
+<div class="field field--full"><label for="buyProduct">Product</label><select id="buyProduct" name="product" required></select></div>
+<div class="field"><label for="buyName">Customer name</label><input id="buyName" name="name" required></div>
+<div class="field"><label for="buyMobile">Mobile number</label><input id="buyMobile" name="mobile" maxlength="10" inputmode="numeric" required></div>
+<div class="field"><label for="buyWidth">Width (inches)</label><input id="buyWidth" name="width" type="number" min="1" step=".25"></div>
+<div class="field"><label for="buyHeight">Height (inches)</label><input id="buyHeight" name="height" type="number" min="1" step=".25"></div>
+<div class="field"><label for="buyQty">Quantity</label><input id="buyQty" name="quantity" type="number" min="1" value="1"></div>
+<div class="field field--full"><label for="buyAddress">Address / area</label><textarea id="buyAddress" name="address"></textarea></div>
+</div><p class="notice">This is an order enquiry, not a confirmed purchase. Final measurements, configuration, price, delivery and installation must be confirmed before payment.</p><button class="button button--primary">Send Order Enquiry</button><p id="buyStatus" class="status-message" role="status"></p></form></div></section></main><div id="siteFooter"></div>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const select=document.getElementById("buyProduct"), selected=new URLSearchParams(location.search).get("product");
+ (window.RM_PRODUCTS||[]).forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name;if(p.id===selected)o.selected=true;select.append(o);});
+ document.getElementById("buyRequestForm").addEventListener("submit",e=>{
+  e.preventDefault();const d=new FormData(e.currentTarget),mobile=String(d.get("mobile")||""),status=document.getElementById("buyStatus");
+  if(!/^[6-9]\\d{9}$/.test(mobile)){status.textContent="Enter a valid 10-digit Indian mobile number.";return;}
+  const product=(window.RM_PRODUCTS||[]).find(p=>p.id===d.get("product"));
+  const msg=`Order enquiry\\nProduct: ${product?.name||d.get("product")}\\nName: ${d.get("name")}\\nMobile: ${mobile}\\nWidth: ${d.get("width")||"To be measured"} inches\\nHeight: ${d.get("height")||"To be measured"} inches\\nQuantity: ${d.get("quantity")}\\nAddress: ${d.get("address")}`;
+  const n=window.RM_CONFIG?.business?.whatsapp||"";
+  if(/^\\d{10,15}$/.test(n)){window.open("https://wa.me/"+n+"?text="+encodeURIComponent(msg),"_blank","noopener");status.textContent="Order enquiry prepared in WhatsApp.";}
+  else status.textContent="Configure the business WhatsApp number in assets/js/config.js before sending.";
+ });
+});
+</script></body></html>
