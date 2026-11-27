@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function hasRole(roleName) {
+      return signedIn() && userDoc().data.role == roleName;
+    }
+    function isAdmin() { return hasRole('admin'); }
+    function isDelivery() { return hasRole('delivery'); }
+    function isDealer() { return hasRole('dealer'); }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'customer';
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /priceList/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /enquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly([
+        'name','mobile','product','message','status','createdAt','source','address'
+      ]) && request.resource.data.name is string
+      && request.resource.data.name.size() > 0
+      && request.resource.data.name.size() <= 100
+      && request.resource.data.mobile is string
+      && request.resource.data.mobile.matches('^[6-9][0-9]{9}$');
+      allow read, update, delete: if isAdmin();
+    }
+    match /orders/{id} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.customerUid == request.auth.uid)
+        || (isDealer() && resource.data.dealerUid == request.auth.uid)
+        || (isDelivery() && resource.data.deliveryUid == request.auth.uid);
+      allow create: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+    match /deliveryAssignments/{id} {
+      allow read: if isAdmin() || (isDelivery() && resource.data.deliveryUid == request.auth.uid);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isDelivery()
+        && resource.data.deliveryUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['deliveryStatus','deliveryNote','updatedAt']));
+    }
+    match /dealers/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow update, delete: if isAdmin();
+    }
+    match /customers/{id} {
+      allow read, write: if isAdmin();
+    }
+    match /payments/{id}, /expenses/{id}, /purchases/{id}, /quotations/{id} {
+      allow read, write: if isAdmin();
+    }
+    match /reviews/{id} {
+      allow read: if resource.data.approved == true;
+      allow create: if request.resource.data.approved == false;
+      allow update, delete: if isAdmin();
+    }
+    match /paymentVerifications/{id} {
+      allow read, write: if false; // backend Admin SDK only
+    }
+  }
+}
