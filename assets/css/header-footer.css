@@ -309,3 +309,104 @@ body.rm-menu-open {
     transition: none;
   }
 }
+
+
+/* Google Poppins font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+/* HEADER */
+.rm-header {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf3;
+  box-shadow: 0 3px 15px rgba(0,0,0,.06);
+  position: relative;
+  z-index: 1000;
+}
+
+.rm-header__inner {
+  max-width: 1200px;
+  min-height: 82px;
+  margin: auto;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rm-brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  gap: 2px;
+}
+
+.rm-brand__name {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(19px, 4vw, 27px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #173b69;
+  animation: rmBrandReveal 1s ease both;
+}
+
+.rm-brand__phone {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+
+.rm-brand__phone a {
+  color: #16834a;
+  text-decoration: none;
+}
+
+@keyframes rmBrandReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FOOTER */
+.rm-footer {
+  width: 100%;
+  background: #f5f6f8;
+  border-top: 1px solid #e2e5e9;
+  padding: 35px 18px;
+  text-align: center;
+}
+
+.rm-footer__inner {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.rm-footer__brand {
+  text-decoration: none;
+}
+
+.rm-footer__business-name {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(30px, 6vw, 52px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.2;
+  color: #777f8b;
+  animation: rmBrandReveal 1.2s ease both;
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .rm-brand__name,
+  .rm-footer__business-name {
+    animation: none;
+  }
+}
+
