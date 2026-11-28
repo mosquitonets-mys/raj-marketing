@@ -1,23 +1,78 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Products | Raj Marketing Mysore</title>
-<meta name="description" content="Browse mosquito-net systems for windows and doors.">
-<link rel="stylesheet" href="assets/css/main.css">
-<script defer src="assets/js/config.js"></script>
-<script defer src="assets/js/products.js"></script>
-<script defer src="assets/js/main.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Products | Raj Marketing Mysore</title>
+    <meta name="description" content="Browse mosquito-net systems for windows and doors.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- Include the new Header/Footer script FIRST -->
+    <script defer src="assets/js/header-footer.js"></script>
+    
+    <script defer src="assets/js/config.js"></script>
+    <script defer src="assets/js/products.js"></script>
+    <script defer src="assets/js/main.js"></script>
+    
+    <style>
+        /* Added basic styles for the hero section to make it look professional */
+        .page-hero {
+            background-color: #f2f6fa;
+            padding: 60px 20px;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        .page-hero .eyebrow {
+            color: #007BFF; font-weight: 600; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 15px; display: block;
+        }
+        .page-hero h1 {
+            font-size: 38px; line-height: 1.1; font-weight: 800; margin-bottom: 20px; color: #000;
+        }
+        .page-hero .lead {
+            color: #666; font-size: 16px; max-width: 600px; margin: 0 auto;
+        }
+        .section { padding: 40px 20px; max-width: 1200px; margin: 0 auto; font-family: 'Poppins', sans-serif; }
+        
+        /* Note: Ensure your products.js renders into .product-grid nicely */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+    </style>
 </head>
 <body>
-<div id="siteHeader"></div>
+    <!-- Header will be injected here -->
+    <div id="siteHeader"></div>
 
-<main><section class="page-hero"><div class="container"><p class="eyebrow">Product catalogue</p><h1>Mosquito-net solutions<br>for your home.</h1><p class="lead">Explore the available systems. Product specifications and availability are confirmed for each project.</p></div></section>
-<section class="section"><div class="container"><div class="product-grid" data-product-grid></div></div></section></main>
-<script defer src="assets/js/render-products.js"></script>
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">Product catalogue</p>
+                <h1>Mosquito-net solutions<br>for your home.</h1>
+                <p class="lead">Explore the available systems. Product specifications and availability are confirmed for each project.</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <div class="container">
+                <!-- Your JS will inject products into this div -->
+                <div class="product-grid" data-product-grid></div>
+            </div>
+        </section>
+    </main>
 
-<div id="siteFooter"></div>
+    <script defer src="assets/js/render-products.js"></script>
+
+    <!-- Footer will be injected here -->
+    <div id="siteFooter"></div>
 </body>
 </html>
