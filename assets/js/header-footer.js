@@ -18,11 +18,13 @@
     console.error("Unable to detect website base path:", error);
   }
 
-  const base = String(cfg.basePath || detectedRoot || "")
-    .replace(/\/$/, "");
+const cfg = window.RM_CONFIG || {};
 
-  const url = (path) =>
-    `${base}/${String(path).replace(/^\/+/, "")}`;
+const base = String(cfg.basePath || "/raj-marketing")
+  .replace(/\/$/, "");
+
+const url = (path) =>
+  `${base}/${String(path).replace(/^\/+/, "")}`;
 
   function resolveComponentLinks(container) {
     container.querySelectorAll("a[href]").forEach((link) => {
