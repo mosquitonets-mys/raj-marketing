@@ -26,5 +26,5 @@ window.RM_CONFIG = {
   },
   // Set to "" for domain-root hosting. For GitHub Pages project hosting,
   // set to "/raj-marketing" (no trailing slash).
-  basePath: "",
+  basePath: "/raj-marketing",
 };
