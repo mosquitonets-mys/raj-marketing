@@ -1,214 +1,186 @@
-(() => {
-  "use strict";
+// assets/js/header-footer.js
 
-  if (window.RM_HEADER_FOOTER_INITIALIZED) return;
-  window.RM_HEADER_FOOTER_INITIALIZED = true;
+// 1. Inject Custom Header & Footer CSS
+const injectStyles = () => {
+    const style = document.createElement('style');
+    style.innerHTML = `
+        /* --- HEADER STYLES --- */
+        .site-header {
+            position: sticky; top: 0; z-index: 1000;
+            background: linear-gradient(90deg, #1a1a1a, #2d2d2d, #1a1a1a);
+            padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); border-bottom: 2px solid #D4AF37;
+            font-family: 'Poppins', sans-serif;
+        }
+        .logo-container { display: flex; flex-direction: column; z-index: 1001; text-decoration: none; }
+        .brand-name {
+            font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; letter-spacing: 1px;
+            background: linear-gradient(to right, #bdc3c7, #ffffff, #bdc3c7);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0px 1px 2px rgba(255,255,255,0.1);
+        }
+        .brand-subtitle { font-size: 11px; color: #a0a0a0; letter-spacing: 2px; text-transform: uppercase; }
+        .header-nav { display: none; }
+        .header-nav a {
+            color: #ccc; text-decoration: none; font-size: 14px; margin: 0 15px; transition: color 0.3s;
+        }
+        .header-nav a:hover { color: #D4AF37; }
+        .header-cta {
+            padding: 10px 20px; border-radius: 25px; font-weight: 600; font-size: 14px; color: #000;
+            background: linear-gradient(90deg, #F9D423, #D4AF37, #F9D423); background-size: 200% auto;
+            animation: goldShine 3s linear infinite; border: none; cursor: pointer;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); transition: transform 0.2s ease;
+        }
+        .header-cta:hover { transform: scale(1.05); }
+        @keyframes goldShine { to { background-position: 200% center; } }
+        
+        .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; padding: 5px; }
+        .hamburger span { display: block; width: 25px; height: 3px; background-color: #D4AF37; transition: all 0.3s ease; }
+        .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+        
+        .mobile-menu {
+            position: fixed; top: 0; left: 100%; width: 100%; height: 100vh; background-color: #111418;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: left 0.3s ease; z-index: 1000; font-family: 'Poppins', sans-serif;
+        }
+        .mobile-menu.active { left: 0; }
+        .mobile-menu a { color: #ffffff; text-decoration: none; font-size: 24px; margin: 15px 0; transition: color 0.3s; }
+        .mobile-menu a:hover { color: #D4AF37; }
 
-  const cfg = window.RM_CONFIG || {};
-  const script = document.currentScript;
+        /* --- FOOTER STYLES --- */
+        .site-footer { background-color: #0d1117; color: #c9d1d9; padding: 60px 20px 20px 20px; font-family: 'Poppins', sans-serif; margin-top: 50px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 40px; }
+        .footer-brand-name { font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 15px; }
+        .footer-desc { font-size: 14px; color: #8b949e; line-height: 1.8; margin-bottom: 20px; max-width: 400px; }
+        .footer-col h4 { color: #fff; font-size: 16px; margin-bottom: 20px; font-weight: 600; position: relative; }
+        .footer-col h4::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 30px; height: 2px; background-color: #D4AF37; }
+        .footer-col ul { list-style: none; padding: 0; margin: 0; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: #8b949e; text-decoration: none; font-size: 14px; transition: color 0.3s ease, padding-left 0.3s ease; }
+        .footer-col ul li a:hover { color: #D4AF37; padding-left: 5px; }
+        .contact-info { display: flex; flex-direction: column; gap: 15px; }
+        .contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #8b949e; }
+        .contact-item svg { fill: #D4AF37; width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; }
+        .wa-link { display: inline-flex; align-items: center; background-color: #25D366; color: white; text-decoration: none; padding: 10px 20px; border-radius: 25px; font-weight: 600; font-size: 14px; margin-top: 15px; transition: background 0.3s; width: fit-content; }
+        .wa-link:hover { background-color: #128C7E; color: white; }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0 auto; padding-top: 20px; border-top: 1px solid #30363d; text-align: center; font-size: 13px; color: #8b949e; }
 
-  let detectedRoot = "";
+        @media (min-width: 768px) {
+            .footer-container { grid-template-columns: 2fr 1fr 1fr 1.5fr; }
+        }
+        @media (min-width: 1024px) {
+            .header-nav { display: flex; }
+            .hamburger, .mobile-menu { display: none; }
+        }
+    `;
+    document.head.appendChild(style);
+};
 
-  try {
-    if (script?.src) {
-      detectedRoot = new URL("../../", script.src)
-        .pathname.replace(/\/$/, "");
-    }
-  } catch (error) {
-    console.error("Unable to detect website base path:", error);
-  }
+// 2. Define Header HTML
+const headerHTML = `
+<header class="site-header">
+    <a href="index.html" class="logo-container">
+        <span class="brand-name">Raj Marketing</span>
+        <span class="brand-subtitle">Mysore</span>
+    </a>
+    <nav class="header-nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="index.html#calculator">Estimate</a>
+        <a href="#footer">Contact</a>
+    </nav>
+    <button class="header-cta" onclick="window.location.href='index.html#calculator'">Get Estimate</button>
+    <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+    <a href="index.html" class="menu-link">Home</a>
+    <a href="products.html" class="menu-link">Products</a>
+    <a href="index.html#calculator" class="menu-link">Estimate</a>
+    <a href="#footer" class="menu-link">Contact</a>
+</div>
+`;
 
-const cfg = window.RM_CONFIG || {};
-
-const base = String(cfg.basePath || "/raj-marketing")
-  .replace(/\/$/, "");
-
-const url = (path) =>
-  `${base}/${String(path).replace(/^\/+/, "")}`;
-
-  function resolveComponentLinks(container) {
-    container.querySelectorAll("a[href]").forEach((link) => {
-      const href = link.getAttribute("href");
-
-      if (!href) return;
-
-      if (/^(#|https?:|mailto:|tel:|javascript:)/i.test(href)) {
-        return;
-      }
-
-      link.href = url(href);
-    });
-  }
-
-  async function mount(selector, file) {
-    const target = document.querySelector(selector);
-
-    if (!target) return false;
-
-    try {
-      const response = await fetch(url(file), {
-        cache: "no-cache"
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      target.innerHTML = await response.text();
-      resolveComponentLinks(target);
-
-      return true;
-
-    } catch (error) {
-      console.error(`Unable to load ${file}:`, error);
-
-      target.innerHTML = `
-        <div class="rm-component-warning">
-          Unable to load website navigation.
-          Please refresh the page or contact Raj Marketing Mysore.
+// 3. Define Footer HTML
+const footerHTML = `
+<footer class="site-footer" id="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h2 class="footer-brand-name">Raj Marketing Mysore</h2>
+            <p class="footer-desc">Your trusted local partner for premium, made-to-measure mosquito protection systems. We provide practical, durable, and aesthetically pleasing solutions for windows and doors across Mysore and surrounding areas.</p>
         </div>
-      `;
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="index.html#calculator">Request Estimate</a></li>
+                <li><a href="#footer">Service Areas</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Products</h4>
+            <ul>
+                <li><a href="products.html">Velcro Mosquito Nets</a></li>
+                <li><a href="products.html">Aluminium Frame Nets</a></li>
+                <li><a href="products.html">Pleated Screen Doors</a></li>
+                <li><a href="products.html">Sliding Mesh Systems</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <span>123 Main Road, Mysore,<br>Karnataka 570001</span>
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    <span>+91 98765 43210</span>
+                </div>
+            </div>
+            <a href="https://wa.me/919876543210" target="_blank" class="wa-link">Chat on WhatsApp</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Raj Marketing Mysore. All rights reserved.</p>
+    </div>
+</footer>
+`;
 
-      return false;
-    }
-  }
+// 4. Inject into DOM and Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    injectStyles();
 
-  function initMenu() {
-    const toggle = document.getElementById("rmMenuToggle");
-    const drawer = document.getElementById("rmDrawer");
-    const backdrop = document.getElementById("rmMenuBackdrop");
-    const close = document.getElementById("rmMenuClose");
+    const headerContainer = document.getElementById('siteHeader');
+    const footerContainer = document.getElementById('siteFooter');
 
-    if (!toggle || !drawer || !backdrop) return;
+    if (headerContainer) headerContainer.innerHTML = headerHTML;
+    if (footerContainer) footerContainer.innerHTML = footerHTML;
 
-    let closingTimer;
+    // Set Dynamic Year
+    const yearSpan = document.getElementById('year');
+    if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-    function openMenu() {
-      clearTimeout(closingTimer);
+    // Mobile Menu Logic
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuLinks = document.querySelectorAll('.menu-link');
 
-      backdrop.hidden = false;
-      drawer.inert = false;
-
-      requestAnimationFrame(() => {
-        drawer.classList.add("is-open");
-        backdrop.classList.add("is-visible");
-      });
-
-      toggle.classList.add("is-active");
-      toggle.setAttribute("aria-expanded", "true");
-      drawer.setAttribute("aria-hidden", "false");
-      toggle.setAttribute("aria-label", "Close navigation menu");
-
-      document.body.classList.add("rm-menu-open");
-
-      close?.focus();
-    }
-
-    function closeMenu(returnFocus = true) {
-      drawer.classList.remove("is-open");
-      backdrop.classList.remove("is-visible");
-
-      toggle.classList.remove("is-active");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation menu");
-
-      drawer.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("rm-menu-open");
-
-      closingTimer = window.setTimeout(() => {
-        backdrop.hidden = true;
-        drawer.inert = true;
-      }, 280);
-
-      if (returnFocus) toggle.focus();
-    }
-
-    toggle.addEventListener("click", () => {
-      if (drawer.classList.contains("is-open")) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
-    close?.addEventListener("click", () => closeMenu());
-
-    backdrop.addEventListener("click", () => closeMenu());
-
-    document.addEventListener("keydown", (event) => {
-      if (
-        event.key === "Escape" &&
-        drawer.classList.contains("is-open")
-      ) {
-        closeMenu();
-      }
-    });
-
-    drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => closeMenu(false));
-    });
-
-    // Highlight the current page in the drawer.
-    const current = location.pathname.split("/").pop() || "index.html";
-
-    drawer.querySelectorAll("a[href]").forEach((link) => {
-      const target = new URL(link.href, location.href);
-
-      if (target.pathname.split("/").pop() === current) {
-        link.setAttribute("aria-current", "page");
-      }
-    });
-  }
-
-  function fillFooterAndWhatsApp() {
-    document.querySelectorAll("[data-rm-year]").forEach((element) => {
-      element.textContent = new Date().getFullYear();
-    });
-
-    const number = String(cfg.business?.whatsapp || "")
-      .replace(/\D/g, "");
-
-    document.querySelectorAll(".rm-whatsapp").forEach((link) => {
-      if (/^\d{10,15}$/.test(number)) {
-        const message = encodeURIComponent(
-          link.dataset.message ||
-          "Hello Raj Marketing Mysore. I need information about mosquito nets."
-        );
-
-        link.href = `https://wa.me/${number}?text=${message}`;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-
-      } else {
-        link.href = "#";
-
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-
-          alert(
-            "WhatsApp number is not configured in assets/js/config.js."
-          );
+    if (hamburger && mobileMenu) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
         });
-      }
-    });
-  }
 
-  async function initialize() {
-    const results = await Promise.all([
-      mount("#siteHeader", "components/header.html"),
-      mount("#siteFooter", "components/footer.html")
-    ]);
-
-    if (results[0]) initMenu();
-
-    fillFooterAndWhatsApp();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize, {
-      once: true
-    });
-  } else {
-    initialize();
-  }
-})();
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+    }
+});
