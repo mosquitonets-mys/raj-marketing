@@ -66,7 +66,7 @@ window.RM_PRODUCTS = [
     ],
     meshes: ["Stainless Steel Mesh", "Fibre Mesh"],
     colours: ["Ivory", "White", "Black", "Brown"],
-    image: "assets/images/product-placeholder.svg",
+    image: "assets/images/2b839955ce63314b7db386d8686e6cc3.jpg",
   },
   {
     id: "openable",
