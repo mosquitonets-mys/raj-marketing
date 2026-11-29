@@ -81,7 +81,7 @@ window.RM_PRODUCTS = [
     ],
     meshes: ["Stainless Steel Mesh", "Fibre Mesh"],
     colours: ["Ivory", "White", "Black", "Brown"],
-    image: "assets/images/product-placeholder.svg",
+    image: "assets/images/f3fefe3b91c352a112b506e6a95b8dd5.jpg",
   },
   {
     id: "single-door",
