@@ -36,7 +36,7 @@ window.RM_PRODUCTS = [
       "SS 304",
     ],
     colours: ["Ivory", "White", "Black", "Brown", "Honey Gold", "Woodgrain"],
-    image: "assets/images/product-placeholder.svg",
+    image: "assets/images/IMG_20260130_215616.jpg",
   },
   {
     id: "pleated",
