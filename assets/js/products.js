@@ -51,7 +51,7 @@ window.RM_PRODUCTS = [
     ],
     meshes: ["Pleated mesh"],
     colours: ["Ivory", "White", "Black", "Brown", "Woodgrain"],
-    image: "assets/images/product-placeholder.svg",
+    image: "assets/images/category-pleated.jpg",
   },
   {
     id: "sliding",
