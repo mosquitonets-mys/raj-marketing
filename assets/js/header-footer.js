@@ -7,39 +7,62 @@ const injectStyles = () => {
         /* --- HEADER STYLES --- */
         .site-header {
             position: sticky; top: 0; z-index: 1000;
-            background: linear-gradient(90deg, #1a1a1a, #2d2d2d, #1a1a1a);
+            background: linear-gradient(90deg, #111, #222, #111);
             padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2); border-bottom: 2px solid #D4AF37;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); border-bottom: 2px solid #D4AF37;
             font-family: 'Poppins', sans-serif;
         }
-        .logo-container { display: flex; flex-direction: column; z-index: 1001; text-decoration: none; }
+        
+        .logo-container { display: flex; align-items: center; z-index: 1001; text-decoration: none; }
+        
+        /* UPGRADED SILVER WITH GOLD SHINE ANIMATION */
         .brand-name {
-            font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; letter-spacing: 1px;
-            background: linear-gradient(to right, #bdc3c7, #ffffff, #bdc3c7);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            text-shadow: 0px 1px 2px rgba(255,255,255,0.1);
+            font-family: 'Playfair Display', serif; 
+            font-size: 24px; 
+            font-weight: 700; 
+            letter-spacing: 1px;
+            
+            /* Silver Base with Gold Shine gradient */
+            background: linear-gradient(
+                -45deg, 
+                #bdc3c7 0%, 
+                #ffffff 20%, 
+                #D4AF37 50%, 
+                #ffffff 80%, 
+                #bdc3c7 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            /* Gold Spark/Glow Effect */
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+            
+            /* Animation */
+            animation: goldShineText 4s linear infinite;
         }
-        .brand-subtitle { font-size: 11px; color: #a0a0a0; letter-spacing: 2px; text-transform: uppercase; }
-        .header-nav { display: none; }
+
+        @keyframes goldShineText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Header Navigation (Desktop) */
+        .header-nav { display: none; align-items: center; }
         .header-nav a {
-            color: #ccc; text-decoration: none; font-size: 14px; margin: 0 15px; transition: color 0.3s;
+            color: #ccc; text-decoration: none; font-size: 14px; margin-left: 25px; 
+            transition: color 0.3s; font-weight: 500;
         }
         .header-nav a:hover { color: #D4AF37; }
-        .header-cta {
-            padding: 10px 20px; border-radius: 25px; font-weight: 600; font-size: 14px; color: #000;
-            background: linear-gradient(90deg, #F9D423, #D4AF37, #F9D423); background-size: 200% auto;
-            animation: goldShine 3s linear infinite; border: none; cursor: pointer;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); transition: transform 0.2s ease;
-        }
-        .header-cta:hover { transform: scale(1.05); }
-        @keyframes goldShine { to { background-position: 200% center; } }
-        
+
+        /* Mobile Hamburger */
         .hamburger { display: flex; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; padding: 5px; }
         .hamburger span { display: block; width: 25px; height: 3px; background-color: #D4AF37; transition: all 0.3s ease; }
         .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
         .hamburger.active span:nth-child(2) { opacity: 0; }
         .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
         
+        /* Mobile Menu Overlay */
         .mobile-menu {
             position: fixed; top: 0; left: 100%; width: 100%; height: 100vh; background-color: #111418;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -49,7 +72,7 @@ const injectStyles = () => {
         .mobile-menu a { color: #ffffff; text-decoration: none; font-size: 24px; margin: 15px 0; transition: color 0.3s; }
         .mobile-menu a:hover { color: #D4AF37; }
 
-        /* --- FOOTER STYLES --- */
+        /* --- FOOTER STYLES (Unchanged) --- */
         .site-footer { background-color: #0d1117; color: #c9d1d9; padding: 60px 20px 20px 20px; font-family: 'Poppins', sans-serif; margin-top: 50px; }
         .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 40px; }
         .footer-brand-name { font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 15px; }
@@ -78,24 +101,28 @@ const injectStyles = () => {
     document.head.appendChild(style);
 };
 
-// 2. Define Header HTML
+// 2. Define Upgraded Header HTML (No CTA button, Full Name)
 const headerHTML = `
 <header class="site-header">
     <a href="index.html" class="logo-container">
-        <span class="brand-name">Raj Marketing</span>
-        <span class="brand-subtitle">Mysore</span>
+        <span class="brand-name">Raj Marketing Mysore</span>
     </a>
+    
+    <!-- Right Side: Desktop Menu only -->
     <nav class="header-nav">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
         <a href="index.html#calculator">Estimate</a>
         <a href="#footer">Contact</a>
     </nav>
-    <button class="header-cta" onclick="window.location.href='index.html#calculator'">Get Estimate</button>
+
+    <!-- Right Side: Mobile Hamburger -->
     <div class="hamburger" id="hamburger">
         <span></span><span></span><span></span>
     </div>
 </header>
+
+<!-- Mobile Menu Overlay -->
 <div class="mobile-menu" id="mobile-menu">
     <a href="index.html" class="menu-link">Home</a>
     <a href="products.html" class="menu-link">Products</a>
@@ -104,7 +131,7 @@ const headerHTML = `
 </div>
 `;
 
-// 3. Define Footer HTML
+// 3. Define Footer HTML (Unchanged)
 const footerHTML = `
 <footer class="site-footer" id="footer">
     <div class="footer-container">
