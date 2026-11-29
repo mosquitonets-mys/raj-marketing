@@ -17,7 +17,7 @@ window.RM_PRODUCTS = [
       "Fibre",
     ],
     colours: ["Ivory", "White", "Black", "Brown", "Honey Gold", "Woodgrain"],
-    image: "assets/images/product-placeholder.svg",
+    image: "assets/images/Velcro Regular.jpg",
   },
   {
     id: "aluminium",
