@@ -1,0 +1,13 @@
+(() => {
+"use strict";
+const ids=["3ZGEsB89OL8","EtxbjFQEamY","QX4Z5Wpo_LM","gJO7YtmTutQ","lmEX5Cyu-zg","HD6yKDJFx2Y","Qyi7DzDfT_g","p_DeeQe2fWc","qZrX8zE0Rlk","honISXUeb3M"];let current=0,player=null,ready=false,apiReady=false;
+const el=id=>document.getElementById(id),url=id=>`https://www.youtube.com/shorts/${id}`;
+function loading(v){if(el("rmShortsLoading"))el("rmShortsLoading").style.display=v?"grid":"none";}
+function update(){el("rmShortCounter").textContent=`Video ${current+1} of ${ids.length}`;el("rmShortTitle").textContent=`Raj Marketing Mysore Short ${current+1}`;el("rmShortYoutubeLink").href=url(ids[current]);document.querySelectorAll("#rmShortDots button").forEach((b,i)=>b.setAttribute("aria-current",String(i===current)));}
+function fallback(){loading(false);el("rmYouTubePlayer").innerHTML=`<a class="rm-shorts-fallback" href="${url(ids[current])}" target="_blank" rel="noopener">Open this YouTube Short ↗</a>`;}
+function go(n){current=(n+ids.length)%ids.length;update();loading(true);if(player&&ready){try{player.loadVideoById(ids[current]);player.mute();}catch(e){fallback();}}}
+function buildDots(){const box=el("rmShortDots");box.innerHTML=ids.map((_,i)=>`<button type="button" data-i="${i}" aria-label="Play video ${i+1}" aria-current="${i===current}">${i+1}</button>`).join("");box.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b)go(Number(b.dataset.i));});}
+function createPlayer(){if(!window.YT||!YT.Player||player)return;try{player=new YT.Player("rmYouTubePlayer",{width:"100%",height:"100%",videoId:ids[current],playerVars:{autoplay:1,controls:1,playsinline:1,rel:0,modestbranding:1},events:{onReady:e=>{ready=true;loading(false);e.target.mute();e.target.playVideo();},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING)loading(false);if(e.data===YT.PlayerState.ENDED)go(current+1);},onError:()=>{loading(false);el("rmShortTitle").textContent="This Short cannot be embedded. Open it on YouTube.";}}});}catch(e){fallback();}}
+function init(){if(!el("rmYouTubePlayer"))return;buildDots();update();el("rmShortPrev").addEventListener("click",()=>go(current-1));el("rmShortNext").addEventListener("click",()=>go(current+1));if(window.YT&&YT.Player){apiReady=true;createPlayer();return;}const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;const old=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(typeof old==="function")old();apiReady=true;createPlayer();};document.head.appendChild(s);window.setTimeout(()=>{if(!apiReady&&!player)fallback();},12000);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
