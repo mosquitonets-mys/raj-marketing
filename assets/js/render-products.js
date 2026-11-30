@@ -1,32 +1,11 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const grid = document.querySelector("[data-product-grid]");
-  if (!grid || !Array.isArray(window.RM_PRODUCTS)) return;
-  grid.innerHTML = "";
-  window.RM_PRODUCTS.forEach((product) => {
-    const card = document.createElement("article");
-    card.className = "product-card";
-    const image = document.createElement("img");
-    image.src = window.rmUrl ? window.rmUrl(product.image) : product.image;
-    image.alt = product.name;
-    image.loading = "lazy";
-    const body = document.createElement("div");
-    body.className = "product-card__body";
-    const category = document.createElement("p");
-    category.className = "eyebrow";
-    category.textContent = product.category;
-    const title = document.createElement("h3");
-    title.textContent = product.name;
-    const description = document.createElement("p");
-    description.className = "muted";
-    description.textContent = product.description;
-    const link = document.createElement("a");
-    link.className = "text-link";
-    link.href = window.rmUrl
-      ? window.rmUrl(`product.html?id=${encodeURIComponent(product.id)}`)
-      : `product.html?id=${encodeURIComponent(product.id)}`;
-    link.textContent = "View product →";
-    body.append(category, title, description, link);
-    card.append(image, body);
-    grid.append(card);
-  });
-});
+/* Replacement renderer for products.html: links to nested product detail route. */
+(() => {
+"use strict";
+const base=String(window.RM_CONFIG?.basePath||"/raj-marketing").replace(/\/$/,"");
+const asset=p=>`${base}/${String(p||"").replace(/^\/+/,"")}`;
+const detail=id=>`${base}/pages/product-details/product.html?id=${encodeURIComponent(id)}`;
+function render(){const grid=document.querySelector("[data-product-grid]");if(!grid)return;const list=Array.isArray(window.RM_PRODUCTS)?window.RM_PRODUCTS:[];
+if(!list.length){grid.innerHTML="<p>Product catalogue unavailable. Please contact Raj Marketing Mysore.</p>";return;}
+grid.innerHTML=list.map(p=>`<article class="product-card"><img src="${asset(p.image)}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${asset("assets/images/product-placeholder.svg")}'"><div class="product-card__body"><p class="eyebrow">${p.category||"Mosquito net system"}</p><h3>${p.name}</h3><p class="muted">${p.description||""}</p><a class="text-link" href="${detail(p.id)}">View product details →</a></div></article>`).join("");}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",render,{once:true});else render();
+})();
