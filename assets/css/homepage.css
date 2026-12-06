@@ -155,3 +155,43 @@
   .rm-cta h2{font-size:31px}
   .rm-contact>.container>div:last-child{text-align:left}
             }
+/* ============ TRUST BAR ============ */
+.rm-trust-bar{background:#fff;border-bottom:1px solid #e9eef4;padding:22px 0}
+.rm-trust-bar__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rm-trust-item{display:flex;align-items:center;gap:12px}
+.rm-trust-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#eef4fb;font-size:18px;flex-shrink:0}
+.rm-trust-item b{display:block;font:700 13px Poppins;color:var(--rm-navy);margin-bottom:2px}
+.rm-trust-item small{display:block;font-size:11px;color:#7c8999;line-height:1.4}
+
+/* ============ TESTIMONIALS ============ */
+.rm-testimonials{background:#f7f9fc}
+.rm-testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rm-testimonial{margin:0;padding:24px;background:#fff;border:1px solid #e6ebf2;border-radius:14px;box-shadow:0 4px 16px rgba(17,24,39,.04);transition:transform .2s, box-shadow .2s}
+.rm-testimonial:hover{transform:translateY(-4px);box-shadow:0 16px 34px #102a4a12}
+.rm-stars{color:#f2b544;font-size:16px;letter-spacing:2px;margin-bottom:12px}
+.rm-testimonial p{font-size:13px;line-height:1.8;color:#41546b;margin:0 0 16px}
+.rm-testimonial footer{display:flex;flex-direction:column;border-top:1px solid #edf1f5;padding-top:12px}
+.rm-testimonial footer b{font:700 13px Poppins;color:var(--rm-navy)}
+.rm-testimonial footer span{font-size:11px;color:#8b98a8}
+
+/* ============ FAQ ============ */
+.rm-faq{background:#fff}
+.rm-faq .faq-list{max-width:850px;margin:0 auto}
+.rm-faq .faq-item{border-bottom:1px solid #e9edf2}
+.rm-faq .faq-item summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:20px;font:700 15px Poppins;color:var(--rm-navy);align-items:flex-start}
+.rm-faq .faq-item summary::-webkit-details-marker{display:none}
+.rm-faq .faq-symbol{font-size:1.4rem;color:#1768b7;line-height:1;transition:transform .2s;flex-shrink:0}
+.rm-faq .faq-item[open] .faq-symbol{transform:rotate(45deg)}
+.rm-faq .faq-answer{padding:0 36px 20px 0;color:#626c78;font-size:13px;line-height:1.85}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .rm-trust-bar__grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .rm-testimonial-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .rm-trust-bar{padding:18px 0}
+  .rm-trust-bar__grid{grid-template-columns:1fr;gap:14px}
+  .rm-trust-icon{width:36px;height:36px;font-size:16px}
+  .rm-testimonial{padding:18px}
+}
