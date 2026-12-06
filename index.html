@@ -254,18 +254,33 @@
       </div>
       <p>Watch our YouTube Shorts to explore products, installations and mosquito-net solutions from Raj Marketing Mysore.</p>
     </div>
+
     <div class="rm-shorts-layout">
       <div class="rm-shorts-player-wrap">
+        <!-- The wrapper is what gets sized; the inner div is what YT replaces -->
         <div class="rm-shorts-player" id="rmShortsPlayer">
-          <div class="rm-shorts-loading" id="rmShortsLoading">Loading YouTube Shorts…</div>
-          <div id="rmYouTubePlayer"></div>
+          <div class="rm-shorts-loading" id="rmShortsLoading" aria-live="polite">Loading YouTube Shorts…</div>
+
+          <!-- YT.Player replaces THIS div with an iframe.
+               Give it explicit 100% width/height so the iframe isn't 0×0. -->
+          <div id="rmYouTubePlayer" style="position:absolute;inset:0;width:100%;height:100%;"></div>
+
+          <noscript>
+            <a class="rm-shorts-fallback"
+               href="https://www.youtube.com/shorts/3ZGEsB89OL8"
+               target="_blank" rel="noopener">
+              Watch our Shorts on YouTube ↗
+            </a>
+          </noscript>
         </div>
+
         <div class="rm-shorts-controls">
           <button type="button" id="rmShortPrev" aria-label="Previous video">←</button>
           <span id="rmShortCounter" aria-live="polite">Video 1 of 10</span>
           <button type="button" id="rmShortNext" aria-label="Next video">→</button>
         </div>
       </div>
+
       <div class="rm-shorts-info">
         <span class="rm-shorts-label">RAJ MARKETING MYSORE · YOUTUBE SHORTS</span>
         <h3 id="rmShortTitle">Watch our product videos</h3>
