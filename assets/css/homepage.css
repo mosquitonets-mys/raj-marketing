@@ -195,3 +195,15 @@
   .rm-trust-icon{width:36px;height:36px;font-size:16px}
   .rm-testimonial{padding:18px}
 }
+/* Ensure the player host fills the wrapper */
+#rmYouTubePlayer { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Loading overlay should be BELOW fallback / tap-to-play */
+.rm-shorts-loading { z-index: 2; }
+
+/* Fallback link must sit above everything */
+.rm-shorts-fallback { z-index: 5; position: absolute; inset: 0; display: grid; place-items: center;
+  text-align: center; padding: 24px; background: #092748; color: #fff; font-weight: 800; }
+
+/* Tap-to-play overlay */
+.rm-shorts-tap { z-index: 4; }
