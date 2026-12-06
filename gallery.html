@@ -1,23 +1,57 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>Gallery | Raj Marketing Mysore</title>
-<meta name="description" content="Mosquito-net product gallery.">
+<meta name="description" content="Mosquito-net product gallery — Velcro, aluminium frame, pleated, sliding and mesh doors from Raj Marketing Mysore.">
 <link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/header-footer.css">
 <script defer src="assets/js/config.js"></script>
 <script defer src="assets/js/products.js"></script>
 <script defer src="assets/js/main.js"></script>
-
+<script defer src="assets/js/header-footer.js"></script>
+<script defer src="assets/js/gallery.js"></script>
+<style>
+  .gallery-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .gallery-tabs button{padding:9px 16px;border-radius:999px;border:1px solid #dce2e9;background:#fff;font-size:13px;font-weight:700;cursor:pointer;color:#31516f;transition:.15s}
+  .gallery-tabs button[aria-selected="true"]{background:#1675d1;border-color:#1675d1;color:#fff}
+  .gallery-grid{margin-top:10px}
+  .gallery-grid button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden;display:block}
+  .gallery-grid img{transition:transform .3s}
+  .gallery-grid button:hover img{transform:scale(1.04)}
+  .lightbox{position:fixed;inset:0;background:#000c;display:grid;place-items:center;z-index:9999;padding:24px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .lightbox[data-open="true"]{opacity:1;pointer-events:auto}
+  .lightbox img{max-width:min(900px,92vw);max-height:86vh;border-radius:12px;box-shadow:0 20px 60px #000a}
+  .lightbox-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div id="siteHeader"></div>
 
-<main><section class="page-hero"><div class="container"><p class="eyebrow">Gallery</p><h1>Product inspiration.</h1><p class="lead">This gallery currently contains placeholders. Replace them with genuine Raj Marketing installation and product photographs.</p></div></section>
-<section class="section"><div class="container gallery-grid">
-<img src="assets/images/product-placeholder.svg" alt="Product photo placeholder"><img src="assets/images/product-placeholder.svg" alt="Product photo placeholder"><img src="assets/images/product-placeholder.svg" alt="Product photo placeholder">
-</div></section></main>
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Gallery</p>
+      <h1>Product inspiration.</h1>
+      <p class="lead">Browse mosquito-net systems from Raj Marketing Mysore. Tap any photo to view it larger.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="Filter gallery by product"></div>
+      <div class="gallery-grid" id="galleryGrid" aria-busy="true"></div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" data-open="false" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
+    <img id="lightboxImg" alt="">
+  </div>
+</main>
 
 <div id="siteFooter"></div>
 </body>
