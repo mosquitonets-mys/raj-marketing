@@ -1,78 +1,100 @@
-// Secure Razorpay flow: backend must create the order and verify the signature.
-// Never place Razorpay Key Secret in frontend JavaScript.
-async function startRazorpayPayment({ amountPaise, customerName, customerEmail, customerPhone, }) {
-  const status = document.querySelector("#paymentStatus");
-  if (status) status.textContent = "Payment service is not configured.";
-  const endpoint = window.RM_CONFIG?.payments?.createOrderEndpoint;
-  const keyId = window.RM_CONFIG?.payments?.razorpayKeyId;
-  if (!endpoint || !keyId) {
-    if (status)
-      status.textContent =
-        "Razorpay is not configured. Contact the business to arrange payment.";
-    return;
+/* Reusable Razorpay helper.
+ * Use this if you need payment on a page other than product.html.
+ * On product.html, the inline flow in product-detail.js is used instead.
+ *
+ * Requires:
+ *   window.RM_ORDER_API — base URL of backend/server.js
+ *   Razorpay checkout script loaded
+ */
+(function () {
+  "use strict";
+
+  function setStatus(text) {
+    const el = document.querySelector("#paymentStatus");
+    if (el) el.textContent = text;
   }
-  if (!Number.isInteger(amountPaise) || amountPaise < 100) {
-    if (status) status.textContent = "Invalid payment amount.";
-    return;
-  }
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        amountPaise,
-        currency: "INR",
-        customerName,
-        customerEmail,
-        customerPhone,
-      }),
-    });
-    if (!response.ok) throw new Error("Could not create payment order.");
-    const order = await response.json();
-    if (!order.id) throw new Error("Payment order ID missing.");
-    const options = {
-      key: keyId,
-      amount: order.amount,
-      currency: order.currency || "INR",
-      name: "Raj Marketing Mysore",
-      description: "Mosquito net order payment",
-      order_id: order.id,
-      prefill: {
-        name: customerName || "",
-        email: customerEmail || "",
-        contact: customerPhone || "",
-      },
-      handler: async function (result) {
-        const verifyResponse = await fetch(
-          window.RM_CONFIG.payments.verifyEndpoint,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(result),
+
+  async function startRazorpayPayment({
+    amountPaise,
+    customerName = "",
+    customerEmail = "",
+    customerPhone = "",
+    description = "Mosquito net order payment",
+    notes = {}
+  } = {}) {
+    const api = (window.RM_ORDER_API || "").replace(/\/$/, "");
+
+    if (!api) {
+      setStatus("Payment service is not configured. Please call 9483037385.");
+      return;
+    }
+    if (!Number.isInteger(amountPaise) || amountPaise < 100) {
+      setStatus("Invalid payment amount.");
+      return;
+    }
+    if (!window.Razorpay) {
+      setStatus("Razorpay checkout failed to load. Please refresh and try again.");
+      return;
+    }
+
+    setStatus("Creating secure payment…");
+
+    try {
+      const res = await fetch(`${api}/api/orders/create-payment`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amountPaise, currency: "INR", customerName, customerEmail, customerPhone, notes })
+      });
+      if (!res.ok) throw new Error("Could not create payment order.");
+      const order = await res.json();
+      if (!order.keyId || !order.razorpayOrderId) throw new Error("Payment order response incomplete.");
+
+      const checkout = new window.Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency || "INR",
+        name: "Raj Marketing Mysore",
+        description,
+        order_id: order.razorpayOrderId,
+        prefill: { name: customerName, email: customerEmail, contact: customerPhone },
+        notes: { orderReference: order.orderReference, ...notes },
+        theme: { color: "#0b2852" },
+        handler: async (result) => {
+          setStatus("Payment received. Verifying…");
+          try {
+            const vr = await fetch(`${api}/api/orders/verify-payment`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                orderReference: order.orderReference,
+                razorpay_order_id: result.razorpay_order_id,
+                razorpay_payment_id: result.razorpay_payment_id,
+                razorpay_signature: result.razorpay_signature
+              })
+            });
+            const verified = await vr.json();
+            if (!vr.ok || !verified.success) throw new Error(verified.message || "Verification failed.");
+            setStatus(`Payment verified. Order ${verified.orderNumber || ""} recorded.`);
+            return verified;
+          } catch (err) {
+            setStatus(`Verification pending. Save payment ID ${result.razorpay_payment_id}.`);
+            console.error(err);
+            throw err;
           }
-        );
-        const verified = await verifyResponse.json();
-        if (!verifyResponse.ok || !verified.verified)
-          throw new Error("Payment verification failed.");
-        if (status)
-          status.textContent =
-            "Payment verified. Your order will be updated after confirmation.";
-      },
-      theme: { color: "#0b2852" },
-    };
-    if (!window.Razorpay)
-      throw new Error("Razorpay checkout script is not loaded.");
-    const checkout = new window.Razorpay(options);
-    checkout.on("payment.failed", (event) => {
-      if (status)
-        status.textContent =
-          event.error?.description || "Payment failed. Please try again.";
-    });
-    checkout.open();
-  } catch (error) {
-    console.error(error);
-    if (status)
-      status.textContent = error.message || "Unable to start payment.";
+        },
+        modal: { ondismiss: () => setStatus("Payment window closed.") }
+      });
+
+      checkout.on("payment.failed", (event) => {
+        setStatus(event.error?.description || "Payment failed. Please try again.");
+      });
+
+      checkout.open();
+    } catch (err) {
+      console.error(err);
+      setStatus(err.message || "Unable to start payment.");
+    }
   }
-}
-window.startRazorpayPayment = startRazorpayPayment;
+
+  window.startRazorpayPayment = startRazorpayPayment;
+})();
