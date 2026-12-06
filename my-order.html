@@ -1,2 +1,71 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Orders | Raj Marketing Mysore</title><link rel="stylesheet" href="assets/css/main.css"><link rel="stylesheet" href="assets/css/header-footer.css"><script defer src="assets/js/config.js"></script><script defer src="assets/js/header-footer.js"></script></head><body><div id="siteHeader"></div><main><section class="page-hero"><div class="container"><p class="eyebrow">Customer account</p><h1>My orders.</h1><p class="lead">Customer sign-in and order history will be enabled after Firebase Authentication and customer account setup are configured.</p></div></section><section class="section"><div class="container"><div class="form-card"><h2>Customer portal coming next</h2><p class="muted">For now, use Track Order with your order ID and registered mobile number, or contact Raj Marketing Mysore.</p><a class="button button--primary" href="track-order.html">Track an order</a></div></div></section></main><div id="siteFooter"></div></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Orders | Raj Marketing Mysore</title>
+<meta name="description" content="Track your Raj Marketing Mysore mosquito-net order.">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/header-footer.css">
+<script defer src="assets/js/config.js"></script>
+<script defer src="assets/js/order-api-config.js"></script>
+<script defer src="assets/js/header-footer.js"></script>
+<script defer src="assets/js/my-order.js"></script>
+<style>
+  .order-lookup{max-width:560px}
+  .order-lookup .field{margin-bottom:14px}
+  .order-result{margin-top:26px}
+  .order-row{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #edf0f4}
+  .order-row span{color:#687383}
+  .order-row strong{text-align:right}
+  .order-status{padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;background:#eef6ff;color:#1675d1}
+  .order-status[data-status="paid"]{background:#e7f8ee;color:#16834b}
+  .order-status[data-status="cancelled"]{background:#fdecec;color:#c0392b}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="siteHeader"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Customer account</p>
+      <h1>Track your order.</h1>
+      <p class="lead">Enter your order number and the mobile number used at checkout to view your order details.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <form class="form-card order-lookup" id="lookupForm" novalidate>
+        <div class="field">
+          <label for="orderRef">Order number *</label>
+          <input id="orderRef" name="orderRef" required autocomplete="off" placeholder="e.g. RM-2026-0001">
+        </div>
+        <div class="field">
+          <label for="orderPhone">Registered mobile number *</label>
+          <input id="orderPhone" name="phone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile">
+        </div>
+        <button class="button button--primary button--full" type="submit" id="lookupBtn">Track order</button>
+        <p class="status-message" id="lookupStatus" role="status"></p>
+      </form>
+
+      <div id="orderResult" class="order-result" hidden>
+        <div class="form-card">
+          <h2 id="orderTitle">Order details</h2>
+          <div id="orderRows"></div>
+        </div>
+      </div>
+
+      <p class="muted" style="margin-top:32px">
+        Need help? <a class="text-link" href="tel:+919483037385">Call 9483037385</a>
+        or <a class="text-link" href="https://wa.me/919483037385">WhatsApp us</a>.
+      </p>
+    </div>
+  </section>
+</main>
+
+<div id="siteFooter"></div>
+</body>
+</html>
