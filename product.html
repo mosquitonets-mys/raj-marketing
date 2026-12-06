@@ -1,60 +1,137 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff"><title>Product Details & Order Booking | Raj Marketing Mysore</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff">
+<title>Product Details & Order Booking | Raj Marketing Mysore</title>
 <meta name="description" content="Choose mosquito nets, enter measurements, calculate price and book an order.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css"><link rel="stylesheet" href="assets/css/product-detail.css">
-<script defer src="assets/js/config.js"></script><script defer src="assets/js/header-footer.js"></script>
-<script defer src="assets/js/product-catalog.js"></script><script defer src="assets/js/main.js"></script><script defer src="assets/js/order-api-config.js"></script>
-</head><body>
-<div id="siteHeader"></div><main id="productRoot" class="product-page">
-<section class="page-hero product-hero"><div class="container"><p class="eyebrow">Raj Marketing Mysore · Product details</p><h1>Choose your mosquito-net system.</h1><p class="lead">Select your configuration, enter measurements and review your estimate before booking.</p></div></section>
-<section class="container product-layout">
-<div class="product-gallery"><div class="gallery-main">
-<button id="gallery-prev" type="button" class="gallery-arrow gallery-prev" aria-label="Previous image">‹</button>
-<img id="mainProductImage" src="assets/images/product-placeholder.svg" alt="Mosquito net product image">
-<button id="gallery-next" type="button" class="gallery-arrow gallery-next" aria-label="Next image">›</button><span class="gallery-count" id="galleryCount">1 / 4</span></div>
-<div class="gallery-thumbs" id="galleryThumbs"></div><div class="video-grid" id="productVideos"></div></div>
-<div class="product-information"><p class="eyebrow" id="productCategory"></p><h2 id="productName">Loading product…</h2>
-<p class="product-description" id="productDescription"></p><ul class="product-features" id="productFeatures"></ul>
-<div class="product-meta" id="productMeta"></div><a class="text-link" href="products.html">← Back to all products</a></div></section>
-<section class="container order-config-section"><div class="section-heading"><p class="eyebrow">Configure your product</p><h2>Measurements & options</h2>
-<p class="muted">Enter dimensions in inches. Widths below 24 inches are billed as 2 feet.</p></div>
-<div class="config-grid"><form class="form-card config-card" id="productConfigForm">
-<div class="field"><label for="variantSelect">Product type / price option</label><select id="variantSelect" required></select></div>
-<div class="field" id="meshField"><label for="meshSelect">Mesh selection</label><select id="meshSelect"></select></div>
-<div class="field"><label for="colourSelect">Frame colour</label><select id="colourSelect"></select></div>
-<div class="measurement-inputs"><div class="field"><label for="widthInput">Width (inches)</label><input id="widthInput" type="number" min="1" max="240" step=".25" required></div>
-<div class="field"><label for="heightInput">Height (inches)</label><input id="heightInput" type="number" min="1" max="240" step=".25" required></div></div>
-<div class="field"><label for="quantityInput">Quantity</label><input id="quantityInput" type="number" min="1" max="100" value="1" required></div>
-<p class="measurement-note">Area = width × height × quantity ÷ 144.</p>
-<button class="button button--primary button--full" type="button" id="calculateButton">Calculate price</button></form>
-<aside class="price-card" aria-live="polite"><p class="eyebrow">Your price summary</p>
-<div class="price-line"><span>Rate / sq.ft.</span><strong id="rateDisplay">Select options</strong></div>
-<div class="price-line"><span>Total area</span><strong id="areaDisplay">0.00 sq.ft.</strong></div>
-<div class="price-line"><span>Subtotal</span><strong id="subtotalDisplay">₹0.00</strong></div>
-<div class="price-line discount-line"><span>Volume discount <small id="discountPercent">(0%)</small></span><strong id="discountDisplay">− ₹0.00</strong></div>
-<div class="price-total"><span>Final product amount</span><strong id="finalPriceDisplay">₹0.00</strong></div>
-<p class="price-footnote">Transport, installation and site-specific charges are confirmed separately. Final dimensions are subject to verification.</p>
-<button class="button button--primary button--full" type="button" id="continueBooking" disabled>Continue to booking</button><p class="status-message" id="priceStatus" role="status"></p></aside></div></section>
-<section class="container booking-section" id="bookingSection" hidden><div class="section-heading"><p class="eyebrow">Order booking</p><h2>Where should we deliver?</h2><p class="muted">Your order is saved after successful Razorpay payment verification.</p></div>
-<form class="form-card booking-form" id="bookingForm"><div class="form-grid">
-<div class="field"><label for="customerName">Full name *</label><input id="customerName" name="name" autocomplete="name" required maxlength="100"></div>
-<div class="field"><label for="customerPhone">Mobile number *</label><input id="customerPhone" name="phone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required></div>
-<div class="field"><label for="customerEmail">Email address</label><input id="customerEmail" name="email" type="email" maxlength="150"></div>
-<div class="field"><label for="customerPincode">PIN code *</label><input id="customerPincode" name="pincode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required></div>
-<div class="field field--full"><label for="customerAddress">Full delivery address *</label><textarea id="customerAddress" name="address" maxlength="500" required></textarea></div>
-<div class="field"><label for="customerLandmark">Landmark</label><input id="customerLandmark" name="landmark" maxlength="150"></div>
-<div class="field"><label for="customerCity">City / Town *</label><input id="customerCity" name="city" value="Mysore" required maxlength="100"></div>
-<div class="field field--full"><label for="customerNotes">Additional instructions</label><textarea id="customerNotes" name="notes" maxlength="500"></textarea></div></div>
-<label class="terms-check"><input id="termsAccepted" type="checkbox" required> I confirm my measurements and contact details are correct. Final measurements and delivery will be confirmed by Raj Marketing Mysore.</label>
-<div class="booking-total"><span>Amount payable online</span><strong id="bookingAmount">₹0.00</strong></div>
-<button class="button button--primary button--full" id="payNowButton" type="submit">Proceed to secure payment</button>
-<p class="muted small-note">Razorpay processes payment. Do not close the page during verification.</p><p class="status-message" id="bookingStatus" role="status"></p></form></section>
-<section class="container order-success" id="orderSuccess" hidden><div class="success-card"><div class="success-mark">✓</div>
-<p class="eyebrow">Booking confirmation</p><h2>Your order is placed!</h2><p id="successMessage"></p><div class="success-details" id="successDetails"></div>
-<p class="delivery-note" id="deliveryNote"></p><a class="button button--primary" href="index.html">Back to home</a></div></section>
-</main><div id="siteFooter"></div><script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script type="module" src="assets/js/product-detail.js"></script></body></html>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/product-detail.css">
+<script defer src="assets/js/config.js"></script>
+<script defer src="assets/js/header-footer.js"></script>
+<script defer src="assets/js/product-catalog.js"></script>
+<script defer src="assets/js/main.js"></script>
+<script defer src="assets/js/order-api-config.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="siteHeader"></div>
+
+<main id="main" class="product-page" id="productRoot">
+  <section class="page-hero product-hero">
+    <div class="container">
+      <p class="eyebrow">Raj Marketing Mysore · Product details</p>
+      <h1>Choose your mosquito-net system.</h1>
+      <p class="lead">Select your configuration, enter measurements and review your estimate before booking.</p>
+    </div>
+  </section>
+
+  <noscript>
+    <div class="container">
+      <div class="notice">JavaScript is required to configure and price your mosquito net. Please enable JavaScript, or call 9483037385.</div>
+    </div>
+  </noscript>
+
+  <section class="container product-layout">
+    <div class="product-gallery">
+      <div class="gallery-main">
+        <button id="gallery-prev" type="button" class="gallery-arrow gallery-prev" aria-label="Previous image">‹</button>
+        <img id="mainProductImage" src="assets/images/product-placeholder.svg" alt="Mosquito net product image">
+        <button id="gallery-next" type="button" class="gallery-arrow gallery-next" aria-label="Next image">›</button>
+        <span class="gallery-count" id="galleryCount">1 / 4</span>
+      </div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+      <div class="video-grid" id="productVideos"></div>
+    </div>
+
+    <div class="product-information">
+      <p class="eyebrow" id="productCategory"></p>
+      <h2 id="productName">Loading product…</h2>
+      <p class="product-description" id="productDescription"></p>
+      <ul class="product-features" id="productFeatures"></ul>
+      <div class="product-meta" id="productMeta"></div>
+      <a class="text-link" href="products.html">← Back to all products</a>
+    </div>
+  </section>
+
+  <section class="container order-config-section">
+    <div class="section-heading">
+      <p class="eyebrow">Configure your product</p>
+      <h2>Measurements &amp; options</h2>
+      <p class="muted">Enter dimensions in inches. Widths below 24 inches are billed as 2 feet.</p>
+    </div>
+    <div class="config-grid">
+      <form class="form-card config-card" id="productConfigForm">
+        <div class="field"><label for="variantSelect">Product type / price option</label><select id="variantSelect" required></select></div>
+        <div class="field" id="meshField"><label for="meshSelect">Mesh selection</label><select id="meshSelect"></select></div>
+        <div class="field"><label for="colourSelect">Frame colour</label><select id="colourSelect"></select></div>
+        <div class="measurement-inputs">
+          <div class="field"><label for="widthInput">Width (inches)</label><input id="widthInput" type="number" min="1" max="240" step=".25" required></div>
+          <div class="field"><label for="heightInput">Height (inches)</label><input id="heightInput" type="number" min="1" max="240" step=".25" required></div>
+        </div>
+        <div class="field"><label for="quantityInput">Quantity</label><input id="quantityInput" type="number" min="1" max="100" value="1" required></div>
+        <p class="measurement-note">Area = width × height × quantity ÷ 144.</p>
+        <button class="button button--primary button--full" type="button" id="calculateButton">Calculate price</button>
+      </form>
+
+      <aside class="price-card" aria-live="polite">
+        <p class="eyebrow">Your price summary</p>
+        <div class="price-line"><span>Rate / sq.ft.</span><strong id="rateDisplay">Select options</strong></div>
+        <div class="price-line"><span>Total area</span><strong id="areaDisplay">0.00 sq.ft.</strong></div>
+        <div class="price-line"><span>Subtotal</span><strong id="subtotalDisplay">₹0</strong></div>
+        <div class="price-line discount-line"><span>Volume discount <small id="discountPercent">(0%)</small></span><strong id="discountDisplay">− ₹0</strong></div>
+        <div class="price-total"><span>Final product amount</span><strong id="finalPriceDisplay">₹0</strong></div>
+        <p class="price-footnote">Transport, installation and site-specific charges are confirmed separately. Final dimensions are subject to verification.</p>
+        <button class="button button--primary button--full" type="button" id="continueBooking" disabled>Continue to booking</button>
+        <p class="status-message" id="priceStatus" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container booking-section" id="bookingSection" hidden>
+    <div class="section-heading">
+      <p class="eyebrow">Order booking</p>
+      <h2>Where should we deliver?</h2>
+      <p class="muted">Your order is saved after successful Razorpay payment verification.</p>
+    </div>
+    <form class="form-card booking-form" id="bookingForm">
+      <div class="form-grid">
+        <div class="field"><label for="customerName">Full name *</label><input id="customerName" name="name" autocomplete="name" required maxlength="100"></div>
+        <div class="field"><label for="customerPhone">Mobile number *</label><input id="customerPhone" name="phone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required></div>
+        <div class="field"><label for="customerEmail">Email address</label><input id="customerEmail" name="email" type="email" maxlength="150"></div>
+        <div class="field"><label for="customerPincode">PIN code *</label><input id="customerPincode" name="pincode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required></div>
+        <div class="field field--full"><label for="customerAddress">Full delivery address *</label><textarea id="customerAddress" name="address" maxlength="500" required></textarea></div>
+        <div class="field"><label for="customerLandmark">Landmark</label><input id="customerLandmark" name="landmark" maxlength="150"></div>
+        <div class="field"><label for="customerCity">City / Town *</label><input id="customerCity" name="city" value="Mysore" required maxlength="100"></div>
+        <div class="field field--full"><label for="customerNotes">Additional instructions</label><textarea id="customerNotes" name="notes" maxlength="500"></textarea></div>
+      </div>
+      <label class="terms-check"><input id="termsAccepted" type="checkbox" required> I confirm my measurements and contact details are correct. Final measurements and delivery will be confirmed by Raj Marketing Mysore.</label>
+      <div class="booking-total"><span>Amount payable online</span><strong id="bookingAmount">₹0</strong></div>
+      <button class="button button--primary button--full" id="payNowButton" type="submit">Proceed to secure payment</button>
+      <p class="muted small-note">Razorpay processes payment. Do not close the page during verification.</p>
+      <p class="status-message" id="bookingStatus" role="status"></p>
+    </form>
+  </section>
+
+  <section class="container order-success" id="orderSuccess" hidden>
+    <div class="success-card">
+      <div class="success-mark">✓</div>
+      <p class="eyebrow">Booking confirmation</p>
+      <h2>Your order is placed!</h2>
+      <p id="successMessage"></p>
+      <div class="success-details" id="successDetails"></div>
+      <p class="delivery-note" id="deliveryNote"></p>
+      <a class="button button--primary" href="index.html">Back to home</a>
+    </div>
+  </section>
+</main>
+
+<div id="siteFooter"></div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script type="module" src="assets/js/product-detail.js"></script>
+</body>
+  </html>
