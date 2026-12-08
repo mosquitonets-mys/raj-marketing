@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Fabrics | Mosquito Screen Price Finder</title>
+<style>
+:root{--navy:#142b4a;--blue:#1f4d7a;--green:#075b35;--green2:#e8f5ed;--ink:#172333;--muted:#66758a;--line:#dce4ec;--bg:#f3f6fa;--white:#fff;--red:#9b2525}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+.topbar{background:linear-gradient(120deg,#102746,#244e77);color:#fff;padding:26px 18px}
+.wrap{max-width:1180px;margin:auto}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border:2px solid #fff;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:19px;letter-spacing:-1px}
+h1{font-size:clamp(21px,3vw,30px);margin:0 0 5px}
+.subtitle{margin:0;color:#dce8f4;font-size:13px}
+.topnote{margin-top:18px;font-size:12px;color:#e8f0f8}
+main{max-width:1180px;margin:24px auto;padding:0 16px 40px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px rgba(18,42,70,.06);padding:20px;margin-bottom:18px}
+.search-title{font-size:18px;margin:0 0 6px}
+.help{color:var(--muted);font-size:13px;margin:0 0 16px}
+.searchrow{display:grid;grid-template-columns:1fr auto;gap:10px}
+input,select,button{font:inherit}
+#searchInput{width:100%;padding:14px 15px;border:1px solid #cbd6e2;border-radius:10px;outline:none;font-size:15px}
+#searchInput:focus,select:focus{border-color:#3776b5;box-shadow:0 0 0 3px rgba(55,118,181,.13)}
+.btn{border:0;border-radius:10px;padding:0 22px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.btn:hover{background:#173c62}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+select{width:100%;padding:11px;border:1px solid #cbd6e2;border-radius:9px;background:#fff;color:var(--ink)}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.result-head h2{font-size:17px;margin:0}
+.count{font-size:12px;color:var(--muted)}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.result-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;cursor:pointer;text-align:left;transition:.15s}
+.result-card:hover{border-color:#5c88b4;transform:translateY(-1px)}
+.result-card.active{border:2px solid var(--green);background:#f7fcf8;padding:13px}
+.card-cat{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:800}
+.card-name{font-size:15px;font-weight:750;margin:6px 0}
+.card-mesh{font-size:12px;color:var(--muted)}
+.card-price{font-size:15px;font-weight:800;color:var(--green);margin-top:9px}
+.detail{display:none}
+.detail.show{display:block}
+.detail-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.detail h2{font-size:21px;margin:4px 0}
+.detail-sub{color:var(--muted);font-size:13px}
+.tag{background:#edf2f7;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.metric{background:#f6f8fb;border:1px solid var(--line);border-radius:11px;padding:13px}
+.metric label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.metric strong{font-size:19px;display:block}
+.metric.customer{background:var(--green2);border-color:#c4e3d0}
+.metric.customer strong{color:var(--green)}
+.metric.customer label{color:#356b4e}
+.price-note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #cbd6e2;border-radius:12px;grid-column:1/-1}
+.section-title{font-size:17px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f5f9;color:#33465d;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.terms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.term{padding:12px;background:#f7f9fb;border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.5}
+.term b{display:block;margin-bottom:3px;color:var(--navy)}
+.footer{font-size:12px;color:var(--muted);text-align:center;padding:15px}
+.smallprint{font-size:11px;color:var(--muted);line-height:1.6}
+@media(max-width:720px){
+ .searchrow{grid-template-columns:1fr}.btn{padding:13px}
+ .results{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}
+ .filters,.terms-grid{grid-template-columns:1fr}
+ .detail-top{display:block}.tag{display:inline-block;margin-top:10px}
+ table{font-size:12px}th,td{padding:8px 6px}
+}
+@media print{.search-panel,.results-panel,.footer{display:none}.panel{box-shadow:none;break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap">
+  <div class="brand"><div class="logo">RF</div><div>
+   <h1>ROYAL FABRICS</h1>
+   <p class="subtitle">MOSQUITO SCREEN SYSTEMS · PRODUCT PRICE FINDER</p>
+  </div></div>
+  <div class="topnote">Dealer price list dated 01 September 2026 · Customer price is calculated at 2× dealer price</div>
+ </div>
+</header>
+<main>
+ <section class="panel search-panel">
+  <h2 class="search-title">Find a product</h2>
+  <p class="help">Search by product name, category or mesh type. Example: <b>pleated</b>, <b>SS Mesh</b>, <b>roller</b>, <b>magnetic</b>.</p>
+  <div class="searchrow">
+   <input id="searchInput" type="search" placeholder="Type product name, category or mesh..." autocomplete="off">
+   <button class="btn" id="searchBtn" type="button">Search Products</button>
+  </div>
+  <div class="filters">
+   <select id="categoryFilter" aria-label="Filter by category"><option value="">All product categories</option></select>
+   <select id="meshFilter" aria-label="Filter by mesh"><option value="">All mesh categories</option></select>
+  </div>
+ </section>
+
+ <section class="panel results-panel">
+  <div class="result-head"><h2>Matching products</h2><span class="count" id="resultCount">59 products</span></div>
+  <div class="results" id="results"></div>
+ </section>
+
+ <section class="panel detail" id="detailPanel" aria-live="polite">
+  <div class="detail-top">
+   <div><div class="card-cat" id="detailCategory"></div><h2 id="detailName"></h2><div class="detail-sub" id="detailMesh"></div></div>
+   <span class="tag" id="detailMOQ"></span>
+  </div>
+  <div class="metrics">
+   <div class="metric"><label>Dealer price · without GST</label><strong id="dealerPrice"></strong></div>
+   <div class="metric"><label>Dealer amount · including GST</label><strong id="dealerWithGst"></strong></div>
+   <div class="metric customer"><label>Customer price · without GST</label><strong id="customerPrice"></strong></div>
+   <div class="metric customer"><label>Customer price · including GST</label><strong id="customerWithGst"></strong></div>
+  </div>
+  <p class="price-note" id="gstNote"></p>
+  <p class="price-note">Customer price calculation: dealer price × 2. Customer GST-inclusive amount: source GST-inclusive amount × 2. MOQ and GST rate are copied from the supplier list.</p>
+ </section>
+
+ <section class="panel">
+  <h2 class="section-title">Supplier details</h2>
+  <div class="terms-grid">
+   <div class="term"><b>Company</b>ROYAL FABRICS – MOSQUITO SCREEN SYSTEMS</div>
+   <div class="term"><b>Head Office</b>312/44, Thambu Chetty Street, Mannady, Chennai – 600001</div>
+   <div class="term"><b>Factory</b>1, Perumal Koil Street, Madhavaram, Chennai – 600060</div>
+   <div class="term"><b>Phone</b>044 – 42043734 · 8939007020</div>
+   <div class="term"><b>Email</b>royalmosquitonets@gmail.com</div>
+   <div class="term"><b>Website as printed in supplier PDF</b>www.royalmosuitonets.com</div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2 class="section-title">Terms &amp; conditions from supplier price list</h2>
+  <div class="terms-grid">
+   <div class="term"><b>1. Payment</b>50% advance to place the order; remaining payment before dispatch of materials.</div>
+   <div class="term"><b>2. Packing</b>Packing and forwarding charges are additional.</div>
+   <div class="term"><b>3. Delivery</b>Maximum 1 to 7 working days, depending on the order.</div>
+   <div class="term"><b>4. Warranty</b>One-year company warranty, excluding mesh.</div>
+   <div class="term"><b>5. Measurement</b>All measurements are accepted only in centimetres (Cms), as stated by supplier.</div>
+   <div class="term"><b>6. Coating</b>Special colour and wooden coating charges extra.</div>
+   <div class="term"><b>7. Minimum square feet</b>Minimum sqft charges apply for some products.</div>
+  </div>
+ </section>
+ <p class="smallprint">Price basis: Supplier dealer prices are shown as supplied in the Royal Fabrics price list dated 01 Sep 2026. Customer price is displayed at 2× dealer price. GST rates are unchanged. GST-inclusive source amounts are doubled as listed; rounding follows the supplier's printed amount. Confirm tax treatment and final quotation with your accountant/supplier before billing.</p>
+ <div class="footer">Royal Fabrics · Mosquito Screen Systems · Product Price Finder</div>
+</main>
+<script>
+const products = [{"category": "Window Openable", "name": "Sleek open fit", "mesh": "Black SS Mesh", "moq": "50 Sqft", "dealer": 90, "gst": "18%", "dealerWithGst": 106}, {"category": "Window Openable", "name": "Classic open fit - Eco", "mesh": "Black SS Mesh", "moq": "50 Sqft", "dealer": 102, "gst": "18%", "dealerWithGst": 120}, {"category": "Window Openable", "name": "Magnetic open fit", "mesh": "Black SS Mesh", "moq": "50 Sqft", "dealer": 180, "gst": "18%", "dealerWithGst": 212}, {"category": "Door Openable", "name": "Classic Single Door open", "mesh": "Black SS Mesh", "moq": "21 Sqft", "dealer": 178, "gst": "18%", "dealerWithGst": 210}, {"category": "Door Openable", "name": "Double / Foldable Door", "mesh": "Black SS Mesh", "moq": "24.5 Sqft", "dealer": 225, "gst": "18%", "dealerWithGst": 266}, {"category": "Door Openable", "name": "Smart Door open", "mesh": "Black SS Mesh", "moq": "21 Sqft", "dealer": 204, "gst": "18%", "dealerWithGst": 241}, {"category": "Door Openable", "name": "Smart Double / Foldable Door", "mesh": "Black SS Mesh", "moq": "24.5 Sqft", "dealer": 266, "gst": "18%", "dealerWithGst": 314}, {"category": "Door Openable", "name": "Door Box", "mesh": "Black SS Mesh", "moq": "1 Nos", "dealer": 425, "gst": "18%", "dealerWithGst": 502}, {"category": "Pleated System", "name": "Eco - Single Pleated", "mesh": "Web Mesh", "moq": "12 Sqft", "dealer": 160, "gst": "18%", "dealerWithGst": 189}, {"category": "Pleated System", "name": "Eco - Single Pleated", "mesh": "SS Mesh", "moq": "12 Sqft", "dealer": 205, "gst": "18%", "dealerWithGst": 242}, {"category": "Pleated System", "name": "Eco - Single Pleated", "mesh": "Honeycomb", "moq": "12 Sqft", "dealer": 233, "gst": "18%", "dealerWithGst": 275}, {"category": "Pleated System", "name": "Eco - Dual Pleated", "mesh": "Web Mesh", "moq": "16 Sqft", "dealer": 315, "gst": "18%", "dealerWithGst": 372}, {"category": "Pleated System", "name": "Eco - Dual Pleated", "mesh": "SS Mesh", "moq": "16 Sqft", "dealer": 363, "gst": "18%", "dealerWithGst": 428}, {"category": "Barrierfree System", "name": "Barrierfree", "mesh": "Web mesh", "moq": "21 Sqft", "dealer": 275, "gst": "18%", "dealerWithGst": 325}, {"category": "Barrierfree System", "name": "Barrierfree", "mesh": "SS Mesh", "moq": "21 Sqft", "dealer": 320, "gst": "18%", "dealerWithGst": 378}, {"category": "Barrierfree System", "name": "Barrierfree", "mesh": "Honeycomb", "moq": "21 Sqft", "dealer": 338, "gst": "18%", "dealerWithGst": 399}, {"category": "Security Pleated", "name": "Single Security", "mesh": "Zync Mesh", "moq": "21 Sqft", "dealer": 455, "gst": "18%", "dealerWithGst": 537}, {"category": "Security Pleated", "name": "Single Security", "mesh": "Frosted / Crystal", "moq": "21 Sqft", "dealer": 470, "gst": "18%", "dealerWithGst": 555}, {"category": "Security Pleated", "name": "Single Security", "mesh": "Grey Frosted", "moq": "21 Sqft", "dealer": 508, "gst": "18%", "dealerWithGst": 599}, {"category": "Security Pleated", "name": "Dual Security", "mesh": "Zync / Frosted", "moq": "42 Sqft", "dealer": 650, "gst": "18%", "dealerWithGst": 767}, {"category": "Roller System", "name": "Roller System", "mesh": "Fiber Mesh", "moq": "12 Sqft", "dealer": 178, "gst": "18%", "dealerWithGst": 210}, {"category": "Roller System", "name": "Roller System", "mesh": "Pet Mesh", "moq": "12 Sqft", "dealer": 200, "gst": "18%", "dealerWithGst": 236}, {"category": "Roller System", "name": "Roller System", "mesh": "SS Mesh", "moq": "12 Sqft", "dealer": 190, "gst": "18%", "dealerWithGst": 224}, {"category": "Sliding System", "name": "Two Track Sliding", "mesh": "Black SS Mesh", "moq": "16 Sqft", "dealer": 320, "gst": "18%", "dealerWithGst": 378}, {"category": "Sliding System", "name": "Sliding System", "mesh": "Black SS Mesh", "moq": "36 Sqft", "dealer": 220, "gst": "18%", "dealerWithGst": 260}, {"category": "Motorised System", "name": "Honeycomb Motorised", "mesh": "Honeycomb", "moq": "21 Sqft", "dealer": 445, "gst": "18%", "dealerWithGst": 525}, {"category": "Motorised System", "name": "Motor with Remote", "mesh": "", "moq": "1", "dealer": 6400, "gst": "18%", "dealerWithGst": 7552}, {"category": "Motorised System", "name": "Zipper Motorised Roller", "mesh": "Fabrics", "moq": "36 Sqft", "dealer": 700, "gst": "18%", "dealerWithGst": 826}, {"category": "Motorised System", "name": "Motor with Remote", "mesh": "", "moq": "1", "dealer": 8500, "gst": "18%", "dealerWithGst": 10030}, {"category": "Support Channels", "name": "Box Frame (1 * 1.5)", "mesh": "", "moq": "50 Rft", "dealer": 57, "gst": "18%", "dealerWithGst": 67}, {"category": "Support Channels", "name": "Box Frame (0.5 * 1.5)", "mesh": "", "moq": "50 Rft", "dealer": 65, "gst": "18%", "dealerWithGst": 77}, {"category": "Support Channels", "name": "C Channel", "mesh": "", "moq": "50 Rft", "dealer": 60, "gst": "18%", "dealerWithGst": 71}, {"category": "Support Channels", "name": "L Channel", "mesh": "", "moq": "", "dealer": 34, "gst": "18%", "dealerWithGst": 40}, {"category": "Meshes", "name": "3Ft Roll", "mesh": "Fiberglass", "moq": "3 Rolls", "dealer": 1200, "gst": "18%", "dealerWithGst": 1416}, {"category": "Meshes", "name": "4Ft Roll", "mesh": "Fiberglass", "moq": "3 Rolls", "dealer": 1600, "gst": "18%", "dealerWithGst": 1888}, {"category": "Meshes", "name": "5Ft Roll", "mesh": "Fiberglass", "moq": "3 Rolls", "dealer": 2000, "gst": "18%", "dealerWithGst": 2360}, {"category": "Meshes", "name": "3Ft Roll - (0.12mm)", "mesh": "SS Mesh Black", "moq": "2 Rolls", "dealer": 3450, "gst": "18%", "dealerWithGst": 4071}, {"category": "Meshes", "name": "4Ft Roll - (0.12mm)", "mesh": "SS Mesh Black", "moq": "2 Rolls", "dealer": 4600, "gst": "18%", "dealerWithGst": 5428}, {"category": "Meshes", "name": "5Ft Roll - (0.12mm)", "mesh": "SS Mesh Black", "moq": "2 Rolls", "dealer": 5750, "gst": "18%", "dealerWithGst": 6785}, {"category": "Meshes", "name": "3Ft Roll - (0.18mm)", "mesh": "SS Mesh Black", "moq": "2 Rolls", "dealer": 5100, "gst": "18%", "dealerWithGst": 6018}, {"category": "Meshes", "name": "4Ft Roll - (0.18mm)", "mesh": "SS Mesh Black", "moq": "2 Rolls", "dealer": 6800, "gst": "18%", "dealerWithGst": 8024}, {"category": "Meshes", "name": "5Ft Roll - (0.18mm)", "mesh": "SS Mesh Black", "moq": "2 Rolls", "dealer": 8500, "gst": "18%", "dealerWithGst": 10030}, {"category": "Meshes", "name": "3Ft Roll - (0.23mm)", "mesh": "SS Mesh Black", "moq": "2 Rolls", "dealer": 6300, "gst": "18%", "dealerWithGst": 7434}, {"category": "Meshes", "name": "4Ft Roll - (0.23mm)", "mesh": "SS Mesh Black", "moq": "2 Rolls", "dealer": 8400, "gst": "18%", "dealerWithGst": 9912}, {"category": "Meshes", "name": "5Ft Roll - (0.23mm)", "mesh": "SS Mesh Black", "moq": "2 Rolls", "dealer": 10500, "gst": "18%", "dealerWithGst": 12390}, {"category": "Velcro Tapes", "name": "20mm Hook", "mesh": "Regular", "moq": "10 Rolls", "dealer": 85, "gst": "5%", "dealerWithGst": 89.25}, {"category": "Velcro Tapes", "name": "20mm Loop", "mesh": "Regular", "moq": "10 Rolls", "dealer": 85, "gst": "5%", "dealerWithGst": 89.25}, {"category": "Velcro Tapes", "name": "20mm Hook", "mesh": "Adhesive", "moq": "10 Rolls", "dealer": 230, "gst": "18%", "dealerWithGst": 271.4}, {"category": "Magnetic Mesh", "name": "PVC Strip", "mesh": "200m / Roll; White & Black", "moq": "100 M", "dealer": 35, "gst": "18%", "dealerWithGst": 41.3}, {"category": "Magnetic Mesh", "name": "Component Set", "mesh": "1 Set; White & Black", "moq": "10 Set", "dealer": 50, "gst": "18%", "dealerWithGst": 59}, {"category": "Magnetic Mesh", "name": "Magnetic Strip A", "mesh": "50m / Roll; White & Black", "moq": "1 Roll", "dealer": 2000, "gst": "18%", "dealerWithGst": 2360}, {"category": "Magnetic Mesh", "name": "Magnetic Strip B", "mesh": "50m / Roll; White & Black", "moq": "1 Roll", "dealer": 3000, "gst": "18%", "dealerWithGst": 3540}, {"category": "Screws", "name": "Handle Screw (3 * 15)", "mesh": "1000 / Box; White & Black", "moq": "1 Box", "dealer": 399, "gst": "18%", "dealerWithGst": 470.82}, {"category": "Screws", "name": "Hinges Screw (3 * 20)", "mesh": "1000 / Box; White & Black", "moq": "1 Box", "dealer": 459, "gst": "18%", "dealerWithGst": 541.62}, {"category": "Screws", "name": "Stopper Screw (3 * 25)", "mesh": "1000 / Box; White & Black", "moq": "1 Box", "dealer": 490, "gst": "18%", "dealerWithGst": 578.2}, {"category": "Screws", "name": "Beading Screw (5 * 60)", "mesh": "750 / Box; White & Black", "moq": "1 Box", "dealer": 500, "gst": "18%", "dealerWithGst": 590}, {"category": "Accessories", "name": "Cleaning Brush", "mesh": "1 Nos", "moq": "5 Nos", "dealer": 125, "gst": "18%", "dealerWithGst": 147.5}, {"category": "Accessories", "name": "Drilling Bit - Magnetic", "mesh": "1 Nos", "moq": "5 Nos", "dealer": 90, "gst": "18%", "dealerWithGst": 106.2}, {"category": "Accessories", "name": "Silicon", "mesh": "1 Nos", "moq": "5 Nos", "dealer": 99, "gst": "18%", "dealerWithGst": 116.82}];
+
+const fmt = n => "₹" + Number(n).toLocaleString("en-IN",{minimumFractionDigits:0,maximumFractionDigits:2});
+const $ = id => document.getElementById(id);
+const norm = s => (s||"").toString().toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+
+function fillFilters(){
+ const cats=[...new Set(products.map(p=>p.category))].sort();
+ const meshes=[...new Set(products.map(p=>p.mesh).filter(Boolean))].sort();
+ cats.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$("categoryFilter").appendChild(o)});
+ meshes.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$("meshFilter").appendChild(o)});
+}
+function render(){
+ const q=norm($("searchInput").value);
+ const cat=$("categoryFilter").value;
+ const mesh=$("meshFilter").value;
+ const found=products.map((p,i)=>({...p,index:i})).filter(p=>{
+  const hay=norm([p.category,p.name,p.mesh,p.moq].join(" "));
+  return (!q||hay.includes(q))&&(!cat||p.category===cat)&&(!mesh||p.mesh===mesh);
+ });
+ $("resultCount").textContent=`${found.length} product${found.length===1?"":"s"} found`;
+ const box=$("results");box.innerHTML="";
+ if(!found.length){box.innerHTML='<div class="empty">No matching products. Try another product name or category.</div>';$("detailPanel").classList.remove("show");return}
+ found.forEach(p=>{
+  const card=document.createElement("button");card.type="button";card.className="result-card";card.dataset.index=p.index;
+  card.innerHTML=`<div class="card-cat">${escapeHtml(p.category)}</div><div class="card-name">${escapeHtml(p.name)}</div><div class="card-mesh">${escapeHtml(p.mesh||"Mesh details not specified")} · MOQ: ${escapeHtml(p.moq||"Not specified")}</div><div class="card-price">Customer: ${fmt(p.dealer*2)} / source unit</div>`;
+  card.addEventListener("click",()=>selectProduct(p.index,card));
+  box.appendChild(card);
+ });
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function selectProduct(i,card){
+ const p=products[i];
+ const dealerWithGst=Number(p.dealerWithGst);
+ const gstAmount=dealerWithGst-Number(p.dealer);
+ $("detailCategory").textContent=p.category;
+ $("detailName").textContent=p.name;
+ $("detailMesh").textContent=p.mesh||"Mesh category not specified";
+ $("detailMOQ").textContent="MOQ: "+(p.moq||"Not specified");
+ $("dealerPrice").textContent=fmt(p.dealer);
+ $("dealerWithGst").textContent=fmt(dealerWithGst);
+ $("customerPrice").textContent=fmt(p.dealer*2);
+ $("customerWithGst").textContent=fmt(dealerWithGst*2);
+ $("gstNote").textContent=`GST rate: ${p.gst}. Dealer GST-inclusive amount is the supplier's printed amount (${fmt(dealerWithGst)}); customer GST-inclusive amount is doubled (${fmt(dealerWithGst*2)}). GST amount in dealer price: ${fmt(gstAmount)}.`;
+ $("detailPanel").classList.add("show");
+ document.querySelectorAll(".result-card").forEach(el=>el.classList.remove("active"));
+ if(card)card.classList.add("active");
+ $("detailPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("searchBtn").addEventListener("click",render);
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")render()});
+$("categoryFilter").addEventListener("change",render);
+$("meshFilter").addEventListener("change",render);
+$("searchInput").addEventListener("input",()=>{if(!$("searchInput").value.trim())render()});
+fillFilters();render();
+</script>
+</body>
+</html>
