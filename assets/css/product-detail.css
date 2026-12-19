@@ -29,7 +29,6 @@
 .product-features li{padding:5px 0}
 .product-meta{padding:13px 15px;background:#f5f8fc;border-radius:10px;color:#4d5968;font-size:.9rem;margin:20px 0}
 
-/* config + price */
 .order-config-section,.booking-section{padding:45px 0 75px;border-top:1px solid #eef1f5}
 .config-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
 .config-card{max-width:none}
@@ -45,14 +44,12 @@
 .price-total strong{font:800 1.65rem Poppins,sans-serif;color:#1675d1;text-align:right}
 .price-footnote{font-size:.78rem;color:#7b8490;line-height:1.6;margin-top:16px}
 
-/* booking */
 .booking-form{max-width:900px}
 .terms-check{display:flex;align-items:flex-start;gap:10px;margin:20px 0;color:#596474;font-size:.86rem}
 .terms-check input{width:auto;margin-top:5px}
 .booking-total{display:flex;justify-content:space-between;align-items:center;padding:18px;background:#f5f8fc;border-radius:12px;margin:18px 0}
 .booking-total strong{font:800 1.5rem Poppins,sans-serif;color:#1675d1}
 
-/* success */
 .order-success{padding:55px 0 80px}
 .success-card{max-width:700px;margin:auto;padding:38px;border:1px solid #e3eaf3;border-radius:22px;text-align:center;box-shadow:0 12px 34px #11243a0a}
 .success-mark{width:62px;height:62px;display:grid;place-items:center;margin:0 auto 20px;border-radius:50%;background:#e7f8ee;color:#16834b;font-size:36px;font-weight:800}
