@@ -126,7 +126,7 @@ if (aboutSlider) {
   videos.forEach(video => {
     if (video) {
       video.loop = false;
-      video.muted = true;
+      video.muted = false;
       video.playsInline = true;
       video.preload = "metadata";
     }
