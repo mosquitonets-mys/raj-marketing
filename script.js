@@ -3,14 +3,15 @@
    RAJ MARKETING - WEBSITE SCRIPT
 ================================= */
 
-// Current year
+// CURRENT YEAR
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
-// Smooth navigation
+
+// SMOOTH NAVIGATION
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener("click", function (event) {
     const targetId = this.getAttribute("href");
@@ -30,10 +31,8 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
-// Product enquiry links open WhatsApp directly using their own product message.
-// No click interception is needed here; this avoids opening duplicate tabs.
 
-// Simple reveal animation
+// REVEAL ANIMATION
 const revealElements = document.querySelectorAll(
   ".product-card, .benefit, .about-content, .intro-section, .recent-work-card"
 );
@@ -56,19 +55,29 @@ if ("IntersectionObserver" in window) {
   });
 }
 
-// Console identification
-console.log("Raj Marketing Website Loaded Successfully");
 
+// PRODUCT AND RECENT WORK SLIDER ARROWS
+document.querySelectorAll(
+  "[data-scroll-target][data-direction]"
+).forEach(button => {
 
-/* Horizontal slider arrow controls */
-document.querySelectorAll("[data-scroll-target][data-direction]").forEach(button => {
   button.addEventListener("click", () => {
-    const target = document.getElementById(button.dataset.scrollTarget);
-    const direction = Number(button.dataset.direction || 1);
+    const target = document.getElementById(
+      button.dataset.scrollTarget
+    );
+
+    const direction = Number(
+      button.dataset.direction || 1
+    );
 
     if (target) {
-      const firstSlide = target.querySelector(".product-card, .recent-gallery-slide");
-      const step = firstSlide ? firstSlide.getBoundingClientRect().width + 24 : target.clientWidth * 0.9;
+      const firstSlide = target.querySelector(
+        ".product-card, .recent-gallery-slide"
+      );
+
+      const step = firstSlide
+        ? firstSlide.getBoundingClientRect().width + 24
+        : target.clientWidth * 0.9;
 
       target.scrollBy({
         left: direction * step,
@@ -79,47 +88,143 @@ document.querySelectorAll("[data-scroll-target][data-direction]").forEach(button
 });
 
 
-/* About section: 10-video autoplay carousel with manual left/right controls */
-(() => {
-  const slider = document.getElementById("aboutVideoSlider");
-  if (!slider) return;
+// =================================
+// ABOUT US - 10 VIDEO SLIDER
+// PLAY COMPLETE VIDEO THEN NEXT
+// =================================
 
-  const slides = Array.from(slider.querySelectorAll("[data-video-slide]"));
-  const position = document.getElementById("aboutVideoPosition");
-  const previous = document.getElementById("aboutVideoPrev");
-  const next = document.getElementById("aboutVideoNext");
-  let activeIndex = 0;
-  let autoplayTimer;
+const aboutSlider = document.getElementById(
+  "aboutVideoSlider"
+);
 
-  const showSlide = (index) => {
-    activeIndex = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      const video = slide.querySelector("video");
-      const active = i === activeIndex;
-      slide.classList.toggle("is-active", active);
-      if (!active && video) video.pause();
-      if (active && video) {
-        video.muted = true;
-        const playAttempt = video.play();
-        if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
-      }
-    });
-    if (position) position.textContent = `${String(activeIndex + 1).padStart(2, "0")} / 10`;
-  };
+if (aboutSlider) {
 
-  const restartAutoplay = () => {
-    window.clearInterval(autoplayTimer);
-    autoplayTimer = window.setInterval(() => {
-      if (!document.hidden) showSlide(activeIndex + 1);
-    }, 7000);
-  };
+  const slides = Array.from(
+    aboutSlider.querySelectorAll(".about-video-slide")
+  );
 
-  previous?.addEventListener("click", () => { showSlide(activeIndex - 1); restartAutoplay(); });
-  next?.addEventListener("click", () => { showSlide(activeIndex + 1); restartAutoplay(); });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) showSlide(activeIndex);
+  const videos = slides.map(slide =>
+    slide.querySelector("video")
+  );
+
+  const previousButton = document.getElementById(
+    "aboutVideoPrev"
+  );
+
+  const nextButton = document.getElementById(
+    "aboutVideoNext"
+  );
+
+  const positionText = document.getElementById(
+    "aboutVideoPosition"
+  );
+
+  let currentAboutVideo = 0;
+
+
+  // Disable looping so the ended event can work
+  videos.forEach(video => {
+    if (video) {
+      video.loop = false;
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+    }
   });
 
-  showSlide(0);
-  restartAutoplay();
-})();
+
+  // SHOW SELECTED VIDEO
+  function showAboutVideo(index, autoplay = true) {
+
+    if (!slides.length) return;
+
+    currentAboutVideo =
+      (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+
+      const video = videos[i];
+
+      if (i === currentAboutVideo) {
+
+        slide.classList.add("is-active");
+        slide.style.display = "block";
+
+        if (video) {
+          video.pause();
+          video.currentTime = 0;
+
+          if (autoplay) {
+            const playPromise = video.play();
+
+            if (playPromise !== undefined) {
+              playPromise.catch(() => {
+                // User can press the video play button
+              });
+            }
+          }
+        }
+
+      } else {
+
+        slide.classList.remove("is-active");
+        slide.style.display = "none";
+
+        if (video) {
+          video.pause();
+          video.currentTime = 0;
+        }
+      }
+    });
+
+
+    // UPDATE VIDEO NUMBER
+    if (positionText) {
+      positionText.textContent =
+        String(currentAboutVideo + 1).padStart(2, "0") +
+        " / " +
+        String(slides.length).padStart(2, "0");
+    }
+  }
+
+
+  // AUTOMATICALLY PLAY NEXT WHEN VIDEO ENDS
+  videos.forEach((video, index) => {
+
+    if (!video) return;
+
+    video.addEventListener("ended", () => {
+
+      if (index === currentAboutVideo) {
+        showAboutVideo(currentAboutVideo + 1);
+      }
+
+    });
+
+  });
+
+
+  // NEXT ARROW
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      showAboutVideo(currentAboutVideo + 1);
+    });
+  }
+
+
+  // PREVIOUS ARROW
+  if (previousButton) {
+    previousButton.addEventListener("click", () => {
+      showAboutVideo(currentAboutVideo - 1);
+    });
+  }
+
+
+  // START FIRST VIDEO
+  showAboutVideo(0);
+
+}
+
+
+// WEBSITE LOADED
+console.log("Raj Marketing Website Loaded Successfully");
