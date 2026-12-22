@@ -30,30 +30,12 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
-// Product enquiry buttons
-document.querySelectorAll(".product-info a").forEach(link => {
-  link.addEventListener("click", function () {
-    const productName =
-      this.closest(".product-info").querySelector("h3").textContent;
-
-    const message =
-      "Hello Raj Marketing, I am interested in " + productName + ". Please share more details.";
-
-    const whatsappNumber = "919483037385";
-
-    if (!whatsappNumber.includes("X")) {
-      window.open(
-        "https://wa.me/" + whatsappNumber +
-        "?text=" + encodeURIComponent(message),
-        "_blank"
-      );
-    }
-  });
-});
+// Product enquiry links open WhatsApp directly using their own product message.
+// No click interception is needed here; this avoids opening duplicate tabs.
 
 // Simple reveal animation
 const revealElements = document.querySelectorAll(
-  ".product-card, .benefit, .about-content, .intro-section"
+  ".product-card, .benefit, .about-content, .intro-section, .recent-work-card"
 );
 
 if ("IntersectionObserver" in window) {
@@ -76,3 +58,22 @@ if ("IntersectionObserver" in window) {
 
 // Console identification
 console.log("Raj Marketing Website Loaded Successfully");
+
+
+/* Horizontal slider arrow controls */
+document.querySelectorAll("[data-scroll-target][data-direction]").forEach(button => {
+  button.addEventListener("click", () => {
+    const target = document.getElementById(button.dataset.scrollTarget);
+    const direction = Number(button.dataset.direction || 1);
+
+    if (target) {
+      const firstSlide = target.querySelector(".product-card, .recent-gallery-slide");
+      const step = firstSlide ? firstSlide.getBoundingClientRect().width + 24 : target.clientWidth * 0.9;
+
+      target.scrollBy({
+        left: direction * step,
+        behavior: "smooth"
+      });
+    }
+  });
+});
