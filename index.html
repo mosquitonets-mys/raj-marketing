@@ -48,23 +48,8 @@
 
 <body>
 
-  <!-- HEADER -->
-
-  <header class="header">
-    <a href="#home" class="logo">
-      RAJ<span>MARKETING</span>
-      <small>MYSORE</small>
-    </a>
-
-    <nav class="navigation">
-      <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <a href="#contact" class="header-btn"> 9483037385 ↗</a>
-  </header>
+  <!-- HEADER COMPONENT: loaded from header.html -->
+  <div id="site-header"></div>
 
   <main>
 
@@ -348,85 +333,11 @@
 
     <section class="about-section" id="about">
 
-      <div class="about-visual about-video-visual">
-        <div class="about-video-slider" id="aboutVideoSlider" aria-label="Raj Marketing video gallery">
-          <div class="about-video-slide is-active" data-video-slide="1">
-            <video autoplay muted playsinline loop controls preload="none">
-              <source src="images/about-video-1.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-            <span class="about-video-count">01 / 10</span>
-          </div>
-          <div class="about-video-slide" data-video-slide="2">
-            <video muted playsinline loop controls preload="none">
-              <source src="images/about-video-2.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-            <span class="about-video-count">02 / 10</span>
-          </div>
-          <div class="about-video-slide" data-video-slide="3">
-            <video muted playsinline loop controls preload="none">
-              <source src="images/about-video-3.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-            <span class="about-video-count">03 / 10</span>
-          </div>
-          <div class="about-video-slide" data-video-slide="4">
-            <video muted playsinline loop controls preload="none">
-              <source src="images/about-video-4.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-            <span class="about-video-count">04 / 10</span>
-          </div>
-          <div class="about-video-slide" data-video-slide="5">
-            <video muted playsinline loop controls preload="none">
-              <source src="images/about-video-5.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-            <span class="about-video-count">05 / 10</span>
-          </div>
-          <div class="about-video-slide" data-video-slide="6">
-            <video muted playsinline loop controls preload="none">
-              <source src="images/about-video-6.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-            <span class="about-video-count">06 / 10</span>
-          </div>
-          <div class="about-video-slide" data-video-slide="7">
-            <video muted playsinline loop controls preload="none">
-              <source src="images/about-video-7.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-            <span class="about-video-count">07 / 10</span>
-          </div>
-          <div class="about-video-slide" data-video-slide="8">
-            <video muted playsinline loop controls preload="none">
-              <source src="images/about-video-8.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-            <span class="about-video-count">08 / 10</span>
-          </div>
-          <div class="about-video-slide" data-video-slide="9">
-            <video muted playsinline loop controls preload="none">
-              <source src="images/about-video-9.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-            <span class="about-video-count">09 / 10</span>
-          </div>
-          <div class="about-video-slide" data-video-slide="10">
-            <video muted playsinline loop controls preload="none">
-              <source src="images/about-video-10.mp4" type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
-            <span class="about-video-count">10 / 10</span>
-          </div>
+      <div class="about-visual">
+        <div class="about-placeholder">
+          <span>RAJ MARKETING</span>
+          <p>BUSINESS / PRODUCT IMAGE</p>
         </div>
-        <div class="about-video-controls">
-          <button type="button" class="about-video-arrow" id="aboutVideoPrev" aria-label="Previous video">&#8592;</button>
-          <div class="about-video-dots" aria-label="Video slide position"><span id="aboutVideoPosition">01 / 10</span></div>
-          <button type="button" class="about-video-arrow" id="aboutVideoNext" aria-label="Next video">&#8594;</button>
-        </div>
-        <p class="about-video-caption">INSTALLATION &amp; PRODUCT VIDEOS</p>
       </div>
 
       <div class="about-content">
@@ -488,7 +399,6 @@
         </div>
       </div>
 
-      
       <a
         href="https://wa.me/919483037385?text=Hello%20Raj%20Marketing%2C%20I%20am%20interested%20in%20your%20products."
         class="primary-btn whatsapp-btn"
@@ -501,39 +411,11 @@
 
   </main>
 
-  <!-- FOOTER -->
-
-  <footer class="footer">
-
-    <a href="#home" class="logo">
-      RAJ<span>MARKETING</span>
-      <small>MYSORE</small>
-    </a>
-
-    <p>
-      Premium Mosquito Net & Window Solutions.
-    </p>
-
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </div>
-
-    <div class="footer-bottom">
-      © <span id="year"></span> Raj Marketing, Mysore.
-      All Rights Reserved.
-    </div>
-
-  </footer>
+  <!-- FOOTER COMPONENT: loaded from footer.html -->
+  <div id="site-footer"></div>
 
   <script src="script.js"></script>
 
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
 
 </body>
 </html>
