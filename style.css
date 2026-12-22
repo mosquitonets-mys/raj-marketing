@@ -1130,3 +1130,36 @@ a:focus-visible {
     justify-content: center;
     align-items: center;
 }
+
+/* ABOUT US VIDEO - FORCE PORTRAIT 9:16 */
+
+#aboutVideoSlider {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#aboutVideoSlider .about-video-slide {
+    width: 100%;
+    text-align: center;
+}
+
+#aboutVideoSlider .about-video-slide video {
+    width: auto !important;
+    height: min(80vh, 600px) !important;
+    aspect-ratio: 9 / 16 !important;
+    max-width: 100% !important;
+    object-fit: cover !important;
+    display: block;
+    margin: 0 auto;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    #aboutVideoSlider .about-video-slide video {
+        height: min(70vh, 520px) !important;
+        width: auto !important;
+        aspect-ratio: 9 / 16 !important;
+    }
+}
