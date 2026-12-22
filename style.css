@@ -1115,3 +1115,18 @@ a:focus-visible {
   .about-video-slider { aspect-ratio: 4 / 3; min-height: 220px; }
   .about-video-controls { gap: 18px; }
 }
+.about-video-slide video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    height: auto;
+    max-height: 520px;
+    object-fit: cover;
+    display: block;
+    margin: auto;
+}
+
+.about-video-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
