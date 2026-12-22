@@ -1207,3 +1207,74 @@ a:focus-visible {
         max-width: 280px;
     }
 }
+
+/* =====================================
+   ABOUT US - COMPLETE 9:16 VIDEO CARD
+===================================== */
+
+.about-section .about-video-visual {
+    width: 100%;
+    max-width: 360px;
+    min-height: 0 !important;
+    height: auto;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.about-section .about-video-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    height: auto;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 14px;
+}
+
+.about-section .about-video-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+.about-section .about-video-slide.is-active {
+    display: block;
+}
+
+.about-section .about-video-slide video {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 9 / 16 !important;
+    object-fit: cover !important;
+    background: #000;
+    border: 0;
+    border-radius: 0;
+}
+
+.about-section .about-video-controls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.about-section .about-video-caption {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+@media (max-width: 600px) {
+    .about-section .about-video-visual {
+        max-width: 280px;
+    }
+}
