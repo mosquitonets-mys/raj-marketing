@@ -39,7 +39,7 @@ document.querySelectorAll(".product-info a").forEach(link => {
     const message =
       "Hello Raj Marketing, I am interested in " + productName + ". Please share more details.";
 
-    const whatsappNumber = "91XXXXXXXXXX";
+    const whatsappNumber = "919483037385";
 
     if (!whatsappNumber.includes("X")) {
       window.open(
