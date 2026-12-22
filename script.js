@@ -77,3 +77,49 @@ document.querySelectorAll("[data-scroll-target][data-direction]").forEach(button
     }
   });
 });
+
+
+/* About section: 10-video autoplay carousel with manual left/right controls */
+(() => {
+  const slider = document.getElementById("aboutVideoSlider");
+  if (!slider) return;
+
+  const slides = Array.from(slider.querySelectorAll("[data-video-slide]"));
+  const position = document.getElementById("aboutVideoPosition");
+  const previous = document.getElementById("aboutVideoPrev");
+  const next = document.getElementById("aboutVideoNext");
+  let activeIndex = 0;
+  let autoplayTimer;
+
+  const showSlide = (index) => {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const video = slide.querySelector("video");
+      const active = i === activeIndex;
+      slide.classList.toggle("is-active", active);
+      if (!active && video) video.pause();
+      if (active && video) {
+        video.muted = true;
+        const playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
+      }
+    });
+    if (position) position.textContent = `${String(activeIndex + 1).padStart(2, "0")} / 10`;
+  };
+
+  const restartAutoplay = () => {
+    window.clearInterval(autoplayTimer);
+    autoplayTimer = window.setInterval(() => {
+      if (!document.hidden) showSlide(activeIndex + 1);
+    }, 7000);
+  };
+
+  previous?.addEventListener("click", () => { showSlide(activeIndex - 1); restartAutoplay(); });
+  next?.addEventListener("click", () => { showSlide(activeIndex + 1); restartAutoplay(); });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) showSlide(activeIndex);
+  });
+
+  showSlide(0);
+  restartAutoplay();
+})();
