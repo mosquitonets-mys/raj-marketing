@@ -1,1 +1,101 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Calculator | Raj Marketing Mysore</title><meta name="description" content="A measurement and quotation calculator will be developed here."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="simple-page"><a class="simple-brand" href="index.html">RAJ MARKETING <small>MYSORE</small></a><p class="eyebrow">RAJ MARKETING • MYSORE</p><h1>Calculator</h1><p>A measurement and quotation calculator will be developed here.</p><p class="coming-soon">THIS PAGE IS RESERVED FOR THE UPCOMING ONLINE SERVICE.</p><a class="primary-btn" href="index.html">← BACK TO WEBSITE</a><p class="simple-phone"><a href="tel:+919483037385">+91 94830 37385</a></p></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Calculator | Raj Marketing Mysore</title>
+  <meta name="description" content="Estimate mosquito net installation cost with Raj Marketing Mysore price calculator.">
+  <meta name="theme-color" content="#080808">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .page-hero { padding: 85px 7%; background: radial-gradient(ellipse at 80% 40%, #202020, transparent 55%), #080808; text-align: center; }
+    .page-hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(34px, 5vw, 55px); font-weight: 800; color: #176b35; line-height: 1.2; margin-bottom: 20px; }
+    .page-hero p { max-width: 750px; margin: 20px auto; color: #aaa; font-size: 14px; }
+    .page-section { padding: 85px 7%; }
+    .page-heading { font-family: 'Montserrat', sans-serif; font-size: clamp(27px, 4vw, 40px); margin-bottom: 18px; }
+    .page-heading span { color: #999; }
+    .page-intro { color: #aaa; max-width: 760px; font-size: 13px; margin-bottom: 35px; }
+    .calc-container { max-width: 850px; margin: auto; background: #151515; border: 1px solid #333; padding: 35px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .calc-field { display: flex; flex-direction: column; gap: 7px; }
+    .calc-field.full { grid-column: 1 / -1; }
+    .calc-field label { color: #ccc; font-size: 11px; }
+    .calc-field input, .calc-field select { width: 100%; padding: 13px; background: #080808; border: 1px solid #444; color: white; font-family: 'Poppins', sans-serif; font-size: 12px; border-radius: 0; }
+    .calc-btn { width: 100%; border: none; margin-top: 25px; padding: 16px; background: #25d366; color: #061b0d; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .calc-result { display: none; margin-top: 20px; padding: 20px; background: #080808; border: 1px solid #25d366; }
+    .calc-result.show { display: block; }
+    .calc-result h3 { color: #25d366; font-family: 'Montserrat', sans-serif; font-size: 17px; margin-bottom: 10px; }
+    .calc-result p { color: #ddd; font-size: 13px; line-height: 1.8; }
+    .city-visitor { text-align: center; padding: 25px; background: #080808; color: #aaa; font-size: 11px; }
+    .city-visitor strong { color: #fff; font-family: 'Montserrat', sans-serif; font-size: 17px; }
+    .city-phone { color: #25d366; font-weight: 800; }
+    @media(max-width: 600px) { .page-hero { padding: 65px 6%; } .page-section { padding: 65px 6%; } .calc-container { padding: 22px 16px; } .calc-grid { grid-template-columns: 1fr; } .calc-field.full { grid-column: auto; } }
+  </style>
+</head>
+<body>
+<header class="header">
+  <a href="../index.html#home" class="logo">RAJ<span>MARKETING</span><small>MYSORE</small></a>
+  <nav class="navigation"><a href="../index.html#home">Home</a><a href="../index.html#products">Products</a><a href="../index.html#about">About Us</a><a href="#contact">Contact</a></nav>
+  <a href="#contact" class="header-btn">GET ENQUIRY ↗</a>
+</header>
+<main>
+  <section class="page-hero" id="home">
+    <p class="eyebrow">RAJ MARKETING • MYSORE</p>
+    <h1>PRICE CALCULATOR</h1>
+    <p>Get a rough estimate for your mosquito net installation. Final pricing depends on site measurement and product selection.</p>
+  </section>
+  <section class="page-section" id="contact">
+    <div class="calc-container">
+      <p class="eyebrow">ESTIMATE TOOL</p>
+      <h2 class="page-heading">Calculate your <span>estimate.</span></h2>
+      <p class="page-intro">This calculator provides an indicative estimate only. Actual charges are confirmed after site inspection.</p>
+      <form id="calcForm">
+        <div class="calc-grid">
+          <div class="calc-field"><label for="netType">Type of Net *</label><select id="netType" required><option value="">Select product</option><option value="500">Velcro System (₹500/unit)</option><option value="800">Frame System (₹800/unit)</option><option value="1200">Pleated Net (₹1200/unit)</option><option value="1500">Security Pleated Net (₹1500/unit)</option><option value="1000">Mesh Door System (₹1000/unit)</option><option value="1400">Sliding Mesh (₹1400/unit)</option><option value="1300">Retractable Magnetic Screen (₹1300/unit)</option><option value="900">Window Security Grille (₹900/unit)</option></select></div>
+          <div class="calc-field"><label for="quantity">Quantity (windows / doors) *</label><input id="quantity" type="number" min="1" value="1" required></div>
+          <div class="calc-field"><label for="visit">Site Visit Required?</label><select id="visit"><option value="0">No</option><option value="1">Yes (add visit charge)</option></select></div>
+          <div class="calc-field"><label for="distance">Distance from Mysore (km)</label><input id="distance" type="number" min="0" value="0"></div>
+        </div>
+        <button type="submit" class="calc-btn">CALCULATE ESTIMATE →</button>
+      </form>
+      <div class="calc-result" id="calcResult">
+        <h3>Estimated Cost</h3>
+        <p id="calcText"></p>
+      </div>
+    </div>
+  </section>
+  <section class="contact-section">
+    <p class="eyebrow">RAJ MARKETING • MYSORE</p>
+    <h2>Need a precise quote? <span>Contact us.</span></h2>
+    <p>Call Raj Marketing for product and installation enquiries.</p>
+    <div class="contact-details"><div><span>BUSINESS</span><h3>Raj Marketing</h3></div><div><span>PHONE</span><h3><a class="city-phone" href="tel:+919483037385">9483037385</a></h3></div></div>
+  </section>
+</main>
+<footer class="footer">
+  <a href="../index.html#home" class="logo">RAJ<span>MARKETING</span><small>MYSORE</small></a>
+  <p>Premium Mosquito Net & Window Solutions.</p>
+  <div class="footer-links"><a href="../index.html#home">Home</a><a href="../index.html#products">Products</a><a href="../index.html#about">About Us</a><a href="../index.html#contact">Contact</a></div>
+  <div class="footer-bottom">© <span id="year"></span> Raj Marketing, Mysore. All Rights Reserved.</div>
+</footer>
+<div class="city-visitor">Visits on this device: <strong id="visitorCount">0</strong></div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("calcForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const rate = Number(document.getElementById("netType").value || 0);
+    const qty = Number(document.getElementById("quantity").value || 0);
+    const visit = Number(document.getElementById("visit").value || 0);
+    const dist = Number(document.getElementById("distance").value || 0);
+    const productCost = rate * qty;
+    const visitCost = visit ? dist * 15 : 0;
+    const total = productCost + visitCost;
+    document.getElementById("calcText").textContent = `Product estimate: ₹${productCost} (${qty} × ₹${rate})\nVisit charge: ₹${visitCost}\nEstimated total: ₹${total}\n\nNote: This is an indicative estimate only. Final price depends on site measurement.`;
+    document.getElementById("calcResult").classList.add("show");
+  });
+  const key = "rajMarketingCalcVisits"; let v = Number(localStorage.getItem(key) || 0); v++; localStorage.setItem(key, v); document.getElementById("visitorCount").textContent = v;
+</script>
+</body>
+</html>
