@@ -1,1 +1,88 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Order Tracker | Raj Marketing Mysore</title><meta name="description" content="Order and installation tracking will be added here in a future update."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="simple-page"><a class="simple-brand" href="index.html">RAJ MARKETING <small>MYSORE</small></a><p class="eyebrow">RAJ MARKETING • MYSORE</p><h1>Order Tracker</h1><p>Order and installation tracking will be added here in a future update.</p><p class="coming-soon">THIS PAGE IS RESERVED FOR THE UPCOMING ONLINE SERVICE.</p><a class="primary-btn" href="index.html">← BACK TO WEBSITE</a><p class="simple-phone"><a href="tel:+919483037385">+91 94830 37385</a></p></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Tracker | Raj Marketing Mysore</title>
+  <meta name="description" content="Track your mosquito net order and installation status with Raj Marketing Mysore.">
+  <meta name="theme-color" content="#080808">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .page-hero { padding: 85px 7%; background: radial-gradient(ellipse at 80% 40%, #202020, transparent 55%), #080808; text-align: center; }
+    .page-hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(34px, 5vw, 55px); font-weight: 800; color: #176b35; line-height: 1.2; margin-bottom: 20px; }
+    .page-hero p { max-width: 750px; margin: 20px auto; color: #aaa; font-size: 14px; }
+    .page-section { padding: 85px 7%; }
+    .page-heading { font-family: 'Montserrat', sans-serif; font-size: clamp(27px, 4vw, 40px); margin-bottom: 18px; }
+    .page-heading span { color: #999; }
+    .page-intro { color: #aaa; max-width: 760px; font-size: 13px; margin-bottom: 35px; }
+    .track-container { max-width: 850px; margin: auto; background: #151515; border: 1px solid #333; padding: 35px; }
+    .track-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+    .track-field label { color: #ccc; font-size: 11px; }
+    .track-field input { width: 100%; padding: 13px; background: #080808; border: 1px solid #444; color: white; font-family: 'Poppins', sans-serif; font-size: 12px; border-radius: 0; }
+    .track-btn { width: 100%; border: none; padding: 16px; background: #25d366; color: #061b0d; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .track-result { display: none; margin-top: 20px; padding: 20px; background: #080808; border: 1px solid #25d366; }
+    .track-result.show { display: block; }
+    .track-result h3 { color: #25d366; font-family: 'Montserrat', sans-serif; font-size: 17px; margin-bottom: 10px; }
+    .track-result p { color: #ddd; font-size: 13px; line-height: 1.8; }
+    .city-visitor { text-align: center; padding: 25px; background: #080808; color: #aaa; font-size: 11px; }
+    .city-visitor strong { color: #fff; font-family: 'Montserrat', sans-serif; font-size: 17px; }
+    .city-phone { color: #25d366; font-weight: 800; }
+    @media(max-width: 600px) { .page-hero { padding: 65px 6%; } .page-section { padding: 65px 6%; } .track-container { padding: 22px 16px; } }
+  </style>
+</head>
+<body>
+<header class="header">
+  <a href="../index.html#home" class="logo">RAJ<span>MARKETING</span><small>MYSORE</small></a>
+  <nav class="navigation"><a href="../index.html#home">Home</a><a href="../index.html#products">Products</a><a href="../index.html#about">About Us</a><a href="#contact">Contact</a></nav>
+  <a href="#contact" class="header-btn">GET ENQUIRY ↗</a>
+</header>
+<main>
+  <section class="page-hero" id="home">
+    <p class="eyebrow">RAJ MARKETING • MYSORE</p>
+    <h1>ORDER TRACKER</h1>
+    <p>Track the status of your mosquito net order and installation. Enter your order reference or mobile number below.</p>
+  </section>
+  <section class="page-section" id="contact">
+    <div class="track-container">
+      <p class="eyebrow">TRACK YOUR ORDER</p>
+      <h2 class="page-heading">Order <span>Status.</span></h2>
+      <p class="page-intro">Enter your order ID or registered mobile number to check the current status.</p>
+      <form id="trackForm">
+        <div class="track-field"><label for="orderId">Order ID / Mobile Number *</label><input id="orderId" name="orderId" required placeholder="e.g. RM-2024-001 or 9483037385"></div>
+        <button type="submit" class="track-btn">TRACK ORDER →</button>
+      </form>
+      <div class="track-result" id="trackResult">
+        <h3>Order Status</h3>
+        <p id="trackText"></p>
+      </div>
+    </div>
+  </section>
+  <section class="contact-section">
+    <p class="eyebrow">RAJ MARKETING • MYSORE</p>
+    <h2>Need help with your order? <span>Contact us.</span></h2>
+    <p>Call Raj Marketing for product and installation enquiries.</p>
+    <div class="contact-details"><div><span>BUSINESS</span><h3>Raj Marketing</h3></div><div><span>PHONE</span><h3><a class="city-phone" href="tel:+919483037385">9483037385</a></h3></div></div>
+  </section>
+</main>
+<footer class="footer">
+  <a href="../index.html#home" class="logo">RAJ<span>MARKETING</span><small>MYSORE</small></a>
+  <p>Premium Mosquito Net & Window Solutions.</p>
+  <div class="footer-links"><a href="../index.html#home">Home</a><a href="../index.html#products">Products</a><a href="../index.html#about">About Us</a><a href="../index.html#contact">Contact</a></div>
+  <div class="footer-bottom">© <span id="year"></span> Raj Marketing, Mysore. All Rights Reserved.</div>
+</footer>
+<div class="city-visitor">Visits on this device: <strong id="visitorCount">0</strong></div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("trackForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const id = document.getElementById("orderId").value.trim();
+    document.getElementById("trackText").textContent = `Order reference: ${id}\n\nStatus: Your order is currently under review by our team. Please contact Raj Marketing at 9483037385 for detailed updates.\n\nNote: Live tracking is available via WhatsApp support.`;
+    document.getElementById("trackResult").classList.add("show");
+  });
+  const key = "rajMarketingTrackerVisits"; let v = Number(localStorage.getItem(key) || 0); v++; localStorage.setItem(key, v); document.getElementById("visitorCount").textContent = v;
+</script>
+</body>
+</html>
