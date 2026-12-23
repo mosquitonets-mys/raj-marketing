@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mosquito Nets in H.D. Kote | Raj Marketing Mysore</title>
+  <meta name="description" content="Raj Marketing provides mosquito net and window solutions in H.D. Kote. Contact us for installation enquiries.">
+  <meta name="theme-color" content="#080808">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Reuse your existing homepage CSS -->
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    .city-hero {
+      padding: 85px 7%;
+      background: radial-gradient(ellipse at 80% 40%, #202020, transparent 55%), #080808;
+      text-align: center;
+    }
+
+    .city-hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(38px, 6vw, 65px);
+      font-weight: 800;
+      color: #176b35;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .city-hero h1 span {
+      display: block;
+      color: #fff;
+      font-size: 18px;
+      letter-spacing: 5px;
+      margin-top: 12px;
+    }
+
+    .city-hero p {
+      max-width: 750px;
+      margin: 20px auto;
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .city-section {
+      padding: 85px 7%;
+    }
+
+    .city-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(27px, 4vw, 40px);
+      margin-bottom: 18px;
+    }
+
+    .city-heading span {
+      color: #999;
+    }
+
+    .city-intro {
+      color: #aaa;
+      max-width: 760px;
+      font-size: 13px;
+      margin-bottom: 35px;
+    }
+
+    /* FIVE PHOTO SLIDER */
+
+    .city-gallery {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 5px 2px 20px;
+      scrollbar-color: #777 #151515;
+    }
+
+    .city-photo {
+      flex: 0 0 75%;
+      max-width: 430px;
+      aspect-ratio: 4 / 3;
+      background: #151515;
+      border: 1px solid #333;
+      scroll-snap-align: center;
+      overflow: hidden;
+    }
+
+    .city-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #101010;
+    }
+
+    .city-slider-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .city-slider-controls button {
+      width: 42px;
+      height: 42px;
+      background: #151515;
+      color: white;
+      border: 1px solid #555;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* VIDEO SLIDER */
+
+    .city-video-section {
+      background: #101010;
+      padding: 85px 7%;
+    }
+
+    .city-video-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 5px 2px 20px;
+      scrollbar-color: #777 #151515;
+    }
+
+    .city-video-card {
+      flex: 0 0 230px;
+      scroll-snap-align: start;
+      background: #151515;
+      border: 1px solid #333;
+      padding: 10px;
+    }
+
+    .city-video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .city-video-card p {
+      color: #ccc;
+      font-size: 11px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* ENQUIRY FORM */
+
+    .city-enquiry {
+      background: #111;
+      padding: 85px 7%;
+    }
+
+    .enquiry-container {
+      max-width: 850px;
+      margin: auto;
+      background: #151515;
+      border: 1px solid #333;
+      padding: 35px;
+    }
+
+    .enquiry-container h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .enquiry-container > p {
+      color: #999;
+      font-size: 12px;
+      margin-bottom: 28px;
+    }
+
+    .enquiry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .enquiry-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .enquiry-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .enquiry-field label {
+      color: #ccc;
+      font-size: 11px;
+    }
+
+    .enquiry-field input,
+    .enquiry-field select,
+    .enquiry-field textarea {
+      width: 100%;
+      padding: 13px;
+      background: #080808;
+      border: 1px solid #444;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      border-radius: 0;
+    }
+
+    .enquiry-field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .enquiry-submit {
+      width: 100%;
+      border: none;
+      margin-top: 25px;
+      padding: 16px;
+      background: #25d366;
+      color: #061b0d;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .enquiry-note {
+      color: #888;
+      font-size: 10px;
+      margin-top: 12px;
+    }
+
+    /* VISITOR COUNTER */
+
+    .city-visitor {
+      text-align: center;
+      padding: 25px;
+      background: #080808;
+      color: #aaa;
+      font-size: 11px;
+    }
+
+    .city-visitor strong {
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+    }
+
+    .city-phone {
+      color: #25d366;
+      font-weight: 800;
+    }
+
+    /* FAQ */
+    .city-faq { background: #101010; padding: 85px 7%; }
+    .faq-container { max-width: 850px; margin: auto; }
+    .faq-item {
+      border-bottom: 1px solid #333;
+      padding: 18px 0;
+    }
+    .faq-item summary {
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .faq-item p {
+      color: #aaa;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      line-height: 1.9;
+      margin-top: 13px;
+    }
+    .faq-item[open] summary { color: #25d366; }
+
+    @media(max-width: 600px) {
+      .city-hero {
+        padding: 65px 6%;
+      }
+
+      .city-section,
+      .city-video-section,
+      .city-enquiry,
+      .city-faq {
+        padding: 65px 6%;
+      }
+
+      .city-photo {
+        flex-basis: 88%;
+      }
+
+      .city-video-card {
+        flex-basis: 190px;
+      }
+
+      .enquiry-container {
+        padding: 22px 16px;
+      }
+
+      .enquiry-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .enquiry-field.full {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="../index.html#home" class="logo">
+    RAJ<span>MARKETING</span>
+    <small>MYSORE</small>
+  </a>
+
+  <nav class="navigation">
+    <a href="../index.html#home">Home</a>
+    <a href="../index.html#products">Products</a>
+    <a href="../index.html#about">About Us</a>
+    <a href="#installations">Our Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a href="#contact" class="header-btn">GET ENQUIRY ↗</a>
+</header>
+
+<main>
+
+  <!-- CITY HERO -->
+  <section class="city-hero" id="home">
+    <p class="eyebrow">RAJ MARKETING • MYSORE</p>
+
+    <h1>
+      H.D. KOTE
+      <span>WINDOW & MOSQUITO NET SOLUTIONS</span>
+    </h1>
+
+    <p>
+      Raj Marketing has completed installation work in H.D. Kote.
+      We are pleased with the response and support received from
+      customers in this area. We welcome new enquiries for quality
+      mosquito net and window solutions.
+    </p>
+
+    <a href="#contact" class="primary-btn">REQUEST AN ENQUIRY →</a>
+  </section>
+
+  <!-- ABOUT CITY -->
+  <section class="city-section" id="about">
+    <p class="eyebrow">OUR SERVICE AREA</p>
+
+    <h2 class="city-heading">
+      Serving <span>H.D. Kote.</span>
+    </h2>
+
+    <p class="city-intro">
+      From window mosquito nets to modern frame systems,
+      Raj Marketing offers solutions for residential and
+      commercial requirements. Contact us to discuss your
+      windows, doors, measurements and installation needs.
+    </p>
+
+    <a href="#contact" class="secondary-btn">ENQUIRE NOW ↗</a>
+  </section>
+
+  <!-- FIVE INSTALLATION PHOTOS -->
+  <section class="city-section" id="installations">
+    <p class="eyebrow">OUR RECENT INSTALLATIONS</p>
+
+    <h2 class="city-heading">
+      Work in <span>H.D. Kote.</span>
+    </h2>
+
+    <p class="city-intro">
+      A selection of installation photographs from our work.
+    </p>
+
+    <div class="city-slider-controls">
+      <button type="button" onclick="moveGallery(-1)" aria-label="Previous photos">‹</button>
+      <button type="button" onclick="moveGallery(1)" aria-label="Next photos">›</button>
+    </div>
+
+    <div class="city-gallery" id="cityGallery">
+      <div class="city-photo">
+        <img src="../images/city-hdkote-1.jpg" alt="Raj Marketing installation in H.D. Kote 1">
+      </div>
+
+      <div class="city-photo">
+        <img src="../images/city-hdkote-2.jpg" alt="Raj Marketing installation in H.D. Kote 2">
+      </div>
+
+      <div class="city-photo">
+        <img src="../images/city-hdkote-3.jpg" alt="Raj Marketing installation in H.D. Kote 3">
+      </div>
+
+      <div class="city-photo">
+        <img src="../images/city-hdkote-4.jpg" alt="Raj Marketing installation in H.D. Kote 4">
+      </div>
+
+      <div class="city-photo">
+        <img src="../images/city-hdkote-5.jpg" alt="Raj Marketing installation in H.D. Kote 5">
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="city-section" style="background:#101010">
+    <p class="eyebrow">OUR PRODUCT COLLECTION</p>
+
+    <h2 class="city-heading">
+      Find the right <span>solution.</span>
+    </h2>
+
+    <p class="city-intro">
+      Velcro System • Frame System • Pleated Net • Security
+      Pleated Net • Mesh Door System • Sliding Mesh •
+      Retractable Magnetic Screen • Window Security Grille.
+    </p>
+
+    <a href="../index.html#products" class="primary-btn">
+      EXPLORE ALL PRODUCTS →
+    </a>
+  </section>
+
+  <!-- ALL 10 VIDEOS -->
+  <section class="city-video-section">
+    <p class="eyebrow">RAJ MARKETING SHOWCASE</p>
+
+    <h2 class="city-heading">
+      Watch our <span>work.</span>
+    </h2>
+
+    <p class="city-intro">
+      View our product and installation videos.
+      Tap any video to play it.
+    </p>
+
+    <div class="city-video-track">
+
+      <div class="city-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="../images/about-video-1.mp4" type="video/mp4">
+        </video>
+        <p>Raj Marketing Video 01</p>
+      </div>
+
+      <div class="city-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="../images/about-video-2.mp4" type="video/mp4">
+        </video>
+        <p>Raj Marketing Video 02</p>
+      </div>
+
+      <div class="city-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="../images/about-video-3.mp4" type="video/mp4">
+        </video>
+        <p>Raj Marketing Video 03</p>
+      </div>
+
+      <div class="city-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="../images/about-video-4.mp4" type="video/mp4">
+        </video>
+        <p>Raj Marketing Video 04</p>
+      </div>
+
+      <div class="city-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="../images/about-video-5.mp4" type="video/mp4">
+        </video>
+        <p>Raj Marketing Video 05</p>
+      </div>
+
+      <div class="city-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="../images/about-video-6.mp4" type="video/mp4">
+        </video>
+        <p>Raj Marketing Video 06</p>
+      </div>
+
+      <div class="city-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="../images/about-video-7.mp4" type="video/mp4">
+        </video>
+        <p>Raj Marketing Video 07</p>
+      </div>
+
+      <div class="city-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="../images/about-video-8.mp4" type="video/mp4">
+        </video>
+        <p>Raj Marketing Video 08</p>
+      </div>
+
+      <div class="city-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="../images/about-video-9.mp4" type="video/mp4">
+        </video>
+        <p>Raj Marketing Video 09</p>
+      </div>
+
+      <div class="city-video-card">
+        <video controls playsinline preload="metadata">
+          <source src="../images/about-video-10.mp4" type="video/mp4">
+        </video>
+        <p>Raj Marketing Video 10</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ENQUIRY FORM -->
+  <section class="city-enquiry" id="contact">
+    <div class="enquiry-container">
+
+      <p class="eyebrow">CUSTOMER ENQUIRY</p>
+
+      <h2>Request a <span>Call Back.</span></h2>
+
+      <p>
+        Fill in your details. Your enquiry will open in WhatsApp
+        for you to review and send to Raj Marketing.
+      </p>
+
+      <form id="cityEnquiryForm">
+
+        <div class="enquiry-grid">
+
+          <div class="enquiry-field">
+            <label for="customerName">Customer Name *</label>
+            <input id="customerName" name="customerName" required>
+          </div>
+
+          <div class="enquiry-field">
+            <label for="mobile">Mobile Number *</label>
+            <input id="mobile" name="mobile" type="tel"
+              inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+              placeholder="10 digit mobile number" required>
+          </div>
+
+          <div class="enquiry-field full">
+            <label for="address">Full Address *</label>
+            <textarea id="address" name="address"
+              placeholder="House number, street, area, city" required></textarea>
+          </div>
+
+          <div class="enquiry-field">
+            <label for="date">Preferred Installation Date</label>
+            <input id="date" name="date" type="date">
+          </div>
+
+          <div class="enquiry-field">
+            <label for="netType">Type of Net *</label>
+            <select id="netType" name="netType" required>
+              <option value="">Select product</option>
+              <option>Velcro System</option>
+              <option>Frame System</option>
+              <option>Pleated Net</option>
+              <option>Security Pleated Net</option>
+              <option>Mesh Door System</option>
+              <option>Sliding Mesh</option>
+              <option>Retractable Magnetic Screen</option>
+              <option>Window Security Grille</option>
+              <option>Need Product Guidance</option>
+            </select>
+          </div>
+
+          <div class="enquiry-field">
+            <label for="frameColour">Frame / System Colour</label>
+            <select id="frameColour" name="frameColour">
+              <option>Not Sure</option>
+              <option>White</option>
+              <option>Black</option>
+              <option>Ivory</option>
+              <option>Brown</option>
+              <option>Teakwood</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="enquiry-field">
+            <label for="meshColour">Mesh Colour</label>
+            <select id="meshColour" name="meshColour">
+              <option>Not Sure</option>
+              <option>Black</option>
+              <option>Grey</option>
+              <option>Bright / Silver</option>
+            </select>
+          </div>
+
+          <div class="enquiry-field">
+            <label for="requirement">Requirement For</label>
+            <select id="requirement" name="requirement">
+              <option>Windows</option>
+              <option>Doors</option>
+              <option>Both Windows and Doors</option>
+            </select>
+          </div>
+
+          <div class="enquiry-field">
+            <label for="measurements">Approx. Measurements</label>
+            <input id="measurements" name="measurements"
+              placeholder="Width × Height (optional)">
+          </div>
+
+          <div class="enquiry-field full">
+            <label for="message">Additional Message</label>
+            <textarea id="message" name="message"
+              placeholder="Tell us about your requirement"></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" class="enquiry-submit">
+          CONTINUE TO WHATSAPP ↗
+        </button>
+
+        <p class="enquiry-note">
+          WhatsApp will open with your enquiry prepared.
+          Please review the details and press Send yourself.
+        </p>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="city-faq" id="faq">
+    <div class="faq-container">
+
+      <p class="eyebrow">CUSTOMER QUESTIONS</p>
+
+      <h2 class="city-heading">
+        Frequently Asked <span>Questions.</span>
+      </h2>
+
+      <p class="city-intro">
+        Learn more about mosquito net products, maintenance,
+        installation and our services in H.D. Kote.
+      </p>
+
+      <details class="faq-item">
+        <summary>Does Raj Marketing provide mosquito net installation in H.D. Kote?</summary>
+        <p>Yes. Raj Marketing Mysore accepts enquiries for mosquito net products and installation requirements in H.D. Kote. Contact us with your location and product details to check availability.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Which mosquito net systems are available?</summary>
+        <p>We offer Velcro mosquito nets, aluminium frame systems, pleated nets, security pleated nets, mesh door systems, sliding mesh systems and other window screen solutions.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do I maintain mosquito nets?</summary>
+        <p>Clean the mesh regularly using a soft brush or dry cloth. For light dirt, use a slightly damp cloth and mild cleaning solution. Avoid harsh chemicals, sharp objects and excessive force. Follow the maintenance instructions suitable for your selected system.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is the difference between Velcro and Frame System?</summary>
+        <p>Velcro System uses a fastening strip to attach mesh around the window frame and can be removed for cleaning. Frame System uses a separate fitted frame to hold the mesh in position. The suitable option depends on your window design and usage.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Are pleated mosquito nets suitable for doors?</summary>
+        <p>Pleated mesh systems are designed for convenient opening and closing and can be suitable for selected door openings. The correct system depends on the available space and door measurements.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>What are the demonstration or site visit charges?</summary>
+        <p>The visit charge is ₹15 per kilometre. For H.D. Kote, the approximate one-way distance from Mysore is 50 km. The estimated one-way charge is ₹750. The final amount depends on the actual address and confirmed travel distance.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can Raj Marketing repair an existing mosquito net?</summary>
+        <p>Repair or mesh replacement may be possible depending on the existing frame, product type and condition. Send a photo and details for assessment.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How can I request a quotation?</summary>
+        <p>Submit the enquiry form with your product choice, address, quantity and measurements if available. The team can review your requirements and contact you.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does Raj Marketing serve areas outside H.D. Kote?</summary>
+        <p>Customers from nearby towns and areas can contact Raj Marketing Mysore to check service availability and installation arrangements.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How can I contact Raj Marketing?</summary>
+        <p>Call or WhatsApp <a class="green" href="https://wa.me/919483037385">9483037385</a> for product enquiries and assistance.</p>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section">
+    <p class="eyebrow">RAJ MARKETING • MYSORE</p>
+
+    <h2>
+      Let's discuss your
+      <span>window requirements.</span>
+    </h2>
+
+    <p>Call Raj Marketing for product and installation enquiries.</p>
+
+    <div class="contact-details">
+      <div>
+        <span>BUSINESS</span>
+        <h3>Raj Marketing</h3>
+      </div>
+
+      <div>
+        <span>SERVICE AREA</span>
+        <h3>H.D. Kote</h3>
+      </div>
+
+      <div>
+        <span>PHONE</span>
+        <h3><a class="city-phone" href="tel:+919483037385">9483037385</a></h3>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <a href="../index.html#home" class="logo">
+    RAJ<span>MARKETING</span>
+    <small>MYSORE</small>
+  </a>
+
+  <p>Premium Mosquito Net & Window Solutions.</p>
+
+  <div class="footer-links">
+    <a href="../index.html#home">Home</a>
+    <a href="../index.html#products">Products</a>
+    <a href="../index.html#about">About Us</a>
+    <a href="../index.html#contact">Contact</a>
+  </div>
+
+  <div class="footer-bottom">
+    © <span id="year"></span> Raj Marketing, Mysore. All Rights Reserved.
+  </div>
+</footer>
+
+<div class="city-visitor">
+  Visits on this device:
+  <strong id="visitorCount">0</strong>
+</div>
+
+<script>
+  // Current year
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  // Five photo slider
+  function moveGallery(direction) {
+    const gallery = document.getElementById("cityGallery");
+    const slide = gallery.querySelector(".city-photo");
+
+    if (!slide) return;
+
+    gallery.scrollBy({
+      left: direction * (slide.offsetWidth + 20),
+      behavior: "smooth"
+    });
+  }
+
+  // Pause other videos when one starts playing
+  document.querySelectorAll(".city-video-card video").forEach(video => {
+    video.addEventListener("play", () => {
+      document.querySelectorAll(".city-video-card video").forEach(other => {
+        if (other !== video) other.pause();
+      });
+    });
+  });
+
+  // WhatsApp enquiry preview
+  document.getElementById("cityEnquiryForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!this.reportValidity()) return;
+
+    const data = new FormData(this);
+
+    const message = `
+RAJ MARKETING - CUSTOMER ENQUIRY
+
+Service Area: H.D. Kote
+
+Customer Name: ${data.get("customerName")}
+Mobile Number: ${data.get("mobile")}
+Address: ${data.get("address")}
+Preferred Date: ${data.get("date") || "Not specified"}
+
+Type of Net: ${data.get("netType")}
+Frame / System Colour: ${data.get("frameColour")}
+Mesh Colour: ${data.get("meshColour")}
+Requirement For: ${data.get("requirement")}
+Measurements: ${data.get("measurements") || "Not specified"}
+
+Additional Message:
+${data.get("message") || "None"}
+
+Please contact me regarding this enquiry.
+    `.trim();
+
+    const whatsappURL =
+      "https://wa.me/919483037385?text=" +
+      encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+  });
+
+  // Device-local visitor counter, not a shared website total
+  const visitorKey = "rajMarketingHDKoteVisits";
+  let visits = Number(localStorage.getItem(visitorKey) || 0);
+
+  visits++;
+  localStorage.setItem(visitorKey, visits);
+
+  document.getElementById("visitorCount").textContent = visits;
+</script>
+
+</body>
+</html>
