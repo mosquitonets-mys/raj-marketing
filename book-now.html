@@ -1,1 +1,103 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Book Now | Raj Marketing Mysore</title><meta name="description" content="Online booking will be added in a future update."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="simple-page"><a class="simple-brand" href="index.html">RAJ MARKETING <small>MYSORE</small></a><p class="eyebrow">RAJ MARKETING • MYSORE</p><h1>Book Now</h1><p>Online booking will be added in a future update.</p><p class="coming-soon">THIS PAGE IS RESERVED FOR THE UPCOMING ONLINE SERVICE.</p><a class="primary-btn" href="index.html">← BACK TO WEBSITE</a><p class="simple-phone"><a href="tel:+919483037385">+91 94830 37385</a></p></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Now | Raj Marketing Mysore</title>
+  <meta name="description" content="Book mosquito net installation, rework, or site visit with Raj Marketing Mysore.">
+  <meta name="theme-color" content="#080808">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .page-hero { padding: 85px 7%; background: radial-gradient(ellipse at 80% 40%, #202020, transparent 55%), #080808; text-align: center; }
+    .page-hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(34px, 5vw, 55px); font-weight: 800; color: #176b35; line-height: 1.2; margin-bottom: 20px; }
+    .page-hero p { max-width: 750px; margin: 20px auto; color: #aaa; font-size: 14px; }
+    .page-section { padding: 85px 7%; }
+    .page-heading { font-family: 'Montserrat', sans-serif; font-size: clamp(27px, 4vw, 40px); margin-bottom: 18px; }
+    .page-heading span { color: #999; }
+    .page-intro { color: #aaa; max-width: 760px; font-size: 13px; margin-bottom: 35px; }
+    .book-container { max-width: 850px; margin: auto; background: #151515; border: 1px solid #333; padding: 35px; }
+    .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .book-field { display: flex; flex-direction: column; gap: 7px; }
+    .book-field.full { grid-column: 1 / -1; }
+    .book-field label { color: #ccc; font-size: 11px; }
+    .book-field input, .book-field select, .book-field textarea { width: 100%; padding: 13px; background: #080808; border: 1px solid #444; color: white; font-family: 'Poppins', sans-serif; font-size: 12px; border-radius: 0; }
+    .book-field textarea { min-height: 100px; resize: vertical; }
+    .book-submit { width: 100%; border: none; margin-top: 25px; padding: 16px; background: #25d366; color: #061b0d; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .book-note { color: #888; font-size: 10px; margin-top: 12px; }
+    .city-visitor { text-align: center; padding: 25px; background: #080808; color: #aaa; font-size: 11px; }
+    .city-visitor strong { color: #fff; font-family: 'Montserrat', sans-serif; font-size: 17px; }
+    .city-phone { color: #25d366; font-weight: 800; }
+    @media(max-width: 600px) { .page-hero { padding: 65px 6%; } .page-section { padding: 65px 6%; } .book-container { padding: 22px 16px; } .book-grid { grid-template-columns: 1fr; } .book-field.full { grid-column: auto; } }
+  </style>
+</head>
+<body>
+<header class="header">
+  <a href="../index.html#home" class="logo">RAJ<span>MARKETING</span><small>MYSORE</small></a>
+  <nav class="navigation">
+    <a href="../index.html#home">Home</a>
+    <a href="../index.html#products">Products</a>
+    <a href="../index.html#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="header-btn">GET ENQUIRY ↗</a>
+</header>
+<main>
+  <section class="page-hero" id="home">
+    <p class="eyebrow">RAJ MARKETING • MYSORE</p>
+    <h1>BOOK NOW</h1>
+    <p>Schedule a product demonstration, site visit, or installation enquiry with Raj Marketing Mysore. Fill in your details below and continue to WhatsApp.</p>
+  </section>
+  <section class="page-section" id="contact">
+    <div class="book-container">
+      <p class="eyebrow">BOOKING FORM</p>
+      <h2 class="page-heading">Request a <span>Booking.</span></h2>
+      <p class="page-intro">Fill in your details. Your booking enquiry will open in WhatsApp for review.</p>
+      <form id="bookForm">
+        <div class="book-grid">
+          <div class="book-field"><label for="name">Customer Name *</label><input id="name" name="name" required></div>
+          <div class="book-field"><label for="mobile">Mobile Number *</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required></div>
+          <div class="book-field full"><label for="address">Full Address *</label><textarea id="address" name="address" placeholder="House number, street, area, city" required></textarea></div>
+          <div class="book-field"><label for="date">Preferred Date</label><input id="date" name="date" type="date"></div>
+          <div class="book-field"><label for="service">Service Type *</label><select id="service" name="service" required><option value="">Select service</option><option>Installation</option><option>Rework / Repair</option><option>Site Visit / Demonstration</option><option>Product Guidance</option></select></div>
+          <div class="book-field"><label for="product">Product</label><select id="product" name="product"><option>Not Sure</option><option>Velcro System</option><option>Frame System</option><option>Pleated Net</option><option>Security Pleated Net</option><option>Mesh Door System</option><option>Sliding Mesh</option><option>Retractable Magnetic Screen</option><option>Window Security Grille</option></select></div>
+          <div class="book-field"><label for="city">City / Town *</label><input id="city" name="city" required placeholder="Enter your city"></div>
+          <div class="book-field full"><label for="message">Additional Message</label><textarea id="message" name="message" placeholder="Describe your requirement"></textarea></div>
+        </div>
+        <button type="submit" class="book-submit">CONTINUE TO WHATSAPP ↗</button>
+        <p class="book-note">WhatsApp will open with your booking details prepared. Please review and press Send.</p>
+      </form>
+    </div>
+  </section>
+  <section class="contact-section">
+    <p class="eyebrow">RAJ MARKETING • MYSORE</p>
+    <h2>Let's discuss your <span>window requirements.</span></h2>
+    <p>Call Raj Marketing for product and installation enquiries.</p>
+    <div class="contact-details">
+      <div><span>BUSINESS</span><h3>Raj Marketing</h3></div>
+      <div><span>PHONE</span><h3><a class="city-phone" href="tel:+919483037385">9483037385</a></h3></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <a href="../index.html#home" class="logo">RAJ<span>MARKETING</span><small>MYSORE</small></a>
+  <p>Premium Mosquito Net & Window Solutions.</p>
+  <div class="footer-links"><a href="../index.html#home">Home</a><a href="../index.html#products">Products</a><a href="../index.html#about">About Us</a><a href="../index.html#contact">Contact</a></div>
+  <div class="footer-bottom">© <span id="year"></span> Raj Marketing, Mysore. All Rights Reserved.</div>
+</footer>
+<div class="city-visitor">Visits on this device: <strong id="visitorCount">0</strong></div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("bookForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    if (!this.reportValidity()) return;
+    const d = new FormData(this);
+    const msg = `RAJ MARKETING - BOOKING ENQUIRY\n\nCustomer Name: ${d.get("name")}\nMobile: ${d.get("mobile")}\nAddress: ${d.get("address")}\nCity: ${d.get("city")}\nPreferred Date: ${d.get("date") || "Not specified"}\nService Type: ${d.get("service")}\nProduct: ${d.get("product")}\n\nMessage:\n${d.get("message") || "None"}`;
+    window.open("https://wa.me/919483037385?text=" + encodeURIComponent(msg), "_blank");
+  });
+  const key = "rajMarketingBookVisits"; let v = Number(localStorage.getItem(key) || 0); v++; localStorage.setItem(key, v); document.getElementById("visitorCount").textContent = v;
+</script>
+</body>
+</html>
