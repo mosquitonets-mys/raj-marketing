@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Price Calculator | Raj Marketing Mysore</title>
-  <meta name="description" content="Estimate mosquito net installation cost with Raj Marketing Mysore price calculator.">
+  <title>Payment & Refund Policy | Raj Marketing Mysore</title>
+  <meta name="description" content="Payment and refund policy for Raj Marketing Mysore mosquito net services.">
   <meta name="theme-color" content="#080808">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,22 +17,14 @@
     .page-section { padding: 85px 7%; }
     .page-heading { font-family: 'Montserrat', sans-serif; font-size: clamp(27px, 4vw, 40px); margin-bottom: 18px; }
     .page-heading span { color: #999; }
-    .page-intro { color: #aaa; max-width: 760px; font-size: 13px; margin-bottom: 35px; }
-    .calc-container { max-width: 850px; margin: auto; background: #151515; border: 1px solid #333; padding: 35px; }
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .calc-field { display: flex; flex-direction: column; gap: 7px; }
-    .calc-field.full { grid-column: 1 / -1; }
-    .calc-field label { color: #ccc; font-size: 11px; }
-    .calc-field input, .calc-field select { width: 100%; padding: 13px; background: #080808; border: 1px solid #444; color: white; font-family: 'Poppins', sans-serif; font-size: 12px; border-radius: 0; }
-    .calc-btn { width: 100%; border: none; margin-top: 25px; padding: 16px; background: #25d366; color: #061b0d; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; }
-    .calc-result { display: none; margin-top: 20px; padding: 20px; background: #080808; border: 1px solid #25d366; }
-    .calc-result.show { display: block; }
-    .calc-result h3 { color: #25d366; font-family: 'Montserrat', sans-serif; font-size: 17px; margin-bottom: 10px; }
-    .calc-result p { color: #ddd; font-size: 13px; line-height: 1.8; }
+    .policy-container { max-width: 850px; margin: auto; }
+    .policy-item { margin-bottom: 28px; }
+    .policy-item h3 { font-family: 'Montserrat', sans-serif; font-size: 17px; color: #fff; margin-bottom: 10px; }
+    .policy-item p { color: #aaa; font-size: 13px; line-height: 1.9; }
     .city-visitor { text-align: center; padding: 25px; background: #080808; color: #aaa; font-size: 11px; }
     .city-visitor strong { color: #fff; font-family: 'Montserrat', sans-serif; font-size: 17px; }
     .city-phone { color: #25d366; font-weight: 800; }
-    @media(max-width: 600px) { .page-hero { padding: 65px 6%; } .page-section { padding: 65px 6%; } .calc-container { padding: 22px 16px; } .calc-grid { grid-template-columns: 1fr; } .calc-field.full { grid-column: auto; } }
+    @media(max-width: 600px) { .page-hero { padding: 65px 6%; } .page-section { padding: 65px 6%; } }
   </style>
 </head>
 <body>
@@ -44,32 +36,23 @@
 <main>
   <section class="page-hero" id="home">
     <p class="eyebrow">RAJ MARKETING • MYSORE</p>
-    <h1>PRICE CALCULATOR</h1>
-    <p>Get a rough estimate for your mosquito net installation. Final pricing depends on site measurement and product selection.</p>
+    <h1>PAYMENT & REFUND</h1>
+    <p>Understand our payment terms and refund policy for products and installation services.</p>
   </section>
-  <section class="page-section" id="contact">
-    <div class="calc-container">
-      <p class="eyebrow">ESTIMATE TOOL</p>
-      <h2 class="page-heading">Calculate your <span>estimate.</span></h2>
-      <p class="page-intro">This calculator provides an indicative estimate only. Actual charges are confirmed after site inspection.</p>
-      <form id="calcForm">
-        <div class="calc-grid">
-          <div class="calc-field"><label for="netType">Type of Net *</label><select id="netType" required><option value="">Select product</option><option value="500">Velcro System (₹500/unit)</option><option value="800">Frame System (₹800/unit)</option><option value="1200">Pleated Net (₹1200/unit)</option><option value="1500">Security Pleated Net (₹1500/unit)</option><option value="1000">Mesh Door System (₹1000/unit)</option><option value="1400">Sliding Mesh (₹1400/unit)</option><option value="1300">Retractable Magnetic Screen (₹1300/unit)</option><option value="900">Window Security Grille (₹900/unit)</option></select></div>
-          <div class="calc-field"><label for="quantity">Quantity (windows / doors) *</label><input id="quantity" type="number" min="1" value="1" required></div>
-          <div class="calc-field"><label for="visit">Site Visit Required?</label><select id="visit"><option value="0">No</option><option value="1">Yes (add visit charge)</option></select></div>
-          <div class="calc-field"><label for="distance">Distance from Mysore (km)</label><input id="distance" type="number" min="0" value="0"></div>
-        </div>
-        <button type="submit" class="calc-btn">CALCULATE ESTIMATE →</button>
-      </form>
-      <div class="calc-result" id="calcResult">
-        <h3>Estimated Cost</h3>
-        <p id="calcText"></p>
-      </div>
+  <section class="page-section">
+    <div class="policy-container">
+      <p class="eyebrow">POLICY</p>
+      <h2 class="page-heading">Payment & <span>Refund Policy.</span></h2>
+      <div class="policy-item"><h3>Payment Terms</h3><p>Payment for products and installation services is accepted via cash, UPI, or bank transfer. Advance payment may be required for custom-sized orders and site visits.</p></div>
+      <div class="policy-item"><h3>Site Visit Charges</h3><p>Site visits and product demonstrations are chargeable at ₹15 per kilometre. The estimated one-way charge depends on distance from Mysore. Exact charges are confirmed before appointment.</p></div>
+      <div class="policy-item"><h3>Cancellation</h3><p>Orders for standard products may be cancelled before installation. Custom-sized orders cannot be cancelled once production begins. Cancellation requests must be communicated via WhatsApp or phone.</p></div>
+      <div class="policy-item"><h3>Refund Eligibility</h3><p>Refunds are considered for defective products reported within 48 hours of installation. Manufacturing defects will be repaired or replaced at our discretion. Refunds are not applicable for damage caused by improper use or third-party modifications.</p></div>
+      <div class="policy-item"><h3>Refund Timeline</h3><p>Approved refunds are processed within 7–10 working days via the original payment method. Site visit charges are non-refundable once the visit has been completed.</p></div>
     </div>
   </section>
-  <section class="contact-section">
+  <section class="contact-section" id="contact">
     <p class="eyebrow">RAJ MARKETING • MYSORE</p>
-    <h2>Need a precise quote? <span>Contact us.</span></h2>
+    <h2>Questions about payment? <span>Contact us.</span></h2>
     <p>Call Raj Marketing for product and installation enquiries.</p>
     <div class="contact-details"><div><span>BUSINESS</span><h3>Raj Marketing</h3></div><div><span>PHONE</span><h3><a class="city-phone" href="tel:+919483037385">9483037385</a></h3></div></div>
   </section>
@@ -83,19 +66,7 @@
 <div class="city-visitor">Visits on this device: <strong id="visitorCount">0</strong></div>
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
-  document.getElementById("calcForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    const rate = Number(document.getElementById("netType").value || 0);
-    const qty = Number(document.getElementById("quantity").value || 0);
-    const visit = Number(document.getElementById("visit").value || 0);
-    const dist = Number(document.getElementById("distance").value || 0);
-    const productCost = rate * qty;
-    const visitCost = visit ? dist * 15 : 0;
-    const total = productCost + visitCost;
-    document.getElementById("calcText").textContent = `Product estimate: ₹${productCost} (${qty} × ₹${rate})\nVisit charge: ₹${visitCost}\nEstimated total: ₹${total}\n\nNote: This is an indicative estimate only. Final price depends on site measurement.`;
-    document.getElementById("calcResult").classList.add("show");
-  });
-  const key = "rajMarketingCalcVisits"; let v = Number(localStorage.getItem(key) || 0); v++; localStorage.setItem(key, v); document.getElementById("visitorCount").textContent = v;
+  const key = "rajMarketingPaymentVisits"; let v = Number(localStorage.getItem(key) || 0); v++; localStorage.setItem(key, v); document.getElementById("visitorCount").textContent = v;
 </script>
 </body>
 </html>
