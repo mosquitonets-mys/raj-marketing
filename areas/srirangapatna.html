@@ -653,4 +653,147 @@
 
   <details class="faq-item">
    <summary>Are pleated mosquito nets suitable for doors?</summary>
-   <p>Pleated mesh systems are designed for convenient opening and closing and can be suitable for selected door openings. The correct system depends on the available space and door 
+   <p>Pleated mesh systems are designed for convenient opening and closing and can be suitable for selected door openings. The correct system depends on the available space and door measurements.</p>
+  </details>
+
+  <div class="faq-item">
+      <h3>6. What are the demonstration or site visit charges?</h3>
+      <p>The visit charge is ₹15 per kilometre. For Srirangapatna, the approximate one-way distance from Mysore is 15 km. The estimated one-way charge is ₹225. The final amount depends on the actual address and confirmed travel distance.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>7. Can Raj Marketing repair an existing mosquito net?</h3>
+      <p>Repair or mesh replacement may be possible depending on the existing frame, product type and condition. Send a photo and details for assessment.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>8. How can I request a quotation?</h3>
+      <p>Submit the enquiry form with your product choice, address, quantity and measurements if available. The team can review your requirements and contact you.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>9. Does Raj Marketing serve areas outside Srirangapatna?</h3>
+      <p>Customers from nearby towns and areas can contact Raj Marketing Mysore to check service availability and installation arrangements.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>10. How can I contact Raj Marketing?</h3>
+      <p>Call or WhatsApp <a class="green" href="https://wa.me/919483037385">9483037385</a> for product enquiries and assistance.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title">
+    <h2>Contact <span class="green">Raj Marketing</span></h2>
+    <p>Mysore, Karnataka</p>
+    <a class="btn" href="tel:9483037385">Call 9483037385</a>
+    <a class="btn btn-outline" href="https://wa.me/919483037385">WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <p class="brand">RAJ <span>MARKETING</span></p>
+  <p>Mosquito Net Manufacturer & Installation Services</p>
+  <p>Serving Srirangapatna and nearby areas, subject to service confirmation.</p>
+  <p>Phone: <a href="tel:9483037385">9483037385</a></p>
+  <p>© <span id="year"></span> Raj Marketing Mysore. All Rights Reserved.</p>
+  <p>Page Visits: <span id="visitorCount">0</span></p>
+</footer>
+
+<script>
+const productDescriptions = {
+  "Velcro System":
+    "A removable mosquito mesh fixed using Velcro tape. Clean gently with a soft brush or damp cloth. Avoid pulling the mesh forcefully.",
+  "Aluminium Frame System":
+    "A mosquito mesh fitted into an aluminium frame. Clean the mesh gently and wipe the frame with a soft cloth. Avoid bending the frame.",
+  "Pleated Net":
+    "A foldable mesh system that slides open and closed. Keep the track clean and operate the net gently. Do not force the pleats.",
+  "Security Pleated Net":
+    "A pleated mesh solution for selected openings. Keep the running track clean and follow the product-specific maintenance instructions.",
+  "Mesh Door System":
+    "A framed mesh door designed to help reduce insects entering through a doorway. Clean the mesh gently and check hinges or rollers periodically.",
+  "Double Mesh Door":
+    "A double-panel mesh door arrangement for suitable openings. Keep both panels and their tracks clean for smooth operation.",
+  "Sliding Mesh":
+    "A sliding mesh panel for compatible windows or doors. Remove dust from the track regularly and slide gently.",
+  "Retractable Magnetic Screen":
+    "A retractable or magnetic screen option for suitable openings. Clean gently and avoid sharp objects or excessive pulling.",
+  "Window Security Grille":
+    "A window grille option for selected window requirements. Maintenance depends on the material and installation type.",
+  "Repair / Rework":
+    "Repair or mesh replacement for selected existing systems. Share photos and product details so the work can be assessed.",
+  "Demonstration / Site Visit":
+    "Request a product demonstration or site visit. Visit charges are ₹15 per kilometre; final distance and charges are confirmed using your address.",
+  "Product Guidance":
+    "Tell us about your window or door. Our team can help you understand suitable product options, colours and measurements."
+};
+
+const productSelect = document.getElementById("product");
+const descriptionBox = document.getElementById("productDescription");
+const visitBox = document.getElementById("visitBox");
+
+productSelect.addEventListener("change", function () {
+  const selected = this.value;
+
+  if (selected && productDescriptions[selected]) {
+    descriptionBox.textContent = productDescriptions[selected];
+    descriptionBox.style.display = "block";
+  } else {
+    descriptionBox.textContent = "";
+    descriptionBox.style.display = "none";
+  }
+
+  visitBox.style.display =
+    selected === "Demonstration / Site Visit" ? "block" : "none";
+});
+
+document.getElementById("enquiryForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const getValue = id =>
+    document.getElementById(id).value.trim() || "Not provided";
+
+  const message =
+`RAJ MARKETING MYSORE - CUSTOMER ENQUIRY
+
+Customer Name: ${getValue("customerName")}
+Mobile Number: ${getValue("mobile")}
+City / Area: ${getValue("city")}
+Address: ${getValue("address")}
+
+Product: ${getValue("product")}
+Frame Colour: ${getValue("frameColour")}
+Mesh Colour: ${getValue("meshColour")}
+Installation Required: ${getValue("installation")}
+Quantity: ${getValue("quantity")}
+Measurements: ${getValue("measurements")}
+Preferred Visit Date: ${getValue("appointment")}
+Additional Requirements: ${getValue("message")}
+
+Enquiry Source: Raj Marketing Srirangapatna Website`;
+
+  document.getElementById("previewText").textContent = message;
+
+  const whatsappURL =
+    "https://wa.me/919483037385?text=" + encodeURIComponent(message);
+
+  document.getElementById("whatsappLink").href = whatsappURL;
+  document.getElementById("preview").style.display = "block";
+
+  document.getElementById("preview").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+let visits = Number(localStorage.getItem("rajMarketingSrirangapatnaVisits") || 0);
+visits++;
+localStorage.setItem("rajMarketingSrirangapatnaVisits", visits);
+document.getElementById("visitorCount").textContent = visits;
+</script>
+
+</body>
+</html>
