@@ -25,6 +25,88 @@
 
   <link rel="stylesheet" href="style.css">
 
+  <style>
+    /* Christmas Animation Strip */
+    .christmas-strip {
+      position: relative;
+      width: 100%;
+      height: 54px;
+      background: #000000;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .christmas-track {
+      position: absolute;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      will-change: transform;
+      animation: santaRightToLeft 14s linear infinite;
+    }
+
+    .christmas-santa {
+      font-size: 1.35rem;
+      line-height: 1;
+      display: inline-block;
+    }
+
+    .christmas-text {
+      background: linear-gradient(90deg, #ff4d4d, #ffd700, #4ade80, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-transform: uppercase;
+    }
+
+    @keyframes santaRightToLeft {
+      0% {
+        transform: translateX(100vw);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    /* Responsive Recent Work Photos (portrait, landscape, square) */
+    .recent-gallery-slide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .recent-gallery-slide img {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
+      background: #080808;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Responsive Recent Work Video */
+    .recent-video-wrap video {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
+      background: #080808;
+      display: block;
+    }
+  </style>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,7 +132,16 @@
   <!-- HEADER COMPONENT -->
   <div id="site-header"></div>
 
-
+  <!-- CHRISTMAS ANIMATION STRIP -->
+  <div class="christmas-strip" aria-label="Merry Christmas animation">
+    <div class="christmas-track">
+      <span class="christmas-santa" aria-hidden="true">🛷🎅</span>
+      <span class="christmas-text">✨ Merry Christmas ✨</span>
+      <span class="christmas-santa" aria-hidden="true">🎄❄️</span>
+      <span class="christmas-text">Wishing You Joy &amp; Warmth — Raj Marketing Mysore</span>
+      <span class="christmas-santa" aria-hidden="true">🎅✨</span>
+    </div>
+  </div>
 
   <main>
 
@@ -147,7 +238,7 @@
             <p>PREMIUM SECURITY SOLUTION</p>
             <h3>Security Pleated Nets</h3>
             <p class="product-description">Security pleated net solution for selected door and opening requirements.</p>
-            <a class="product-enquiry" href="https://wa.me/919483037385?text=Hello%20Raj%20Marketing%2C%20I%20am%20interested%20in%20Security%20Pleated%20Nets." target="_blank" rel="noopener">BUY NOW ↗</a>
+            <a class="product-enquiry" href="products/security-pleated-nets.html">LEARN MORE ↗</a>
           </div>
         </article>
 
@@ -161,7 +252,7 @@
             <p>WOODEN WINDOW SOLUTIONS</p>
             <h3>Velcro System</h3>
             <p class="product-description">Economic and Premium Velcro mosquito net options.</p>
-            <a class="product-enquiry" href="https://wa.me/919483037385?text=Hello%20Raj%20Marketing%2C%20I%20am%20interested%20in%20Velcro%20System." target="_blank" rel="noopener">BUY NOW ↗</a>
+            <a class="product-enquiry" href="products/velcro-system.html">LEARN MORE ↗</a>
           </div>
         </article>
 
@@ -175,7 +266,7 @@
             <p>WINDOW SOLUTIONS</p>
             <h3>Frame System</h3>
             <p class="product-description">Aluminium frame with stainless steel mesh, in available frame colours and mesh finishes.</p>
-            <a class="product-enquiry" href="https://wa.me/919483037385?text=Hello%20Raj%20Marketing%2C%20I%20am%20interested%20in%20Frame%20System." target="_blank" rel="noopener">BUY NOW ↗</a>
+            <a class="product-enquiry" href="products/frame-system.html">LEARN MORE ↗</a>
           </div>
         </article>
 
@@ -189,7 +280,7 @@
             <p>WINDOW & DOOR SOLUTIONS</p>
             <h3>Pleated Nets</h3>
             <p class="product-description">Economic, Premium, Sliding, Double Sliding and SS Mesh Pleated options.</p>
-            <a class="product-enquiry" href="https://wa.me/919483037385?text=Hello%20Raj%20Marketing%2C%20I%20am%20interested%20in%20Pleated%20Nets." target="_blank" rel="noopener">BUY NOW ↗</a>
+            <a class="product-enquiry" href="products/pleated-nets.html">LEARN MORE ↗</a>
           </div>
         </article>
 
@@ -203,7 +294,7 @@
             <p>DOOR SOLUTIONS</p>
             <h3>Mesh Door System</h3>
             <p class="product-description">Single, Double and Foldable Mesh Door options.</p>
-            <a class="product-enquiry" href="https://wa.me/919483037385?text=Hello%20Raj%20Marketing%2C%20I%20am%20interested%20in%20Mesh%20Door%20System." target="_blank" rel="noopener">BUY NOW ↗</a>
+            <a class="product-enquiry" href="products/mesh-door-system.html">LEARN MORE ↗</a>
           </div>
         </article>
 
@@ -217,7 +308,7 @@
             <p>WINDOW SECURITY</p>
             <h3>Window Security Grille</h3>
             <p class="product-description">Double Sliding pleated nets installation for suitable big size doors wide openings.</p>
-            <a class="product-enquiry" href="https://wa.me/919483037385?text=Hello%20Raj%20Marketing%2C%20I%20am%20interested%20in%20Window%20Security%20Grille." target="_blank" rel="noopener">BUY NOW ↗</a>
+            <a class="product-enquiry" href="products/double-sliding-pleated-nets.html">LEARN MORE ↗</a>
           </div>
         </article>
 
@@ -231,7 +322,7 @@
             <p>DOOR SCREEN SOLUTIONS</p>
             <h3>Double Mesh Door Openavble System</h3>
             <p class="product-description">Double Mesh Door option for suitable back door small opening spaces.</p>
-            <a class="product-enquiry" href="https://wa.me/919483037385?text=Hello%20Raj%20Marketing%2C%20I%20am%20interested%20in%20Retractable%20Magnetic%20Screen%20Door." target="_blank" rel="noopener">BUY NOW ↗</a>
+            <a class="product-enquiry" href="products/double-mesh-door-openable-system.html">LEARN MORE ↗</a>
           </div>
         </article>
 
@@ -265,7 +356,7 @@
 
         <div class="recent-work-media">
           <div class="recent-video-wrap">
-            <video controls playsinline preload="metadata" poster="images/recent-work-video-cover.jpg">
+            <video autoplay muted loop playsinline controls preload="metadata" poster="images/recent-work-video-cover.jpg">
               <source src="images/recent-work-video.mp4" type="video/mp4">
               Your browser does not support the video element.
             </video>
@@ -366,7 +457,7 @@
       </div>
     </section>
 
-    <!-- SERVICE AREAS -->
+<!-- SERVICE AREAS -->
     <section class="service-areas-section" id="service-areas">
       <div class="section-heading"><div><p class="eyebrow">OUR SERVICE LOCATIONS</p><h2>Serving Mysore & <span>Nearby Cities.</span></h2></div>
       <p>Explore our mosquito net and window solution service locations around Mysore.</p></div>
