@@ -168,28 +168,6 @@
       "name": "Mysore"
     }
   }
-    (function () {
-      const countEl = document.getElementById('visitor-count');
-      if (!countEl) return;
-
-      fetch('https://api.counterapi.dev/v1/rajmarketingmysore-info/home/up')
-        .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          if (data && typeof data.count === 'number') {
-            countEl.textContent = data.count.toLocaleString('en-IN');
-          } else {
-            countEl.textContent = '1';
-          }
-        })
-        .catch(function (err) {
-          console.error('Visitor counter error:', err);
-          countEl.textContent = '—';
-        });
-    })();
-
   </script>
 </head>
 
@@ -595,6 +573,68 @@
   <div id="site-footer"></div>
 
   <script src="script.js"></script>
+  
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // Replace these with your real firebaseConfig values from Project settings
+    const firebaseConfig = {
+      apiKey: "AIzaSyBgACyfEFviNwNMsgIHNU0l_9cDnwK8VAA",
+  authDomain: "rajmarketingmysore.firebaseapp.com",
+  projectId: "rajmarketingmysore",
+  storageBucket: "rajmarketingmysore.firebasestorage.app",
+  messagingSenderId: "1062070566221",
+  appId: "1:1062070566221:web:2df66a004d82f92af28b04",
+  measurementId: "G-CX4EMJDFHM"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const countEl = document.getElementById("visitor-count");
+
+    async function updateVisitorCount() {
+      if (!countEl) return;
+
+      const counterRef = doc(db, "stats", "visitors");
+
+      try {
+        // Count once per browser session (avoids inflating on refresh)
+        const alreadyCounted = sessionStorage.getItem("rm_counted");
+
+        if (!alreadyCounted) {
+          const snap = await getDoc(counterRef);
+          if (!snap.exists()) {
+            await setDoc(counterRef, { count: 1 });
+          } else {
+            await updateDoc(counterRef, { count: increment(1) });
+          }
+          sessionStorage.setItem("rm_counted", "1");
+        }
+
+        // Display the latest global count
+        const updatedSnap = await getDoc(counterRef);
+        if (updatedSnap.exists()) {
+          const total = updatedSnap.data().count || 0;
+          countEl.textContent = total.toLocaleString("en-IN");
+        } else {
+          countEl.textContent = "1";
+        }
+      } catch (err) {
+        console.error("Firebase visitor counter error:", err);
+        countEl.textContent = "—";
+      }
+    }
+
+    updateVisitorCount();
+  </script>
+  
 </body>
 </html>
