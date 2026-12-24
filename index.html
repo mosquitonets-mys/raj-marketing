@@ -106,7 +106,7 @@
       display: block;
     }
 
-    /* Centered Global Visitor Counter Section */
+     /* Centered Global Visitor Counter Section (Plain Text) */
     .visitor-counter-section {
       width: 100%;
       padding: 28px 16px;
@@ -117,28 +117,22 @@
     }
 
     .visitor-counter-label {
-      margin: 0 0 10px 0;
+      margin: 0 0 6px 0;
       font-size: 0.72rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.65);
     }
 
-    .visitor-counter-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .visitor-counter-number {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
     }
 
-    .visitor-counter-badge img {
-      display: block;
-      height: 22px;
-      width: auto;
-    }
   </style>
 
   <script type="application/ld+json">
@@ -158,6 +152,23 @@
       "name": "Mysore"
     }
   }
+    (function () {
+      const countEl = document.getElementById('visitor-count');
+      if (!countEl) return;
+
+      fetch('https://api.counterapi.dev/v1/rajmarketingmysore.info/home/up')
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (data && typeof data.count === 'number') {
+            countEl.textContent = data.count.toLocaleString('en-IN');
+          } else {
+            countEl.textContent = '1';
+          }
+        })
+        .catch(function () {
+          countEl.textContent = '—';
+        });
+    })();
   </script>
 </head>
 
@@ -176,13 +187,10 @@
       <span class="christmas-santa" aria-hidden="true">🎅✨</span>
     </div>
   </div>
-
+  
   <main>
-
     <!-- HERO SECTION -->
-
     <section class="hero" id="home">
-
       <div class="hero-content">
         <p class="eyebrow">QUALITY • DESIGN • PROTECTION</p>
 
@@ -541,15 +549,10 @@
 
     </section>
 
-    <!-- VISITOR COUNTER -->
+        <!-- VISITOR COUNTER -->
     <section class="visitor-counter-section" aria-label="Website visitor count">
       <p class="visitor-counter-label">Total Visitors — rajmarketingmysore.info</p>
-      <div class="visitor-counter-badge">
-        <img
-          src="https://counterapi.com/counter.svg?ns=rajmarketingmysore.info&action=view&key=home&label=VISITORS&labelColor=%23080808&color=%231e3a8a"
-          alt="Total visitors to rajmarketingmysore.info"
-          loading="lazy">
-      </div>
+      <p class="visitor-counter-number" id="visitor-count">—</p>
     </section>
 
   </main>
