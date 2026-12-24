@@ -172,8 +172,11 @@
       const countEl = document.getElementById('visitor-count');
       if (!countEl) return;
 
-      fetch('https://api.counterapi.dev/v1/rajmarketingmysore.info/home/up')
-        .then(function (res) { return res.json(); })
+      fetch('https://api.counterapi.dev/v1/rajmarketingmysore-info/home/up')
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
         .then(function (data) {
           if (data && typeof data.count === 'number') {
             countEl.textContent = data.count.toLocaleString('en-IN');
@@ -181,10 +184,12 @@
             countEl.textContent = '1';
           }
         })
-        .catch(function () {
+        .catch(function (err) {
+          console.error('Visitor counter error:', err);
           countEl.textContent = '—';
         });
     })();
+
   </script>
 </head>
 
