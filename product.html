@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velcro Mosquito Net System | Raj Marketing Mysore</title>
+<meta name="description" content="Explore Raj Marketing's Velcro mosquito net system, Economic and Premium models, specifications, maintenance and an instant square-foot price calculator.">
+<meta name="keywords" content="Velcro mosquito net, Velcro mosquito net Mysore, mosquito mesh price, Economic Velcro net, Premium Velcro net, Raj Marketing">
+<meta name="author" content="Raj Marketing Mysore">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#080808">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{--green:#19d66b;--dark:#080808;--panel:#151515;--white:#fff;--muted:#bcbcbc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dark);color:var(--white);font-family:'Poppins',sans-serif}
+h1,h2,h3,.brand{font-family:'Montserrat',sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:99;background:rgba(0,0,0,.96);border-bottom:1px solid #292929;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:21px;font-weight:800;color:#fff;text-shadow:0 0 12px #b78b32}
+.brand span{color:var(--green)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-size:13px;color:#ddd}
+nav a:hover{color:var(--green)}
+.phone{color:var(--green);font-weight:700;white-space:nowrap}
+section{padding:55px 6%}
+.hero{padding:65px 6%;text-align:center;background:radial-gradient(ellipse at top,#183323 0%,#101510 35%,#080808 75%)}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5vw,56px);margin:12px 0}
+.hero p{max-width:760px;margin:0 auto;color:#d1d1d1;line-height:1.8}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--green);color:#001b0b;padding:12px 22px;border-radius:6px;font:700 14px 'Poppins',sans-serif;margin:8px 5px}
+.btn-outline{border:1px solid var(--green);background:transparent;color:var(--green)}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:clamp(24px,4vw,34px);margin:0 0 10px}
+.section-title p{color:var(--muted);line-height:1.7}
+.green{color:var(--green)}
+.panel{background:var(--panel);border:1px solid #292929;border-radius:14px;padding:22px;margin:18px 0}
+.tagline{font-size:clamp(18px,3vw,24px);font-weight:600;color:#f4f4f4;line-height:1.6}
+.slider{position:relative;max-width:920px;margin:25px auto 0;overflow:hidden;border-radius:14px;border:1px solid #333;background:#111}
+.slider-track{display:flex;transition:transform .45s ease}
+.slide{min-width:100%;height:420px;display:grid;place-items:center;background:#111}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide-fallback{color:#999;text-align:center;padding:25px}
+.slider-controls{display:flex;justify-content:center;align-items:center;gap:15px;margin-top:12px}
+.slider-controls button{background:#202020;border:1px solid #444;color:white;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+.dots{display:flex;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#555;border:0;padding:0}
+.dot.active{background:var(--green);transform:scale(1.25)}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.model-card{background:linear-gradient(145deg,#171717,#0d0d0d);border:1px solid #303030;border-radius:14px;padding:23px;position:relative}
+.model-card h3{color:var(--green);margin:0 0 8px}
+.price-label{font-size:28px;font-weight:800;color:var(--green);font-family:'Montserrat',sans-serif}
+.model-card p,.content-copy{color:#ccc;font-size:14px;line-height:1.85}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.spec{background:#121212;border:1px solid #292929;border-radius:12px;padding:18px 12px;text-align:center}
+.spec-circle{width:76px;height:76px;border-radius:50%;border:2px solid var(--green);margin:0 auto 12px;display:grid;place-items:center;background:#0b1d12;color:var(--green);font-size:26px;font-weight:700}
+.spec strong{display:block;font-size:13px}
+.spec small{display:block;color:#aaa;margin-top:5px;font-size:11px;line-height:1.5}
+.calc-wrap{max-width:850px;margin:auto;background:linear-gradient(145deg,#171717,#0c0c0c);border:1px solid #315b3f;border-radius:16px;padding:24px}
+.calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;color:#ddd;font-size:13px;margin:0 0 7px}
+input,select{width:100%;padding:12px;background:#080808;color:#fff;border:1px solid #444;border-radius:7px;font:14px 'Poppins',sans-serif}
+input:focus,select:focus{outline:1px solid var(--green);border-color:var(--green)}
+.unit-row{display:flex;gap:8px}
+.unit-row button{flex:1;padding:10px;border:1px solid #444;background:#101010;color:#ddd;border-radius:7px;cursor:pointer}
+.unit-row button.active{background:#12351f;border-color:var(--green);color:var(--green)}
+.result{margin-top:20px;padding:20px;background:#07190e;border:1px solid var(--green);border-radius:12px}
+.result-line{display:flex;justify-content:space-between;gap:15px;padding:7px 0;color:#ddd;font-size:14px}
+.total{font-size:clamp(25px,5vw,36px);font-family:'Montserrat',sans-serif;font-weight:800;color:var(--green);margin-top:8px}
+.note{font-size:12px;color:#aaa;line-height:1.7;margin-top:12px}
+.faq-item{padding:16px 0;border-bottom:1px solid #333}
+.faq-item h3{font-size:16px;color:var(--green)}
+.faq-item p{color:#ccc;font-size:13px;line-height:1.8}
+footer{padding:30px 6%;background:#030303;border-top:1px solid #333;text-align:center;color:#aaa;font-size:13px}
+footer a{color:var(--green)}
+@media(max-width:650px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;gap:12px}nav a{font-size:11px}section{padding:40px 5%}.two-col,.calc-grid{grid-template-columns:1fr}.slide{height:300px}.hero{padding:50px 5%}.calc-wrap{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">RAJ <span>MARKETING</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#details">Details</a>
+    <a href="#models">Models</a>
+    <a href="#specifications">Specifications</a>
+    <a href="#calculator">Price Checker</a>
+    <a href="#maintenance">Maintenance</a>
+  </nav>
+  <a class="phone" href="tel:9483037385">9483037385</a>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Raj Marketing • Mosquito Net Solutions</div>
+  <h1>Velcro <span class="green">System</span></h1>
+  <p class="tagline">Simple to install. Easy to remove. A cleaner way to keep insects out.</p>
+  <p>Explore our Economic and Premium Velcro mosquito mesh options, compare their features and calculate an estimated price based on your measurements.</p>
+  <a class="btn" href="#calculator">Check Price</a>
+  <a class="btn btn-outline" href="https://wa.me/919483037385">WhatsApp Enquiry</a>
+</section>
+
+<section id="details">
+  <div class="section-title">
+    <h2>Velcro System <span class="green">Overview</span></h2>
+    <p>A practical removable mosquito mesh solution for compatible windows and openings.</p>
+  </div>
+  <div class="panel">
+    <p class="content-copy">
+      The Velcro System uses a hook-and-loop fastening strip around the selected window opening.
+      The mosquito mesh attaches to the strip and can be removed when cleaning or access is required.
+      It is a suitable option for many standard window openings, subject to surface condition,
+      dimensions and site assessment.
+    </p>
+    <p class="content-copy">
+      The system is available in Economic and Premium options. The Premium option uses a
+      higher-grade mesh/finishing specification and is recommended where the customer wants
+      an upgraded material choice. Actual mesh specification, colour and suitability should be
+      confirmed before order.
+    </p>
+  </div>
+
+  <div class="slider" aria-label="Velcro System product image slider">
+    <div class="slider-track" id="sliderTrack">
+      <div class="slide"><img src="images/velcro-1.jpg" alt="Velcro mosquito net system view 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="slide-fallback" style="display:none">Add image: images/velcro-1.jpg</div></div>
+      <div class="slide"><img src="images/velcro-2.jpg" alt="Velcro mosquito net system view 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="slide-fallback" style="display:none">Add image: images/velcro-2.jpg</div></div>
+      <div class="slide"><img src="images/velcro-3.jpg" alt="Velcro mosquito net system view 3" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="slide-fallback" style="display:none">Add image: images/velcro-3.jpg</div></div>
+      <div class="slide"><img src="images/velcro-4.jpg" alt="Velcro mosquito net system view 4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="slide-fallback" style="display:none">Add image: images/velcro-4.jpg</div></div>
+      <div class="slide"><img src="images/velcro-5.jpg" alt="Velcro mosquito net system view 5" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="slide-fallback" style="display:none">Add image: images/velcro-5.jpg</div></div>
+    </div>
+  </div>
+  <div class="slider-controls">
+    <button type="button" id="prevSlide" aria-label="Previous image">‹</button>
+    <div class="dots" id="sliderDots"></div>
+    <button type="button" id="nextSlide" aria-label="Next image">›</button>
+  </div>
+</section>
+
+<section id="models">
+  <div class="section-title">
+    <h2>Choose Your <span class="green">Velcro Model</span></h2>
+    <p>Compare the two options before checking your estimated price.</p>
+  </div>
+  <div class="two-col">
+    <article class="model-card">
+      <h3>01 • Economic</h3>
+      <div class="price-label">₹70 <small style="font-size:13px;color:#aaa">/ sq.ft.</small></div>
+      <p>
+        A value-focused Velcro mosquito mesh option for customers looking for a practical
+        removable screen solution. Suitable for compatible window surfaces and standard
+        requirements. Final mesh type and finish are confirmed at enquiry/measurement.
+      </p>
+      <ul class="content-copy">
+        <li>Budget-friendly option</li>
+        <li>Removable mesh arrangement</li>
+        <li>Suitable for compatible smooth surfaces</li>
+        <li>Clean gently and handle carefully</li>
+      </ul>
+      <button class="btn" type="button" onclick="selectModel('economic')">Calculate Economic</button>
+    </article>
+    <article class="model-card">
+      <h3>02 • Premium</h3>
+      <div class="price-label">₹90 <small style="font-size:13px;color:#aaa">/ sq.ft.</small></div>
+      <p>
+        An upgraded Velcro system option for customers who prefer a premium mesh/finish
+        specification. It is also the model to select for the special ₹120 per sq.ft.
+        installation rate on aluminium sliding, UPVC, metal-window and tiled-wall surfaces.
+        Confirm the exact mesh specification and site suitability with Raj Marketing.
+      </p>
+      <ul class="content-copy">
+        <li>Premium model and finish option</li>
+        <li>Removable mesh arrangement</li>
+        <li>Special surface installation rate available</li>
+        <li>Gentle cleaning and careful removal recommended</li>
+      </ul>
+      <button class="btn" type="button" onclick="selectModel('premium')">Calculate Premium</button>
+    </article>
+  </div>
+  <div class="panel">
+    <h3 class="green">Important difference</h3>
+    <p class="content-copy">
+      Economic is the lower-cost model at ₹70/sq.ft. Premium is the upgraded model at
+      ₹90/sq.ft. For Premium installation on aluminium sliding, UPVC windows, metal windows
+      or tiled walls, select the special surface option in the price checker: ₹120/sq.ft.
+      The precise mesh material and included work should be confirmed in the final quotation.
+    </p>
+  </div>
+</section>
+
+<section id="specifications">
+  <div class="section-title">
+    <h2>Product <span class="green">Specifications</span></h2>
+    <p>Key system features. Final specifications depend on the selected mesh and site.</p>
+  </div>
+  <div class="spec-grid">
+    <div class="spec"><div class="spec-circle">01</div><strong>Fastening</strong><small>Hook-and-loop Velcro strip</small></div>
+    <div class="spec"><div class="spec-circle">02</div><strong>Mesh</strong><small>Economic or Premium option</small></div>
+    <div class="spec"><div class="spec-circle">03</div><strong>Fitment</strong><small>Measured to compatible opening</small></div>
+    <div class="spec"><div class="spec-circle">04</div><strong>Removal</strong><small>Mesh can be detached carefully</small></div>
+    <div class="spec"><div class="spec-circle">05</div><strong>Colour</strong><small>Confirm available mesh colours</small></div>
+    <div class="spec"><div class="spec-circle">06</div><strong>Use</strong><small>Windows and suitable openings</small></div>
+  </div>
+  <p class="note">The icons above are feature markers, not certified technical ratings. Ask the team for the exact mesh material, mesh count, colour availability and product-specific specifications before placing an order.</p>
+</section>
+
+<section id="calculator">
+  <div class="section-title">
+    <h2>Instant <span class="green">Price Checker</span></h2>
+    <p>Enter width, height and quantity to calculate the estimated square-foot price.</p>
+  </div>
+  <div class="calc-wrap">
+    <div class="calc-grid">
+      <div class="field">
+        <label for="model">Select Model</label>
+        <select id="model">
+          <option value="economic">Economic — ₹70 / sq.ft.</option>
+          <option value="premium">Premium — ₹90 / sq.ft.</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="surface">Installation Surface</label>
+        <select id="surface">
+          <option value="standard">Standard compatible surface</option>
+          <option value="special">Aluminium sliding / UPVC / metal window / tiled wall — Premium only</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="width">Width</label>
+        <input id="width" type="number" min="0" step="0.01" placeholder="Enter width">
+      </div>
+      <div class="field">
+        <label for="height">Height</label>
+        <input id="height" type="number" min="0" step="0.01" placeholder="Enter height">
+      </div>
+      <div class="field">
+        <label>Measurement Unit</label>
+        <div class="unit-row">
+          <button type="button" id="cmBtn" class="active" onclick="setUnit('cm')">Centimetres (cm)</button>
+          <button type="button" id="inchBtn" onclick="setUnit('inch')">Inches</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="quantity">Quantity</label>
+        <input id="quantity" type="number" min="1" step="1" value="1">
+      </div>
+    </div>
+
+    <button type="button" class="btn" onclick="calculatePrice()">Calculate Price</button>
+    <button type="button" class="btn btn-outline" onclick="resetCalculator()">Reset</button>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="result-line"><span>Area per piece</span><strong id="areaEach">—</strong></div>
+      <div class="result-line"><span>Total measured area</span><strong id="totalArea">—</strong></div>
+      <div class="result-line"><span>Applicable rate</span><strong id="rate">—</strong></div>
+      <div class="result-line"><span>Bulk discount</span><strong id="discount">—</strong></div>
+      <div class="result-line"><span>Price before discount</span><strong id="beforeDiscount">—</strong></div>
+      <div class="result-line"><span>Estimated discount amount</span><strong id="discountAmount">—</strong></div>
+      <div class="result-line"><span>Estimated total</span></div>
+      <div class="total" id="grandTotal">Enter measurements</div>
+      <p class="note" id="bulkNote">
+        Bulk discount: 250–299 sq.ft. = 8%; 300–350 sq.ft. = 10%.
+        No automatic discount is applied below 250 sq.ft. or above 350 sq.ft.
+        Final pricing is confirmed after measurement and site assessment.
+      </p>
+      <button type="button" class="btn" onclick="sendCalculationToWhatsApp()">Send Calculation on WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<section id="maintenance">
+  <div class="section-title">
+    <h2>Care & <span class="green">Maintenance</span></h2>
+    <p>Simple care helps maintain the appearance and performance of your Velcro system.</p>
+  </div>
+  <div class="panel">
+    <ol class="content-copy">
+      <li>Remove dust gently using a soft brush or a low-suction vacuum attachment.</li>
+      <li>For light dirt, use a soft damp cloth. Avoid harsh chemicals and strong detergents.</li>
+      <li>Do not scrub the mesh with a hard brush or sharp object.</li>
+      <li>When removing the mesh, detach it slowly from the Velcro strip; do not pull suddenly.</li>
+      <li>Keep the fastening strip clean and free from dust, oil and loose debris.</li>
+      <li>Allow the mesh to dry fully before refitting if it becomes wet during cleaning.</li>
+      <li>Contact Raj Marketing if the mesh, stitching or fastening strip becomes loose or damaged.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-title"><h2>Velcro System <span class="green">FAQs</span></h2></div>
+  <div class="panel">
+    <div class="faq-item"><h3>What is a Velcro mosquito net?</h3><p>It is a removable mesh screen attached around a compatible opening using a hook-and-loop fastening strip.</p></div>
+    <div class="faq-item"><h3>What is the Economic model price?</h3><p>The listed calculator rate is ₹70 per sq.ft. for the standard Economic model, subject to final confirmation.</p></div>
+    <div class="faq-item"><h3>What is the Premium model price?</h3><p>The listed calculator rate is ₹90 per sq.ft. for the standard Premium model. Special Premium installation on the listed surfaces is ₹120 per sq.ft.</p></div>
+    <div class="faq-item"><h3>How is the area calculated?</h3><p>Width is multiplied by height and converted into square feet. The area is then multiplied by quantity and the selected rate.</p></div>
+    <div class="faq-item"><h3>When is the bulk discount applied?</h3><p>The calculator applies 8% for 250–299 sq.ft. and 10% for 300–350 sq.ft. Final discount eligibility is confirmed by Raj Marketing.</p></div>
+    <div class="faq-item"><h3>Can Velcro mesh be removed for cleaning?</h3><p>Yes, it is designed to be removable. Detach it gently and follow the maintenance instructions.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">RAJ <span>MARKETING</span></div>
+  <p>Mosquito Net Manufacturer & Installation Services • Mysore, Karnataka</p>
+  <p>Call / WhatsApp: <a href="tel:9483037385">9483037385</a></p>
+  <p><a href="index.html">Back to Home</a></p>
+  <p>© <span id="year"></span> Raj Marketing. All Rights Reserved.</p>
+</footer>
+
+<script>
+let currentUnit = 'cm';
+let lastCalculation = null;
+
+function setUnit(unit) {
+  currentUnit = unit;
+  document.getElementById('cmBtn').classList.toggle('active', unit === 'cm');
+  document.getElementById('inchBtn').classList.toggle('active', unit === 'inch');
+  document.getElementById('width').placeholder = unit === 'cm' ? 'Enter width in cm' : 'Enter width in inches';
+  document.getElementById('height').placeholder = unit === 'cm' ? 'Enter height in cm' : 'Enter height in inches';
+  clearResult();
+}
+
+function selectModel(model) {
+  document.getElementById('model').value = model;
+  document.getElementById('calculator').scrollIntoView({behavior:'smooth'});
+  calculatePrice();
+}
+
+function money(value) {
+  return '₹' + value.toLocaleString('en-IN', {maximumFractionDigits:2, minimumFractionDigits:2});
+}
+
+function clearResult() {
+  lastCalculation = null;
+  ['areaEach','totalArea','rate','discount','beforeDiscount','discountAmount'].forEach(id => {
+    document.getElementById(id).textContent = '—';
+  });
+  document.getElementById('grandTotal').textContent = 'Enter measurements';
+}
+
+function calculatePrice() {
+  const width = Number(document.getElementById('width').value);
+  const height = Number(document.getElementById('height').value);
+  const qty = Number(document.getElementById('quantity').value);
+  const model = document.getElementById('model').value;
+  const surface = document.getElementById('surface').value;
+
+  if (!(width > 0) || !(height > 0) || !(qty > 0) || !Number.isInteger(qty)) {
+    alert('Please enter valid width, height and a whole-number quantity.');
+    return;
+  }
+
+  if (surface === 'special' && model !== 'premium') {
+    alert('The ₹120/sq.ft. special surface rate is for the Premium model only. Please select Premium.');
+    return;
+  }
+
+  let widthFeet, heightFeet;
+  if (currentUnit === 'cm') {
+    widthFeet = width / 30.48;
+    heightFeet = height / 30.48;
+  } else {
+    widthFeet = width / 12;
+    heightFeet = height / 12;
+  }
+
+  const areaEach = widthFeet * heightFeet;
+  const totalArea = areaEach * qty;
+  const rate = surface === 'special' ? 120 : (model === 'economic' ? 70 : 90);
+  const before = totalArea * rate;
+
+  let discountPercent = 0;
+  if (totalArea >= 250 && totalArea < 300) discountPercent = 8;
+  else if (totalArea >= 300 && totalArea <= 350) discountPercent = 10;
+
+  const discountAmount = before * discountPercent / 100;
+  const finalTotal = before - discountAmount;
+
+  document.getElementById('areaEach').textContent = areaEach.toFixed(2) + ' sq.ft.';
+  document.getElementById('totalArea').textContent = totalArea.toFixed(2) + ' sq.ft.';
+  document.getElementById('rate').textContent = money(rate) + ' / sq.ft.';
+  document.getElementById('discount').textContent = discountPercent + '%';
+  document.getElementById('beforeDiscount').textContent = money(before);
+  document.getElementById('discountAmount').textContent = money(discountAmount);
+  document.getElementById('grandTotal').textContent = money(finalTotal);
+
+  let bulkMessage = 'No bulk discount applied.';
+  if (discountPercent === 8) bulkMessage = '8% bulk discount applied for 250–299 sq.ft.';
+  if (discountPercent === 10) bulkMessage = '10% bulk discount applied for 300–350 sq.ft.';
+  document.getElementById('bulkNote').textContent =
+    bulkMessage + ' This is an estimate; final price is confirmed after measurement, surface inspection and quotation.';
+
+  lastCalculation = {
+    model: model === 'economic' ? 'Economic' : 'Premium',
+    surface: surface === 'special' ? 'Special surface installation' : 'Standard surface',
+    width, height, unit: currentUnit, qty,
+    area: totalArea, rate, discountPercent, total: finalTotal
+  };
+}
+
+function resetCalculator() {
+  document.getElementById('width').value = '';
+  document.getElementById('height').value = '';
+  document.getElementById('quantity').value = 1;
+  document.getElementById('model').value = 'economic';
+  document.getElementById('surface').value = 'standard';
+  setUnit('cm');
+  document.getElementById('bulkNote').textContent =
+    'Bulk discount: 250–299 sq.ft. = 8%; 300–350 sq.ft. = 10%. No automatic discount is applied below 250 sq.ft. or above 350 sq.ft. Final pricing is confirmed after measurement and site assessment.';
+}
+
+function sendCalculationToWhatsApp() {
+  if (!lastCalculation) {
+    alert('Please calculate the price first.');
+    return;
+  }
+  const c = lastCalculation;
+  const msg =
+`RAJ MARKETING - VELCRO SYSTEM ENQUIRY
+Model: ${c.model}
+Installation: ${c.surface}
+Width: ${c.width} ${c.unit}
+Height: ${c.height} ${c.unit}
+Quantity: ${c.qty}
+Total Area: ${c.area.toFixed(2)} sq.ft.
+Rate: ₹${c.rate}/sq.ft.
+Bulk Discount: ${c.discountPercent}%
+Estimated Total: ₹${c.total.toFixed(2)}
+
+Please contact me to confirm measurements and final quotation.`;
+  window.open('https://wa.me/919483037385?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// Five-image slider controls
+const track = document.getElementById('sliderTrack');
+const slides = Array.from(track.children);
+const dotsBox = document.getElementById('sliderDots');
+let slideIndex = 0;
+
+slides.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.setAttribute('aria-label', 'Show image ' + (i + 1));
+  dot.addEventListener('click', () => showSlide(i));
+  dotsBox.appendChild(dot);
+});
+
+function showSlide(index) {
+  slideIndex = (index + slides.length) % slides.length;
+  track.style.transform = `translateX(-${slideIndex * 100}%)`;
+  Array.from(dotsBox.children).forEach((dot, i) => dot.classList.toggle('active', i === slideIndex));
+}
+document.getElementById('prevSlide').addEventListener('click', () => showSlide(slideIndex - 1));
+document.getElementById('nextSlide').addEventListener('click', () => showSlide(slideIndex + 1));
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
