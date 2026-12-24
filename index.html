@@ -105,6 +105,40 @@
       background: #080808;
       display: block;
     }
+
+    /* Centered Global Visitor Counter Section */
+    .visitor-counter-section {
+      width: 100%;
+      padding: 28px 16px;
+      text-align: center;
+      background: #080808;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'Montserrat', 'Poppins', sans-serif;
+    }
+
+    .visitor-counter-label {
+      margin: 0 0 10px 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .visitor-counter-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .visitor-counter-badge img {
+      display: block;
+      height: 22px;
+      width: auto;
+    }
   </style>
 
   <script type="application/ld+json">
@@ -457,7 +491,7 @@
       </div>
     </section>
 
-<!-- SERVICE AREAS -->
+       <!-- SERVICE AREAS -->
     <section class="service-areas-section" id="service-areas">
       <div class="section-heading"><div><p class="eyebrow">OUR SERVICE LOCATIONS</p><h2>Serving Mysore & <span>Nearby Cities.</span></h2></div>
       <p>Explore our mosquito net and window solution service locations around Mysore.</p></div>
@@ -505,6 +539,17 @@
         WHATSAPP ENQUIRY ↗
       </a>
 
+    </section>
+
+    <!-- VISITOR COUNTER -->
+    <section class="visitor-counter-section" aria-label="Website visitor count">
+      <p class="visitor-counter-label">Total Visitors — rajmarketingmysore.info</p>
+      <div class="visitor-counter-badge">
+        <img
+          src="https://counterapi.com/counter.svg?ns=rajmarketingmysore.info&action=view&key=home&label=VISITORS&labelColor=%23080808&color=%231e3a8a"
+          alt="Total visitors to rajmarketingmysore.info"
+          loading="lazy">
+      </div>
     </section>
 
   </main>
