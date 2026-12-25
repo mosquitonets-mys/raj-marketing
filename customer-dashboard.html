@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard | Raj Marketing Mysore</title>
+  <meta name="theme-color" content="#080808">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dash-page { max-width: 1080px; margin: 0 auto; padding: 115px 20px 70px; font-family: 'Poppins', sans-serif; color: #fff; }
+    .dash-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 30px; }
+    .dash-top h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; margin: 6px 0 0; }
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .dash-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 24px; }
+    .dash-card h2 { font-family: 'Montserrat', sans-serif; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 16px; }
+    .dash-field { margin-bottom: 14px; }
+    .dash-field label { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.68); margin-bottom: 6px; font-family: 'Montserrat', sans-serif; }
+    .dash-field input, .dash-field select, .dash-field textarea {
+      width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16); background: #0d0d0d; color: #fff;
+      font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+    }
+    .dash-item { padding: 14px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; margin-bottom: 12px; background: rgba(255,255,255,0.02); }
+    .dash-item strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; }
+    .dash-item small { color: rgba(255,255,255,0.62); }
+    .status-pill { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(59,130,246,0.2); color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="dash-page">
+    <div class="dash-top">
+      <div>
+        <p class="eyebrow">CUSTOMER PORTAL</p>
+        <h1>Welcome, <span id="userName">Customer</span>.</h1>
+      </div>
+      <button type="button" class="secondary-btn" id="logoutBtn">LOGOUT</button>
+    </div>
+
+    <div class="dash-grid">
+      <section class="dash-card">
+        <h2>New Mosquito Net Enquiry</h2>
+        <form id="enquiryForm">
+          <div class="dash-field">
+            <label for="product">Select Product</label>
+            <select id="product" required>
+              <option value="Security Pleated Nets">Security Pleated Nets</option>
+              <option value="Velcro System">Velcro System</option>
+              <option value="Frame System">Frame System (Aluminium + SS Mesh)</option>
+              <option value="Pleated Nets">Pleated Nets</option>
+              <option value="Mesh Door System">Mesh Door System</option>
+              <option value="Double Sliding Pleated Nets">Double Sliding Pleated Nets</option>
+              <option value="Double Mesh Door Openable System">Double Mesh Door Openable System</option>
+            </select>
+          </div>
+          <div class="dash-field">
+            <label for="location">Area / City</label>
+            <input type="text" id="location" required placeholder="e.g., Hootgalli, Mysuru">
+          </div>
+          <div class="dash-field">
+            <label for="notes">Window / Door Size &amp; Notes</label>
+            <textarea id="notes" rows="3" placeholder="e.g., 4 windows, 1 balcony door"></textarea>
+          </div>
+          <button type="submit" class="primary-btn" style="border:none;cursor:pointer;width:100%;justify-content:center;">SUBMIT ENQUIRY →</button>
+          <p id="formMsg" style="font-size:0.85rem;margin-top:10px;"></p>
+        </form>
+      </section>
+
+      <section class="dash-card">
+        <h2>Your Submitted Enquiries</h2>
+        <div id="enquiryList"><p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">Loading your enquiries...</p></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, collection, addDoc, query, where, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBgACyfEFviNwNMsgIHNU0l_9cDnwK8VAA",
+      authDomain: "rajmarketingmysore.firebaseapp.com",
+      projectId: "rajmarketingmysore",
+      storageBucket: "rajmarketingmysore.firebasestorage.app",
+      messagingSenderId: "1062070566221",
+      appId: "1:1062070566221:web:2df66a004d82f92af28b04",
+      measurementId: "G-CX4EMJDFHM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    let currentUser = null;
+
+    async function loadEnquiries(uid) {
+      const list = document.getElementById("enquiryList");
+      const q = query(collection(db, "enquiries"), where("uid", "==", uid));
+      const snap = await getDocs(q);
+      if (snap.empty) {
+        list.innerHTML = `<p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">No enquiries submitted yet.</p>`;
+        return;
+      }
+      list.innerHTML = "";
+      snap.forEach((d) => {
+        const item = d.data();
+        const div = document.createElement("div");
+        div.className = "dash-item";
+        div.innerHTML = `
+          <strong>${item.product}</strong>
+          <small>${item.location} — ${item.notes || "No extra notes"}</small><br>
+          <span class="status-pill">${item.status || "Pending"}</span>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      currentUser = user;
+      const profile = await getDoc(doc(db, "users", user.uid));
+      document.getElementById("userName").textContent = profile.exists() ? (profile.data().name || user.email) : user.email;
+      loadEnquiries(user.uid);
+    });
+
+    document.getElementById("enquiryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const msg = document.getElementById("formMsg");
+      try {
+        await addDoc(collection(db, "enquiries"), {
+          uid: currentUser.uid,
+          email: currentUser.email,
+          product: document.getElementById("product").value,
+          location: document.getElementById("location").value.trim(),
+          notes: document.getElementById("notes").value.trim(),
+          status: "Pending",
+          createdAt: serverTimestamp()
+        });
+        msg.style.color = "#4ade80";
+        msg.textContent = "Enquiry saved! Our team will contact you shortly.";
+        e.target.reset();
+        loadEnquiries(currentUser.uid);
+      } catch (err) {
+        msg.style.color = "#f87171";
+        msg.textContent = "Error: " + err.message;
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
