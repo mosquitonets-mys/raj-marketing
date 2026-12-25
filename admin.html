@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Raj Marketing Mysore</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080808">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-page { max-width: 1180px; margin: 0 auto; padding: 115px 20px 70px; font-family: 'Poppins', sans-serif; color: #fff; }
+    .admin-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .admin-top h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; margin: 6px 0 0; }
+    .admin-tabs { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+    .admin-tab {
+      padding: 10px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.75);
+      font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; cursor: pointer;
+    }
+    .admin-tab.active { background: #0b2545; border-color: #3b82f6; color: #fff; }
+    .admin-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .admin-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 20px; }
+    .admin-card h3 { font-family: 'Montserrat', sans-serif; font-size: 1rem; margin: 0 0 8px; }
+    .admin-card p { font-size: 0.88rem; color: rgba(255,255,255,0.78); margin: 4px 0; line-height: 1.5; }
+    .admin-actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    .admin-actions select {
+      padding: 7px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);
+      background: #0d0d0d; color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.82rem;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="admin-page">
+    <div class="admin-top">
+      <div>
+        <p class="eyebrow">RAJ MARKETING ADMIN</p>
+        <h1>Orders &amp; <span>Enquiries.</span></h1>
+      </div>
+      <button type="button" class="secondary-btn" id="logoutBtn">LOGOUT</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button type="button" class="admin-tab active" id="tabEnquiries">Customer Enquiries</button>
+      <button type="button" class="admin-tab" id="tabOrders">Dealer Orders</button>
+    </div>
+
+    <section id="enquiriesSection" class="admin-list">
+      <p style="color:rgba(255,255,255,0.6);">Loading enquiries...</p>
+    </section>
+
+    <section id="ordersSection" class="admin-list hidden">
+      <p style="color:rgba(255,255,255,0.6);">Loading dealer orders...</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, getDocs, doc, updateDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBgACyfEFviNwNMsgIHNU0l_9cDnwK8VAA",
+      authDomain: "rajmarketingmysore.firebaseapp.com",
+      projectId: "rajmarketingmysore",
+      storageBucket: "rajmarketingmysore.firebasestorage.app",
+      messagingSenderId: "1062070566221",
+      appId: "1:1062070566221:web:2df66a004d82f92af28b04",
+      measurementId: "G-CX4EMJDFHM"
+    };
+
+    // Change this to your exact admin login email
+    const ADMIN_EMAIL = "YOUR_ADMIN_EMAIL@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const tabEnquiries = document.getElementById("tabEnquiries");
+    const tabOrders = document.getElementById("tabOrders");
+    const enquiriesSection = document.getElementById("enquiriesSection");
+    const ordersSection = document.getElementById("ordersSection");
+
+    tabEnquiries.addEventListener("click", () => {
+      tabEnquiries.classList.add("active");
+      tabOrders.classList.remove("active");
+      enquiriesSection.classList.remove("hidden");
+      ordersSection.classList.add("hidden");
+    });
+
+    tabOrders.addEventListener("click", () => {
+      tabOrders.classList.add("active");
+      tabEnquiries.classList.remove("active");
+      ordersSection.classList.remove("hidden");
+      enquiriesSection.classList.add("hidden");
+    });
+
+    async function loadCollection(colName, container, isOrder) {
+      try {
+        const snap = await getDocs(collection(db, colName));
+        if (snap.empty) {
+          container.innerHTML = `<p style="color:rgba(255,255,255,0.6);">No records found.</p>`;
+          return;
+        }
+        container.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const item = docSnap.data();
+          const card = document.createElement("div");
+          card.className = "admin-card";
+          card.innerHTML = `
+            <h3>${item.product || "Product"}${isOrder && item.quantity ? ` (${item.quantity})` : ""}</h3>
+            <p><strong>Email:</strong> ${item.email || "—"}</p>
+            <p><strong>${isOrder ? "Site" : "Location"}:</strong> ${isOrder ? (item.siteCity || "—") : (item.location || "—")}</p>
+            <p><strong>Notes:</strong> ${item.notes || "None"}</p>
+            <div class="admin-actions">
+              <select data-id="${docSnap.id}" data-col="${colName}">
+                <option value="Pending" ${item.status === "Pending" ? "selected" : ""}>Pending</option>
+                <option value="Received" ${item.status === "Received" ? "selected" : ""}>Received</option>
+                <option value="In Progress" ${item.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                <option value="Completed" ${item.status === "Completed" ? "selected" : ""}>Completed</option>
+              </select>
+            </div>
+          `;
+          const select = card.querySelector("select");
+          select.addEventListener("change", async () => {
+            await updateDoc(doc(db, colName, docSnap.id), { status: select.value });
+          });
+          container.appendChild(card);
+        });
+      } catch (err) {
+        container.innerHTML = `<p style="color:#f87171;">Access denied or error: ${err.message}</p>`;
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      if (user.email !== ADMIN_EMAIL) {
+        enquiriesSection.innerHTML = `<p style="color:#f87171;">Only the admin account (${ADMIN_EMAIL}) can view this page.</p>`;
+        ordersSection.innerHTML = "";
+        return;
+      }
+      loadCollection("enquiries", enquiriesSection, false);
+      loadCollection("dealer_orders", ordersSection, true);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
