@@ -10,81 +10,549 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    .dash-page { max-width: 1080px; margin: 0 auto; padding: 115px 20px 70px; font-family: 'Poppins', sans-serif; color: #fff; }
-    .dash-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 30px; }
-    .dash-top h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; margin: 6px 0 0; }
-    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-    .dash-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 24px; }
-    .dash-card h2 { font-family: 'Montserrat', sans-serif; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 16px; }
-    .dash-field { margin-bottom: 14px; }
-    .dash-field label { display: block; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.68); margin-bottom: 6px; font-family: 'Montserrat', sans-serif; }
-    .dash-field input, .dash-field select, .dash-field textarea {
-      width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.16); background: #0d0d0d; color: #fff;
-      font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+    .cd-wrap { max-width: 1180px; margin: 0 auto; padding: 10px 20px 60px; font-family: 'Poppins', sans-serif; color: #ffffff; }
+
+    /* Cover Auto Slider (5 images) */
+    .cd-cover-slider {
+      position: relative;
+      width: 100%;
+      margin-top: 84px;
+      overflow: hidden;
+      background: #080808;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
     }
-    .dash-item { padding: 14px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; margin-bottom: 12px; background: rgba(255,255,255,0.02); }
-    .dash-item strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; }
-    .dash-item small { color: rgba(255,255,255,0.62); }
-    .status-pill { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(59,130,246,0.2); color: #93c5fd; }
+    .cd-cover-track {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+      width: 100%;
+    }
+    .cd-cover-slide {
+      min-width: 100%;
+      background: #080808;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cd-cover-slide img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .cd-cover-slide img { height: 190px; }
+    }
+    .cd-cover-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+    .cd-cover-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .cd-cover-dot.active { background: #ffffff; }
+
+    /* Profile Header Row */
+    .cd-profile-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 0 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 30px;
+    }
+    .cd-profile-left h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+    .cd-profile-left h1 span { color: #60a5fa; }
+    .cd-phone-green {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #4ade80;
+      letter-spacing: 0.04em;
+    }
+    .cd-cid-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(11, 37, 69, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+    }
+
+    /* Cards & Grid */
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+    .cd-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .cd-card h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 16px;
+      color: #ffffff;
+    }
+    .cd-field { margin-bottom: 14px; }
+    .cd-field label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 6px;
+    }
+    .cd-field input, .cd-field select, .cd-field textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #0d0d0d;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+    }
+    .cd-field input[readonly] {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    .cd-msg { font-size: 0.85rem; margin-top: 10px; min-height: 20px; }
+    .cd-msg.error { color: #f87171; }
+    .cd-msg.success { color: #4ade80; }
+
+    /* Submitted Order Summary Box */
+    .cd-order-summary {
+      background: rgba(11, 37, 69, 0.35);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .cd-order-summary p { margin: 8px 0; font-size: 0.94rem; color: rgba(255,255,255,0.9); }
+    .cd-order-summary strong { color: #ffffff; font-family: 'Montserrat', sans-serif; }
+    .cd-status-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(74, 222, 128, 0.18);
+      color: #86efac;
+    }
+
+    /* Reference Stats */
+    .cd-ref-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .cd-stat-box {
+      background: #0d0d0d;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+    .cd-stat-box span {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.62);
+      font-family: 'Montserrat', sans-serif;
+    }
+    .cd-stat-box strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-family: 'Montserrat', sans-serif;
+      color: #4ade80;
+      margin-top: 4px;
+    }
+
+    /* YouTube Banner */
+    .cd-youtube-banner {
+      background: linear-gradient(135deg, #1a0a0a 0%, #0d0d0d 100%);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 34px 0;
+    }
+    .cd-youtube-banner h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      margin: 0 0 6px;
+    }
+    .cd-youtube-banner p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+    }
+    .cd-yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #dc2626;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <div id="site-header"></div>
 
-  <main class="dash-page">
-    <div class="dash-top">
-      <div>
-        <p class="eyebrow">CUSTOMER PORTAL</p>
-        <h1>Welcome, <span id="userName">Customer</span>.</h1>
+  <!-- 5-IMAGE AUTO COVER SLIDER -->
+  <div class="cd-cover-slider" id="coverSlider" aria-label="Featured mosquito net highlights">
+    <div class="cd-cover-track" id="coverTrack">
+      <div class="cd-cover-slide"><img src="images/customer-cover-1.jpg" alt="Raj Marketing Mysore Custom Mosquito Nets 1" onerror="this.src='images/hero-product.png'"></div>
+      <div class="cd-cover-slide"><img src="images/customer-cover-2.jpg" alt="Raj Marketing Mysore Custom Mosquito Nets 2" onerror="this.src='images/pleated-nets.png'"></div>
+      <div class="cd-cover-slide"><img src="images/customer-cover-3.jpg" alt="Raj Marketing Mysore Custom Mosquito Nets 3" onerror="this.src='images/frame-system.png'"></div>
+      <div class="cd-cover-slide"><img src="images/customer-cover-4.jpg" alt="Raj Marketing Mysore Custom Mosquito Nets 4" onerror="this.src='images/security-pleated-nets.png'"></div>
+      <div class="cd-cover-slide"><img src="images/customer-cover-5.jpg" alt="Raj Marketing Mysore Custom Mosquito Nets 5" onerror="this.src='images/mesh-door-system.png'"></div>
+    </div>
+    <div class="cd-cover-dots" id="coverDots">
+      <button class="cd-cover-dot active" type="button" data-idx="0" aria-label="Slide 1"></button>
+      <button class="cd-cover-dot" type="button" data-idx="1" aria-label="Slide 2"></button>
+      <button class="cd-cover-dot" type="button" data-idx="2" aria-label="Slide 3"></button>
+      <button class="cd-cover-dot" type="button" data-idx="3" aria-label="Slide 4"></button>
+      <button class="cd-cover-dot" type="button" data-idx="4" aria-label="Slide 5"></button>
+    </div>
+  </div>
+
+  <main class="cd-wrap">
+
+    <!-- PROFILE BAR: LEFT COLUMN CUSTOMER NAME, GREEN PHONE, AUTO CUSTOMER ID -->
+    <div class="cd-profile-bar">
+      <div class="cd-profile-left">
+        <p class="eyebrow" style="margin-bottom:4px;">CUSTOMER DASHBOARD</p>
+        <h1>Welcome, <span id="customerName">Customer</span></h1>
+        <p class="cd-phone-green" id="customerPhone">+91 —</p>
+        <span class="cd-cid-badge" id="customerIdBadge">CUSTOMER ID: LOADING...</span>
       </div>
-      <button type="button" class="secondary-btn" id="logoutBtn">LOGOUT</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="tel:+919483037385" class="secondary-btn">CALL SUPPORT</a>
+        <button type="button" class="secondary-btn" id="logoutBtn">LOGOUT</button>
+      </div>
     </div>
 
-    <div class="dash-grid">
-      <section class="dash-card">
-        <h2>New Mosquito Net Enquiry</h2>
-        <form id="enquiryForm">
-          <div class="dash-field">
-            <label for="product">Select Product</label>
-            <select id="product" required>
+    <!-- ORDER SECTION + REFERENCE SECTION -->
+    <div class="cd-grid">
+
+      <!-- CUSTOMER ORDER FORM / SUBMITTED ORDER VIEW -->
+      <section class="cd-card">
+        <h2 id="orderSectionTitle">Place Mosquito Net Order</h2>
+
+        <!-- Shown ONLY if customer has NOT submitted an order yet -->
+        <form id="orderForm">
+          <div class="cd-field">
+            <label for="orderCustName">Customer Name</label>
+            <input type="text" id="orderCustName" readonly>
+          </div>
+          <div class="cd-field">
+            <label for="orderCustPhone">Mobile Number</label>
+            <input type="text" id="orderCustPhone" readonly>
+          </div>
+          <div class="cd-field">
+            <label for="orderAddress">Address</label>
+            <textarea id="orderAddress" rows="2" required placeholder="House/Flat No., Street, Area, City"></textarea>
+          </div>
+          <div class="cd-field">
+            <label for="orderLandmark">Landmark</label>
+            <input type="text" id="orderLandmark" required placeholder="Near school, temple, main road...">
+          </div>
+          <div class="cd-field">
+            <label for="orderNetType">Type of Net</label>
+            <select id="orderNetType" required>
               <option value="Security Pleated Nets">Security Pleated Nets</option>
               <option value="Velcro System">Velcro System</option>
-              <option value="Frame System">Frame System (Aluminium + SS Mesh)</option>
+              <option value="Frame System (Aluminium + SS Mesh)">Frame System (Aluminium + SS Mesh)</option>
               <option value="Pleated Nets">Pleated Nets</option>
               <option value="Mesh Door System">Mesh Door System</option>
               <option value="Double Sliding Pleated Nets">Double Sliding Pleated Nets</option>
               <option value="Double Mesh Door Openable System">Double Mesh Door Openable System</option>
             </select>
           </div>
-          <div class="dash-field">
-            <label for="location">Area / City</label>
-            <input type="text" id="location" required placeholder="e.g., Hootgalli, Mysuru">
+          <div class="cd-field">
+            <label for="orderCategory">Windows or Doors</label>
+            <select id="orderCategory" required>
+              <option value="Windows">Windows (Minimum 6 Qty required)</option>
+              <option value="Doors">Doors (Minimum 2 Qty required)</option>
+            </select>
           </div>
-          <div class="dash-field">
-            <label for="notes">Window / Door Size &amp; Notes</label>
-            <textarea id="notes" rows="3" placeholder="e.g., 4 windows, 1 balcony door"></textarea>
+          <div class="cd-field">
+            <label for="orderQty">Quantity</label>
+            <input type="number" id="orderQty" min="1" required placeholder="Enter quantity">
           </div>
-          <button type="submit" class="primary-btn" style="border:none;cursor:pointer;width:100%;justify-content:center;">SUBMIT ENQUIRY →</button>
-          <p id="formMsg" style="font-size:0.85rem;margin-top:10px;"></p>
+          <button type="submit" class="primary-btn" style="width:100%;justify-content:center;border:none;cursor:pointer;">SUBMIT ORDER →</button>
+          <p class="cd-msg" id="orderMsg"></p>
+        </form>
+
+        <!-- Shown ONLY after customer has submitted an order (also on relogin) -->
+        <div id="orderSummary" class="cd-order-summary hidden">
+          <p><strong>Order ID:</strong> <span id="sumOrderId">—</span></p>
+          <p><strong>Submit Date:</strong> <span id="sumSubmitDate">—</span></p>
+          <p><strong>Visit Date:</strong> <span id="sumVisitDate">Admin will confirm within 1 hour of submission</span></p>
+          <span class="cd-status-pill" id="sumStatus">Pending Confirmation</span>
+          <p style="margin-top:14px;font-size:0.82rem;color:rgba(255,255,255,0.68);">Need urgent help or changes? Call <a class="business-phone" href="tel:+919483037385">+91 94830 37385</a>.</p>
+        </div>
+      </section>
+
+      <!-- CUSTOMER REFERENCE (₹500 PER UNIQUE REFERENCE) -->
+      <section class="cd-card">
+        <h2>Refer a Friend — Earn ₹500</h2>
+        <div class="cd-ref-stats">
+          <div class="cd-stat-box">
+            <span>Total References</span>
+            <strong id="refCount">0</strong>
+          </div>
+          <div class="cd-stat-box">
+            <span>Reward Earned</span>
+            <strong id="refAmount">₹0</strong>
+          </div>
+        </div>
+        <form id="refForm">
+          <div class="cd-field">
+            <label for="refName">Reference Name</label>
+            <input type="text" id="refName" required placeholder="Friend / Relative full name">
+          </div>
+          <div class="cd-field">
+            <label for="refPhone">Reference Mobile Number</label>
+            <input type="tel" id="refPhone" required placeholder="10-digit mobile number">
+          </div>
+          <div class="cd-field">
+            <label for="refAddress">Reference Address</label>
+            <textarea id="refAddress" rows="2" required placeholder="Area / City"></textarea>
+          </div>
+          <button type="submit" class="primary-btn whatsapp-btn" style="width:100%;justify-content:center;border:none;cursor:pointer;">SUBMIT TO WHATSAPP ↗</button>
+          <p class="cd-msg" id="refMsg"></p>
         </form>
       </section>
 
-      <section class="dash-card">
-        <h2>Your Submitted Enquiries</h2>
-        <div id="enquiryList"><p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">Loading your enquiries...</p></div>
-      </section>
     </div>
+
+    <!-- YOUTUBE SUBSCRIBE BANNER -->
+    <section class="cd-youtube-banner">
+      <div>
+        <h2>Subscribe to Our YouTube Channel</h2>
+        <p>Get future updates, installation demos, and new mosquito net product arrivals from Raj Marketing Mysore.</p>
+      </div>
+      <a class="cd-yt-btn" href="https://www.youtube.com/results?search_query=Raj+Marketing+Mysore" target="_blank" rel="noopener">
+        ▶ SUBSCRIBE NOW
+      </a>
+    </section>
+
+    <!-- CUSTOMER LEAVE A MESSAGE -->
+    <section class="cd-card" style="margin-bottom:40px;">
+      <h2>Leave a Message</h2>
+      <form id="messageForm">
+        <div class="cd-field">
+          <label for="custMessageText">Your Message / Feedback / Question</label>
+          <textarea id="custMessageText" rows="3" required placeholder="Write your message for Raj Marketing Mysore..."></textarea>
+        </div>
+        <button type="submit" class="primary-btn" style="border:none;cursor:pointer;">SEND MESSAGE →</button>
+        <p class="cd-msg" id="custMsgStatus"></p>
+      </form>
+    </section>
+
   </main>
+
+  <!-- HOMEPAGE PRODUCT SLIDER (SAME DESIGN) -->
+  <section class="products-section" id="products">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">OUR PRODUCT COLLECTION</p>
+        <h2>Explore Our <span>Products.</span></h2>
+      </div>
+      <p>Practical solutions designed for comfortable residential and commercial spaces.</p>
+    </div>
+
+    <div class="slider-controls" aria-label="Product slider controls">
+      <button class="slider-arrow" type="button" data-scroll-target="product-track" data-direction="-1" aria-label="Previous products">←</button>
+      <button class="slider-arrow" type="button" data-scroll-target="product-track" data-direction="1" aria-label="Next products">→</button>
+    </div>
+
+    <div class="product-grid product-slider" id="product-track">
+      <article class="product-card">
+        <div class="product-visual visual-one">
+          <span>01</span>
+          <div class="product-placeholder">SECURITY PLEATED NETS</div>
+          <img class="product-photo" src="images/security-pleated-nets.png" alt="Security Pleated Mosquito Net" onerror="this.style.display='none'">
+        </div>
+        <div class="product-info">
+          <p>PREMIUM SECURITY SOLUTION</p>
+          <h3>Security Pleated Nets</h3>
+          <p class="product-description">Security pleated net solution for selected door and opening requirements.</p>
+          <a class="product-enquiry" href="products/security-pleated-nets.html">LEARN MORE ↗</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-visual visual-two">
+          <span>02</span>
+          <div class="product-placeholder">VELCRO SYSTEM</div>
+          <img class="product-photo" src="images/velcro-system.png" alt="Velcro Mosquito Net System" onerror="this.style.display='none'">
+        </div>
+        <div class="product-info">
+          <p>WOODEN WINDOW SOLUTIONS</p>
+          <h3>Velcro System</h3>
+          <p class="product-description">Economic and Premium Velcro mosquito net options.</p>
+          <a class="product-enquiry" href="products/velcro-system.html">LEARN MORE ↗</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-visual visual-three">
+          <span>03</span>
+          <div class="product-placeholder">ALUMINIUM FRAME SYSTEM</div>
+          <img class="product-photo" src="images/frame-system.png" alt="Aluminium Frame Mosquito Net System" onerror="this.style.display='none'">
+        </div>
+        <div class="product-info">
+          <p>WINDOW SOLUTIONS</p>
+          <h3>Frame System</h3>
+          <p class="product-description">Aluminium frame with stainless steel mesh, in available frame colours and mesh finishes.</p>
+          <a class="product-enquiry" href="products/frame-system.html">LEARN MORE ↗</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-visual visual-one">
+          <span>04</span>
+          <div class="product-placeholder">PLEATED NETS</div>
+          <img class="product-photo" src="images/pleated-nets.png" alt="Pleated Mosquito Net" onerror="this.style.display='none'">
+        </div>
+        <div class="product-info">
+          <p>WINDOW &amp; DOOR SOLUTIONS</p>
+          <h3>Pleated Nets</h3>
+          <p class="product-description">Economic, Premium, Sliding, Double Sliding and SS Mesh Pleated options.</p>
+          <a class="product-enquiry" href="products/pleated-nets.html">LEARN MORE ↗</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-visual visual-two">
+          <span>05</span>
+          <div class="product-placeholder">MESH DOOR SYSTEM</div>
+          <img class="product-photo" src="images/mesh-door-system.png" alt="Mesh Door System" onerror="this.style.display='none'">
+        </div>
+        <div class="product-info">
+          <p>DOOR SOLUTIONS</p>
+          <h3>Mesh Door System</h3>
+          <p class="product-description">Single, Double and Foldable Mesh Door options.</p>
+          <a class="product-enquiry" href="products/mesh-door-system.html">LEARN MORE ↗</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-visual visual-three">
+          <span>06</span>
+          <div class="product-placeholder">DOUBLE SLIDING PLEATED NETS</div>
+          <img class="product-photo" src="images/double-pleated-nets.png" alt="Double Sliding Pleated Nets" onerror="this.style.display='none'">
+        </div>
+        <div class="product-info">
+          <p>WINDOW SECURITY</p>
+          <h3>Window Security Grille</h3>
+          <p class="product-description">Double Sliding pleated nets installation for suitable big size doors wide openings.</p>
+          <a class="product-enquiry" href="products/double-sliding-pleated-nets.html">LEARN MORE ↗</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-visual visual-one">
+          <span>07</span>
+          <div class="product-placeholder">Double Openable Mesh Door</div>
+          <img class="product-photo" src="images/double-mesh-door.png" alt="Double Mesh Door Openable System" onerror="this.style.display='none'">
+        </div>
+        <div class="product-info">
+          <p>DOOR SCREEN SOLUTIONS</p>
+          <h3>Double Mesh Door Openable System</h3>
+          <p class="product-description">Double Mesh Door option for suitable back door small opening spaces.</p>
+          <a class="product-enquiry" href="products/double-mesh-door-openable-system.html">LEARN MORE ↗</a>
+        </div>
+      </article>
+    </div>
+    <p class="slider-hint">SWIPE OR USE THE ARROWS TO EXPLORE ALL PRODUCTS</p>
+  </section>
 
   <div id="site-footer"></div>
   <script src="script.js"></script>
 
+  <!-- COVER AUTO SLIDER SCRIPT -->
+  <script>
+    (function () {
+      const track = document.getElementById("coverTrack");
+      const dots = Array.from(document.querySelectorAll(".cd-cover-dot"));
+      let idx = 0;
+
+      function goTo(i) {
+        idx = (i + dots.length) % dots.length;
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        dots.forEach((d, k) => d.classList.toggle("active", k === idx));
+      }
+
+      dots.forEach((dot) => dot.addEventListener("click", () => goTo(Number(dot.dataset.idx))));
+      let timer = setInterval(() => goTo(idx + 1), 4000);
+      document.getElementById("coverSlider").addEventListener("mouseenter", () => clearInterval(timer));
+      document.getElementById("coverSlider").addEventListener("mouseleave", () => {
+        timer = setInterval(() => goTo(idx + 1), 4000);
+      });
+    })();
+  </script>
+
+  <!-- FIREBASE DASHBOARD LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, collection, addDoc, query, where, getDocs, serverTimestamp
+      getFirestore, doc, getDoc, setDoc, collection, addDoc, query, where, getDocs,
+      runTransaction, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -100,28 +568,65 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    let currentUser = null;
 
-    async function loadEnquiries(uid) {
-      const list = document.getElementById("enquiryList");
+    let currentUser = null;
+    let userProfile = {};
+
+    async function getNextSequence(counterDocId, startAt) {
+      const ref = doc(db, "stats", counterDocId);
+      return await runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        const nextVal = snap.exists() ? (snap.data().seq || startAt) + 1 : startAt + 1;
+        tx.set(ref, { seq: nextVal }, { merge: true });
+        return nextVal;
+      });
+    }
+
+    async function ensureCustomerId(uid) {
+      const userRef = doc(db, "users", uid);
+      const snap = await getDoc(userRef);
+      if (snap.exists() && snap.data().customerId) {
+        return snap.data();
+      }
+      const seq = await getNextSequence("customer_id_seq", 1000);
+      const cid = `RM-C${seq}`;
+      const existing = snap.exists() ? snap.data() : {};
+      const updated = { ...existing, customerId: cid };
+      await setDoc(userRef, { customerId: cid }, { merge: true });
+      return updated;
+    }
+
+    function showSubmittedOrder(order) {
+      document.getElementById("orderSectionTitle").textContent = "Your Order Status";
+      document.getElementById("orderForm").classList.add("hidden");
+      document.getElementById("orderSummary").classList.remove("hidden");
+      document.getElementById("sumOrderId").textContent = order.orderId || "—";
+      document.getElementById("sumSubmitDate").textContent = order.submitDate || "—";
+      document.getElementById("sumVisitDate").textContent =
+        order.visitDate || "Admin will confirm your visit date within 1 hour of submission.";
+      document.getElementById("sumStatus").textContent = order.status || "Pending Confirmation";
+    }
+
+    async function loadExistingOrder(uid) {
       const q = query(collection(db, "enquiries"), where("uid", "==", uid));
       const snap = await getDocs(q);
-      if (snap.empty) {
-        list.innerHTML = `<p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">No enquiries submitted yet.</p>`;
-        return;
+      if (!snap.empty) {
+        const firstOrder = snap.docs[0].data();
+        showSubmittedOrder(firstOrder);
       }
-      list.innerHTML = "";
+    }
+
+    async function loadReferralStats(uid) {
+      const q = query(collection(db, "referrals"), where("uid", "==", uid));
+      const snap = await getDocs(q);
+      const uniquePhones = new Set();
       snap.forEach((d) => {
-        const item = d.data();
-        const div = document.createElement("div");
-        div.className = "dash-item";
-        div.innerHTML = `
-          <strong>${item.product}</strong>
-          <small>${item.location} — ${item.notes || "No extra notes"}</small><br>
-          <span class="status-pill">${item.status || "Pending"}</span>
-        `;
-        list.appendChild(div);
+        const p = (d.data().refPhone || "").replace(/\D/g, "");
+        if (p) uniquePhones.add(p);
       });
+      const count = uniquePhones.size;
+      document.getElementById("refCount").textContent = String(count);
+      document.getElementById("refAmount").textContent = `₹${(count * 500).toLocaleString("en-IN")}`;
     }
 
     onAuthStateChanged(auth, async (user) => {
@@ -130,32 +635,139 @@
         return;
       }
       currentUser = user;
-      const profile = await getDoc(doc(db, "users", user.uid));
-      document.getElementById("userName").textContent = profile.exists() ? (profile.data().name || user.email) : user.email;
-      loadEnquiries(user.uid);
+      userProfile = await ensureCustomerId(user.uid);
+
+      const displayName = userProfile.name || user.email.split("@")[0];
+      const displayPhone = userProfile.phone || "Not provided";
+
+      document.getElementById("customerName").textContent = displayName;
+      document.getElementById("customerPhone").textContent = displayPhone;
+      document.getElementById("customerIdBadge").textContent = `CUSTOMER ID: ${userProfile.customerId}`;
+      document.getElementById("orderCustName").value = displayName;
+      document.getElementById("orderCustPhone").value = displayPhone;
+
+      await loadExistingOrder(user.uid);
+      await loadReferralStats(user.uid);
     });
 
-    document.getElementById("enquiryForm").addEventListener("submit", async (e) => {
+    // Order Form Submission with Minimum Qty Validation
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
-      const msg = document.getElementById("formMsg");
+
+      const msg = document.getElementById("orderMsg");
+      const category = document.getElementById("orderCategory").value;
+      const qty = parseInt(document.getElementById("orderQty").value, 10) || 0;
+
+      if (category === "Windows" && qty <= 5) {
+        msg.className = "cd-msg error";
+        msg.textContent = "Submission cancelled: Orders for Windows require more than 5 Qty (minimum 6). Please call 9483937385 for smaller orders.";
+        return;
+      }
+      if (category === "Doors" && qty <= 1) {
+        msg.className = "cd-msg error";
+        msg.textContent = "Submission cancelled: Orders for Doors require more than 1 Qty (minimum 2). Please call 9483937385 for single-door orders.";
+        return;
+      }
+
+      msg.className = "cd-msg";
+      msg.textContent = "Submitting your order...";
+
       try {
-        await addDoc(collection(db, "enquiries"), {
+        const seq = await getNextSequence("order_id_seq", 1000);
+        const orderId = `RM-ORD-${seq}`;
+        const submitDate = new Date().toLocaleDateString("en-IN", {
+          day: "2-digit", month: "short", year: "numeric"
+        });
+
+        const orderData = {
           uid: currentUser.uid,
+          customerId: userProfile.customerId || "",
+          orderId: orderId,
+          name: userProfile.name || "",
+          phone: userProfile.phone || "",
           email: currentUser.email,
-          product: document.getElementById("product").value,
-          location: document.getElementById("location").value.trim(),
-          notes: document.getElementById("notes").value.trim(),
-          status: "Pending",
+          address: document.getElementById("orderAddress").value.trim(),
+          landmark: document.getElementById("orderLandmark").value.trim(),
+          product: document.getElementById("orderNetType").value,
+          category: category,
+          quantity: qty,
+          submitDate: submitDate,
+          visitDate: "",
+          status: "Pending Confirmation",
+          createdAt: serverTimestamp()
+        };
+
+        await addDoc(collection(db, "enquiries"), orderData);
+        showSubmittedOrder(orderData);
+      } catch (err) {
+        msg.className = "cd-msg error";
+        msg.textContent = "Error submitting order: " + err.message;
+      }
+    });
+
+    // Referral Form -> Firestore + WhatsApp 9483037385
+    document.getElementById("refForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const refName = document.getElementById("refName").value.trim();
+      const refPhone = document.getElementById("refPhone").value.trim();
+      const refAddress = document.getElementById("refAddress").value.trim();
+      const msg = document.getElementById("refMsg");
+
+      try {
+        await addDoc(collection(db, "referrals"), {
+          uid: currentUser.uid,
+          customerId: userProfile.customerId || "",
+          referredByName: userProfile.name || currentUser.email,
+          referredByPhone: userProfile.phone || "",
+          refName: refName,
+          refPhone: refPhone,
+          refAddress: refAddress,
           createdAt: serverTimestamp()
         });
-        msg.style.color = "#4ade80";
-        msg.textContent = "Enquiry saved! Our team will contact you shortly.";
+
+        const waText = encodeURIComponent(
+          `Hello Raj Marketing Mysore,\n` +
+          `Customer Reference by: ${userProfile.name || currentUser.email} (${userProfile.customerId})\n` +
+          `Reference Name: ${refName}\n` +
+          `Mobile: ${refPhone}\n` +
+          `Address: ${refAddress}`
+        );
+        window.open(`https://wa.me/919483037385?text=${waText}`, "_blank");
+
+        msg.className = "cd-msg success";
+        msg.textContent = "Thanks for supporting! Your reference has been submitted and ₹500 reward count updated.";
         e.target.reset();
-        loadEnquiries(currentUser.uid);
+        await loadReferralStats(currentUser.uid);
       } catch (err) {
-        msg.style.color = "#f87171";
-        msg.textContent = "Error: " + err.message;
+        msg.className = "cd-msg error";
+        msg.textContent = "Error saving reference: " + err.message;
+      }
+    });
+
+    // Customer Leave a Message
+    document.getElementById("messageForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const status = document.getElementById("custMsgStatus");
+      const text = document.getElementById("custMessageText").value.trim();
+      try {
+        await addDoc(collection(db, "customer_messages"), {
+          uid: currentUser.uid,
+          customerId: userProfile.customerId || "",
+          name: userProfile.name || currentUser.email,
+          phone: userProfile.phone || "",
+          message: text,
+          createdAt: serverTimestamp()
+        });
+        status.className = "cd-msg success";
+        status.textContent = "Message sent! We will get back to you soon.";
+        e.target.reset();
+      } catch (err) {
+        status.className = "cd-msg error";
+        status.textContent = "Error sending message: " + err.message;
       }
     });
 
