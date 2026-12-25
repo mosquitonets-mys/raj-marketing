@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer &amp; Dealer Login | Raj Marketing Mysore</title>
+  <meta name="description" content="Login or register as a Customer or Dealer with Raj Marketing Mysore to track mosquito net enquiries, quotations, and orders.">
+  <meta name="theme-color" content="#080808">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-page {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 120px 20px 70px;
+      font-family: 'Poppins', sans-serif;
+      color: #ffffff;
+    }
+    .auth-page h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      margin: 8px 0 8px;
+    }
+    .auth-subtitle {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 26px;
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .role-tab {
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.72);
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .role-tab.active {
+      background: #0b2545;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+    .auth-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 26px 22px;
+    }
+    .auth-field {
+      margin-bottom: 16px;
+    }
+    .auth-field label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 6px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .auth-field input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0d0d0d;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+    }
+    .auth-field input:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    .auth-submit {
+      width: 100%;
+      margin-top: 8px;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+    }
+    .auth-switch {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .auth-switch button {
+      background: none;
+      border: none;
+      color: #60a5fa;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .auth-message {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      text-align: center;
+      min-height: 20px;
+    }
+    .auth-message.error { color: #f87171; }
+    .auth-message.success { color: #4ade80; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="auth-page">
+    <p class="eyebrow">RAJ MARKETING PORTAL</p>
+    <h1>Account <span>Login.</span></h1>
+    <p class="auth-subtitle" id="portalSubtitle">Sign in to view your customer enquiries or dealer orders.</p>
+
+    <div class="role-tabs" role="tablist">
+      <button type="button" class="role-tab active" id="tabCustomer">Customer Login</button>
+      <button type="button" class="role-tab" id="tabDealer">Dealer Login</button>
+    </div>
+
+    <div class="auth-card">
+      <form id="authForm">
+        <div class="auth-field hidden" id="nameWrap">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Enter your full name">
+        </div>
+
+        <div class="auth-field hidden" id="companyWrap">
+          <label for="companyName">Dealer / Company Name</label>
+          <input type="text" id="companyName" placeholder="Enter your business name">
+        </div>
+
+        <div class="auth-field hidden" id="phoneWrap">
+          <label for="phone">Phone / WhatsApp Number</label>
+          <input type="tel" id="phone" placeholder="+91 98XXXXXXXX">
+        </div>
+
+        <div class="auth-field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required placeholder="you@example.com">
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required minlength="6" placeholder="Minimum 6 characters">
+        </div>
+
+        <button type="submit" class="primary-btn auth-submit" id="submitBtn">
+          LOGIN AS CUSTOMER →
+        </button>
+
+        <p class="auth-message" id="authMessage"></p>
+      </form>
+
+      <div class="auth-switch">
+        <span id="switchLabel">New to Raj Marketing?</span>
+        <button type="button" id="toggleModeBtn">Create an Account</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBgACyfEFviNwNMsgIHNU0l_9cDnwK8VAA",
+      authDomain: "rajmarketingmysore.firebaseapp.com",
+      projectId: "rajmarketingmysore",
+      storageBucket: "rajmarketingmysore.firebasestorage.app",
+      messagingSenderId: "1062070566221",
+      appId: "1:1062070566221:web:2df66a004d82f92af28b04",
+      measurementId: "G-CX4EMJDFHM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let selectedRole = "customer";
+    let isRegisterMode = false;
+
+    const tabCustomer = document.getElementById("tabCustomer");
+    const tabDealer = document.getElementById("tabDealer");
+    const nameWrap = document.getElementById("nameWrap");
+    const companyWrap = document.getElementById("companyWrap");
+    const phoneWrap = document.getElementById("phoneWrap");
+    const submitBtn = document.getElementById("submitBtn");
+    const switchLabel = document.getElementById("switchLabel");
+    const toggleModeBtn = document.getElementById("toggleModeBtn");
+    const authMessage = document.getElementById("authMessage");
+    const authForm = document.getElementById("authForm");
+
+    function updateUI() {
+      tabCustomer.classList.toggle("active", selectedRole === "customer");
+      tabDealer.classList.toggle("active", selectedRole === "dealer");
+
+      nameWrap.classList.toggle("hidden", !isRegisterMode);
+      phoneWrap.classList.toggle("hidden", !isRegisterMode);
+      companyWrap.classList.toggle("hidden", !(isRegisterMode && selectedRole === "dealer"));
+
+      const roleLabel = selectedRole === "dealer" ? "DEALER" : "CUSTOMER";
+      submitBtn.textContent = isRegisterMode ? `REGISTER AS ${roleLabel} →` : `LOGIN AS ${roleLabel} →`;
+      switchLabel.textContent = isRegisterMode ? "Already have an account?" : "New to Raj Marketing?";
+      toggleModeBtn.textContent = isRegisterMode ? "Login Here" : "Create an Account";
+      authMessage.textContent = "";
+      authMessage.className = "auth-message";
+    }
+
+    tabCustomer.addEventListener("click", () => { selectedRole = "customer"; updateUI(); });
+    tabDealer.addEventListener("click", () => { selectedRole = "dealer"; updateUI(); });
+    toggleModeBtn.addEventListener("click", () => { isRegisterMode = !isRegisterMode; updateUI(); });
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authMessage.textContent = "Please wait...";
+      authMessage.className = "auth-message";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const fullName = document.getElementById("fullName").value.trim();
+      const companyName = document.getElementById("companyName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      try {
+        if (isRegisterMode) {
+          if (!fullName || !phone) {
+            authMessage.textContent = "Please enter your name and phone number.";
+            authMessage.className = "auth-message error";
+            return;
+          }
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await setDoc(doc(db, "users", cred.user.uid), {
+            uid: cred.user.uid,
+            role: selectedRole,
+            name: fullName,
+            company: selectedRole === "dealer" ? companyName : "",
+            phone: phone,
+            email: email,
+            createdAt: serverTimestamp()
+          });
+          authMessage.textContent = "Account created! Redirecting...";
+          authMessage.className = "auth-message success";
+          window.location.href = selectedRole === "dealer" ? "dealer-dashboard.html" : "customer-dashboard.html";
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          const userSnap = await getDoc(doc(db, "users", cred.user.uid));
+          const role = userSnap.exists() ? (userSnap.data().role || selectedRole) : selectedRole;
+          authMessage.textContent = "Login successful! Redirecting...";
+          authMessage.className = "auth-message success";
+          window.location.href = role === "dealer" ? "dealer-dashboard.html" : "customer-dashboard.html";
+        }
+      } catch (err) {
+        authMessage.textContent = err.message.replace("Firebase: ", "");
+        authMessage.className = "auth-message error";
+      }
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
