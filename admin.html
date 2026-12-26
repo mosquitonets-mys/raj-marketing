@@ -4,70 +4,326 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Panel | Raj Marketing Mysore</title>
-  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#080808">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    .admin-page { max-width: 1180px; margin: 0 auto; padding: 115px 20px 70px; font-family: 'Poppins', sans-serif; color: #fff; }
-    .admin-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
-    .admin-top h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; margin: 6px 0 0; }
-    .admin-tabs { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
-    .admin-tab {
-      padding: 10px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.75);
-      font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; cursor: pointer;
+    .ad-wrap { max-width: 1240px; margin: 0 auto; padding: 10px 20px 60px; font-family: 'Poppins', sans-serif; color: #ffffff; }
+
+    .ad-topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; padding: 24px 0 22px; border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 26px; margin-top: 84px;
     }
-    .admin-tab.active { background: #0b2545; border-color: #3b82f6; color: #fff; }
-    .admin-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
-    .admin-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 20px; }
-    .admin-card h3 { font-family: 'Montserrat', sans-serif; font-size: 1rem; margin: 0 0 8px; }
-    .admin-card p { font-size: 0.88rem; color: rgba(255,255,255,0.78); margin: 4px 0; line-height: 1.5; }
-    .admin-actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
-    .admin-actions select {
-      padding: 7px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);
-      background: #0d0d0d; color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.82rem;
+    .ad-topbar h1 {
+      font-family: 'Montserrat', sans-serif; font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800; margin: 0 0 4px; color: #facc15; letter-spacing: 0.04em;
     }
-    .hidden { display: none; }
+    .ad-topbar p { margin: 0; font-size: 0.82rem; color: rgba(255,255,255,0.72); }
+
+    /* Tabs */
+    .ad-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .ad-tab {
+      font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase; padding: 10px 16px; border-radius: 8px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.75); cursor: pointer;
+    }
+    .ad-tab:hover { color: #ffffff; border-color: rgba(96,165,250,0.5); }
+    .ad-tab.active { background: #0b2545; border-color: rgba(96,165,250,0.55); color: #ffffff; }
+
+    .ad-panel { display: none; }
+    .ad-panel.active { display: block; }
+
+    /* Stat cards */
+    .ad-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 24px;
+    }
+    .ad-stat {
+      background: #0d0d0d; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 16px; text-align: center;
+    }
+    .ad-stat span {
+      display: block; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.62); font-family: 'Montserrat', sans-serif;
+    }
+    .ad-stat strong {
+      display: block; font-size: 1.5rem; font-weight: 800;
+      font-family: 'Montserrat', sans-serif; color: #4ade80; margin-top: 6px;
+    }
+    .ad-stat.yellow strong { color: #facc15; }
+    .ad-stat.blue strong { color: #60a5fa; }
+
+    /* Cards */
+    .ad-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 22px; margin-bottom: 22px;
+    }
+    .ad-card h2 {
+      font-family: 'Montserrat', sans-serif; font-size: 1.02rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 16px; color: #ffffff;
+    }
+
+    /* Tables */
+    .ad-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; }
+    table.ad-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 0.82rem; }
+    table.ad-table thead tr { background: rgba(11,37,69,0.55); }
+    table.ad-table th {
+      font-family: 'Montserrat', sans-serif; font-size: 0.66rem; font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase; color: #ffffff;
+      padding: 11px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.12);
+      white-space: nowrap;
+    }
+    table.ad-table td {
+      padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.9); vertical-align: middle;
+    }
+    table.ad-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .ad-empty { padding: 18px; text-align: center; color: rgba(255,255,255,0.55); font-size: 0.85rem; }
+
+    /* Inputs inside tables */
+    .ad-inline-input {
+      padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.16);
+      background: #0d0d0d; color: #ffffff; font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem; width: 100%; min-width: 110px;
+    }
+    .ad-inline-select {
+      padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.16);
+      background: #0d0d0d; color: #ffffff; font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem; width: 100%; min-width: 140px;
+    }
+
+    /* Status pills */
+    .ad-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .ad-pill.pending  { background: rgba(250,204,21,0.15); color: #facc15; }
+    .ad-pill.approved { background: rgba(74,222,128,0.18); color: #86efac; }
+    .ad-pill.dispatched { background: rgba(96,165,250,0.18); color: #93c5fd; }
+    .ad-pill.cancelled { background: rgba(248,113,113,0.18); color: #fca5a5; }
+
+    /* Form fields */
+    .ad-field { margin-bottom: 14px; }
+    .ad-field label {
+      display: block; font-family: 'Montserrat', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 6px;
+    }
+    .ad-field input, .ad-field select {
+      width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16); background: #0d0d0d; color: #ffffff;
+      font-family: 'Poppins', sans-serif; font-size: 0.88rem;
+    }
+    .ad-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .ad-row-2 { grid-template-columns: 1fr; } }
+
+    .ad-msg { font-size: 0.85rem; margin-top: 10px; min-height: 20px; }
+    .ad-msg.error { color: #f87171; }
+    .ad-msg.success { color: #4ade80; }
+
+    /* Small action buttons */
+    .ad-btn-sm {
+      padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(96,165,250,0.4);
+      background: #0b2545; color: #ffffff; font-family: 'Montserrat', sans-serif;
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer; white-space: nowrap;
+    }
+    .ad-btn-sm:hover { background: #133866; }
+    .ad-btn-sm.green { background: #16a34a; border-color: #22c55e; }
+    .ad-btn-sm.green:hover { background: #15803d; }
+    .ad-btn-sm.ghost { background: transparent; border-color: rgba(255,255,255,0.2); }
   </style>
 </head>
 <body>
   <div id="site-header"></div>
 
-  <main class="admin-page">
-    <div class="admin-top">
+  <main class="ad-wrap">
+
+    <!-- TOP BAR -->
+    <div class="ad-topbar">
       <div>
-        <p class="eyebrow">RAJ MARKETING ADMIN</p>
-        <h1>Orders &amp; <span>Enquiries.</span></h1>
+        <p class="eyebrow" style="margin-bottom:4px;">ADMIN CONTROL PANEL</p>
+        <h1>Raj Marketing Mysore</h1>
+        <p>Manage dealer orders, customer enquiries, prices, referrals &amp; messages.</p>
       </div>
-      <button type="button" class="secondary-btn" id="logoutBtn">LOGOUT</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <span class="ad-pill approved" id="adAuthPill">CHECKING AUTH…</span>
+        <button type="button" class="secondary-btn" id="adLogoutBtn">LOGOUT</button>
+      </div>
     </div>
 
-    <div class="admin-tabs">
-      <button type="button" class="admin-tab active" id="tabEnquiries">Customer Enquiries</button>
-      <button type="button" class="admin-tab" id="tabOrders">Dealer Orders</button>
+    <!-- STATS -->
+    <div class="ad-stats">
+      <div class="ad-stat"><span>Customer Orders</span><strong id="stCustOrders">0</strong></div>
+      <div class="ad-stat yellow"><span>Dealer Orders</span><strong id="stDealerOrders">0</strong></div>
+      <div class="ad-stat blue"><span>Dealer Prices</span><strong id="stPrices">0</strong></div>
+      <div class="ad-stat"><span>Referrals</span><strong id="stReferrals">0</strong></div>
+      <div class="ad-stat blue"><span>Messages</span><strong id="stMessages">0</strong></div>
     </div>
 
-    <section id="enquiriesSection" class="admin-list">
-      <p style="color:rgba(255,255,255,0.6);">Loading enquiries...</p>
-    </section>
+    <!-- TABS -->
+    <div class="ad-tabs">
+      <button type="button" class="ad-tab active" data-tab="tab-customer">Customer Orders</button>
+      <button type="button" class="ad-tab" data-tab="tab-dealer">Dealer Orders</button>
+      <button type="button" class="ad-tab" data-tab="tab-prices">Dealer Prices</button>
+      <button type="button" class="ad-tab" data-tab="tab-referrals">Referrals</button>
+      <button type="button" class="ad-tab" data-tab="tab-messages">Messages</button>
+      <button type="button" class="ad-tab" data-tab="tab-users">Users</button>
+    </div>
 
-    <section id="ordersSection" class="admin-list hidden">
-      <p style="color:rgba(255,255,255,0.6);">Loading dealer orders...</p>
-    </section>
+    <!-- CUSTOMER ORDERS -->
+    <div class="ad-panel active" id="tab-customer">
+      <div class="ad-card">
+        <h2>Customer Enquiries / Orders</h2>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.68);margin:-8px 0 14px;">
+          Set the visit date and status. Customer sees updates instantly on their dashboard.
+        </p>
+        <div class="ad-table-wrap">
+          <table class="ad-table">
+            <thead>
+              <tr>
+                <th>Order ID</th><th>Customer</th><th>Phone</th>
+                <th>Product</th><th>Category</th><th>Qty</th>
+                <th>Submit Date</th><th>Visit Date</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyCustomerOrders"></tbody>
+          </table>
+        </div>
+        <div class="ad-msg" id="msgCustomerOrders"></div>
+      </div>
+    </div>
+
+    <!-- DEALER ORDERS -->
+    <div class="ad-panel" id="tab-dealer">
+      <div class="ad-card">
+        <h2>Dealer Orders (B2B)</h2>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.68);margin:-8px 0 14px;">
+          Approve dispatch &amp; set dispatch date. Dealer sees status instantly.
+        </p>
+        <div class="ad-table-wrap">
+          <table class="ad-table">
+            <thead>
+              <tr>
+                <th>Dealer Order ID</th><th>Dealer</th><th>Dealer ID</th>
+                <th>Product</th><th>Category</th><th>Qty</th><th>Sq.Ft</th>
+                <th>Order Date</th><th>Dispatch Date</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyDealerOrders"></tbody>
+          </table>
+        </div>
+        <div class="ad-msg" id="msgDealerOrders"></div>
+      </div>
+    </div>
+
+    <!-- DEALER PRICES -->
+    <div class="ad-panel" id="tab-prices">
+      <div class="ad-card">
+        <h2>Live Dealer Prices</h2>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.68);margin:-8px 0 14px;">
+          These prices sync instantly to dealer dashboards and the Estimate Form.
+        </p>
+
+        <form id="priceForm" style="margin-bottom:22px;">
+          <div class="ad-row-2">
+            <div class="ad-field">
+              <label for="priceProduct">Product Name</label>
+              <select id="priceProduct" required>
+                <option value="">— Select Product —</option>
+                <option value="Security Pleated Nets">Security Pleated Nets</option>
+                <option value="Velcro System">Velcro System</option>
+                <option value="Frame System (Aluminium + SS Mesh)">Frame System (Aluminium + SS Mesh)</option>
+                <option value="Pleated Nets">Pleated Nets</option>
+                <option value="Mesh Door System">Mesh Door System</option>
+                <option value="Double Sliding Pleated Nets">Double Sliding Pleated Nets</option>
+                <option value="Double Mesh Door Openable System">Double Mesh Door Openable System</option>
+              </select>
+            </div>
+            <div class="ad-field">
+              <label for="priceValue">Price / Sq.Ft (₹)</label>
+              <input type="number" id="priceValue" min="0" step="0.01" required placeholder="e.g., 180">
+            </div>
+          </div>
+          <button type="submit" class="primary-btn" style="border:none;cursor:pointer;">SAVE / UPDATE PRICE</button>
+          <p class="ad-msg" id="priceMsg"></p>
+        </form>
+
+        <div class="ad-table-wrap">
+          <table class="ad-table">
+            <thead>
+              <tr><th>Product</th><th>Price / Sq.Ft (₹)</th><th>Updated</th><th>Action</th></tr>
+            </thead>
+            <tbody id="tbodyPrices"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFERRALS -->
+    <div class="ad-panel" id="tab-referrals">
+      <div class="ad-card">
+        <h2>Customer Referrals</h2>
+        <div class="ad-table-wrap">
+          <table class="ad-table">
+            <thead>
+              <tr>
+                <th>Referred By</th><th>Customer ID</th>
+                <th>Reference Name</th><th>Mobile</th><th>Address</th><th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyReferrals"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="ad-panel" id="tab-messages">
+      <div class="ad-card">
+        <h2>Customer Messages</h2>
+        <div class="ad-table-wrap">
+          <table class="ad-table">
+            <thead>
+              <tr><th>Customer</th><th>Customer ID</th><th>Phone</th><th>Message</th><th>Date</th></tr>
+            </thead>
+            <tbody id="tbodyMessages"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="ad-panel" id="tab-users">
+      <div class="ad-card">
+        <h2>Registered Dealers &amp; Customers</h2>
+        <div class="ad-table-wrap">
+          <table class="ad-table">
+            <thead>
+              <tr><th>Role</th><th>ID</th><th>Name / Business</th><th>Phone</th><th>Email</th></tr>
+            </thead>
+            <tbody id="tbodyUsers"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <div id="site-footer"></div>
-  <script src="script.js"></script>
 
+  <!-- ============================================================
+       ADMIN FIREBASE LOGIC
+       ============================================================ -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, collection, getDocs, doc, updateDoc
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc,
+      deleteDoc, onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -80,87 +336,365 @@
       measurementId: "G-CX4EMJDFHM"
     };
 
-    // Change this to your exact admin login email
-    const ADMIN_EMAIL = "rajmarketingmys@gmail.com";
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const tabEnquiries = document.getElementById("tabEnquiries");
-    const tabOrders = document.getElementById("tabOrders");
-    const enquiriesSection = document.getElementById("enquiriesSection");
-    const ordersSection = document.getElementById("ordersSection");
+    let currentAdmin = null;
 
-    tabEnquiries.addEventListener("click", () => {
-      tabEnquiries.classList.add("active");
-      tabOrders.classList.remove("active");
-      enquiriesSection.classList.remove("hidden");
-      ordersSection.classList.add("hidden");
-    });
-
-    tabOrders.addEventListener("click", () => {
-      tabOrders.classList.add("active");
-      tabEnquiries.classList.remove("active");
-      ordersSection.classList.remove("hidden");
-      enquiriesSection.classList.add("hidden");
-    });
-
-    async function loadCollection(colName, container, isOrder) {
+    /* ---------- Helpers ---------- */
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function fmtDate(ts) {
       try {
-        const snap = await getDocs(collection(db, colName));
-        if (snap.empty) {
-          container.innerHTML = `<p style="color:rgba(255,255,255,0.6);">No records found.</p>`;
-          return;
-        }
-        container.innerHTML = "";
-        snap.forEach((docSnap) => {
-          const item = docSnap.data();
-          const card = document.createElement("div");
-          card.className = "admin-card";
-          card.innerHTML = `
-            <h3>${item.product || "Product"}${isOrder && item.quantity ? ` (${item.quantity})` : ""}</h3>
-            <p><strong>Email:</strong> ${item.email || "—"}</p>
-            <p><strong>${isOrder ? "Site" : "Location"}:</strong> ${isOrder ? (item.siteCity || "—") : (item.location || "—")}</p>
-            <p><strong>Notes:</strong> ${item.notes || "None"}</p>
-            <div class="admin-actions">
-              <select data-id="${docSnap.id}" data-col="${colName}">
-                <option value="Pending" ${item.status === "Pending" ? "selected" : ""}>Pending</option>
-                <option value="Received" ${item.status === "Received" ? "selected" : ""}>Received</option>
-                <option value="In Progress" ${item.status === "In Progress" ? "selected" : ""}>In Progress</option>
-                <option value="Completed" ${item.status === "Completed" ? "selected" : ""}>Completed</option>
-              </select>
-            </div>
-          `;
-          const select = card.querySelector("select");
-          select.addEventListener("change", async () => {
-            await updateDoc(doc(db, colName, docSnap.id), { status: select.value });
-          });
-          container.appendChild(card);
-        });
-      } catch (err) {
-        container.innerHTML = `<p style="color:#f87171;">Access denied or error: ${err.message}</p>`;
-      }
+        if (!ts) return "—";
+        const d = ts.toDate ? ts.toDate() : new Date(ts);
+        return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      } catch { return "—"; }
+    }
+    function statusClass(s) {
+      s = (s || "").toLowerCase();
+      if (s.includes("dispatch")) return "dispatched";
+      if (s.includes("approv") || s.includes("confirm")) return "approved";
+      if (s.includes("cancel")) return "cancelled";
+      return "pending";
     }
 
-    onAuthStateChanged(auth, (user) => {
+    /* ---------- Tab Switching ---------- */
+    document.querySelectorAll(".ad-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ad-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".ad-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const panel = document.getElementById(btn.dataset.tab);
+        if (panel) panel.classList.add("active");
+      });
+    });
+
+    /* ---------- Auth Guard: admin only ---------- */
+    onAuthStateChanged(auth, async (user) => {
+      const pill = document.getElementById("adAuthPill");
       if (!user) {
+        pill.textContent = "NOT LOGGED IN";
+        pill.className = "ad-pill cancelled";
         window.location.href = "login.html";
         return;
       }
-      if (user.email !== ADMIN_EMAIL) {
-        enquiriesSection.innerHTML = `<p style="color:#f87171;">Only the admin account (${ADMIN_EMAIL}) can view this page.</p>`;
-        ordersSection.innerHTML = "";
+      currentAdmin = user;
+
+      // Check role in users/{uid}
+      const snap = await getDoc(doc(db, "users", user.uid));
+      const role = snap.exists() ? (snap.data().role || "").toLowerCase() : "";
+      const isAdminEmail = user.email === "rajmarketingmysore@gmail.com"; // change if needed
+
+      if (role !== "admin" && !isAdminEmail) {
+        pill.textContent = "ACCESS DENIED";
+        pill.className = "ad-pill cancelled";
+        alert("You do not have admin access.");
+        window.location.href = "customer-dashboard.html";
         return;
       }
-      loadCollection("enquiries", enquiriesSection, false);
-      loadCollection("dealer_orders", ordersSection, true);
+
+      pill.textContent = "ADMIN AUTHENTICATED";
+      pill.className = "ad-pill approved";
+
+      // Start real-time listeners
+      listenCustomerOrders();
+      listenDealerOrders();
+      listenPrices();
+      listenReferrals();
+      listenMessages();
+      listenUsers();
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
+    document.getElementById("adLogoutBtn").addEventListener("click", async () => {
       await signOut(auth);
       window.location.href = "login.html";
     });
+
+    /* ============================================================
+       CUSTOMER ORDERS (collection: "enquiries")
+       ============================================================ */
+    function listenCustomerOrders() {
+      const tbody = document.getElementById("tbodyCustomerOrders");
+      const q = query(collection(db, "enquiries"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snap) => {
+        document.getElementById("stCustOrders").textContent = snap.size;
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="10" class="ad-empty">No customer orders yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const id = docSnap.id;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong style="color:#facc15;font-family:'Montserrat',sans-serif;">${esc(d.orderId || id)}</strong></td>
+            <td>${esc(d.name || "—")}</td>
+            <td style="color:#4ade80;">${esc(d.phone || "—")}</td>
+            <td>${esc(d.product || "—")}</td>
+            <td>${esc(d.category || "—")}</td>
+            <td>${esc(d.quantity || 0)}</td>
+            <td>${esc(d.submitDate || fmtDate(d.createdAt))}</td>
+            <td><input type="text" class="ad-inline-input" data-field="visitDate" data-id="${id}" value="${esc(d.visitDate || "")}" placeholder="e.g. 12 Jan 2025"></td>
+            <td>
+              <select class="ad-inline-select" data-field="status" data-id="${id}">
+                <option value="Pending Confirmation" ${d.status==="Pending Confirmation"?"selected":""}>Pending Confirmation</option>
+                <option value="Visit Scheduled" ${d.status==="Visit Scheduled"?"selected":""}>Visit Scheduled</option>
+                <option value="Approved" ${d.status==="Approved"?"selected":""}>Approved</option>
+                <option value="Cancelled" ${d.status==="Cancelled"?"selected":""}>Cancelled</option>
+              </select>
+            </td>
+            <td><button type="button" class="ad-btn-sm green" data-save-cust="${id}">SAVE</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        // Save buttons
+        tbody.querySelectorAll("[data-save-cust]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.dataset.saveCust;
+            const visitEl = tbody.querySelector(`input[data-field="visitDate"][data-id="${id}"]`);
+            const statusEl = tbody.querySelector(`select[data-field="status"][data-id="${id}"]`);
+            const msg = document.getElementById("msgCustomerOrders");
+            try {
+              await updateDoc(doc(db, "enquiries", id), {
+                visitDate: visitEl ? visitEl.value.trim() : "",
+                status: statusEl ? statusEl.value : "Pending Confirmation",
+                updatedAt: serverTimestamp()
+              });
+              msg.className = "ad-msg success";
+              msg.textContent = "Customer order updated.";
+            } catch (err) {
+              msg.className = "ad-msg error";
+              msg.textContent = "Error: " + err.message;
+            }
+          });
+        });
+      });
+    }
+
+    /* ============================================================
+       DEALER ORDERS (collection: "dealer_orders")
+       ============================================================ */
+    function listenDealerOrders() {
+      const tbody = document.getElementById("tbodyDealerOrders");
+      const q = query(collection(db, "dealer_orders"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snap) => {
+        document.getElementById("stDealerOrders").textContent = snap.size;
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="11" class="ad-empty">No dealer orders yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const id = docSnap.id;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong style="color:#facc15;font-family:'Montserrat',sans-serif;">${esc(d.dealerOrderId || id)}</strong></td>
+            <td>${esc(d.businessName || "—")}</td>
+            <td>${esc(d.dealerId || "—")}</td>
+            <td>${esc(d.product || "—")}</td>
+            <td>${esc(d.category || "—")}</td>
+            <td>${esc(d.quantity || 0)}</td>
+            <td>${esc(d.totalSqft || 0)}</td>
+            <td>${esc(d.orderDate || fmtDate(d.createdAt))}</td>
+            <td><input type="text" class="ad-inline-input" data-field="dispatchDate" data-id="${id}" value="${esc(d.dispatchDate || "")}" placeholder="e.g. 15 Jan 2025"></td>
+            <td>
+              <select class="ad-inline-select" data-field="status" data-id="${id}">
+                <option value="Pending Approval" ${d.status==="Pending Approval"?"selected":""}>Pending Approval</option>
+                <option value="Approved" ${d.status==="Approved"?"selected":""}>Approved</option>
+                <option value="Dispatched" ${d.status==="Dispatched"?"selected":""}>Dispatched</option>
+                <option value="Delivered" ${d.status==="Delivered"?"selected":""}>Delivered</option>
+                <option value="Cancelled" ${d.status==="Cancelled"?"selected":""}>Cancelled</option>
+              </select>
+            </td>
+            <td><button type="button" class="ad-btn-sm green" data-save-dealer="${id}">SAVE</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll("[data-save-dealer]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.dataset.saveDealer;
+            const dispatchEl = tbody.querySelector(`input[data-field="dispatchDate"][data-id="${id}"]`);
+            const statusEl = tbody.querySelector(`select[data-field="status"][data-id="${id}"]`);
+            const msg = document.getElementById("msgDealerOrders");
+            try {
+              await updateDoc(doc(db, "dealer_orders", id), {
+                dispatchDate: dispatchEl ? dispatchEl.value.trim() : "",
+                status: statusEl ? statusEl.value : "Pending Approval",
+                updatedAt: serverTimestamp()
+              });
+              msg.className = "ad-msg success";
+              msg.textContent = "Dealer order updated.";
+            } catch (err) {
+              msg.className = "ad-msg error";
+              msg.textContent = "Error: " + err.message;
+            }
+          });
+        });
+      });
+    }
+
+    /* ============================================================
+       DEALER PRICES (collection: "dealer_prices", doc id = product name)
+       ============================================================ */
+    function listenPrices() {
+      const tbody = document.getElementById("tbodyPrices");
+      onSnapshot(collection(db, "dealer_prices"), (snap) => {
+        document.getElementById("stPrices").textContent = snap.size;
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="4" class="ad-empty">No prices set yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const product = d.product || docSnap.id;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${esc(product)}</strong></td>
+            <td style="color:#4ade80;font-weight:700;">₹${Number(d.pricePerSqft || 0).toFixed(2)}</td>
+            <td>${esc(d.updatedDate || fmtDate(d.updatedAt))}</td>
+            <td><button type="button" class="ad-btn-sm ghost" data-del-price="${docSnap.id}">DELETE</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll("[data-del-price]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            if (!confirm("Delete this price entry?")) return;
+            try {
+              await deleteDoc(doc(db, "dealer_prices", btn.dataset.delPrice));
+            } catch (err) {
+              alert("Error deleting: " + err.message);
+            }
+          });
+        });
+      });
+    }
+
+    document.getElementById("priceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("priceMsg");
+      const product = document.getElementById("priceProduct").value;
+      const price = parseFloat(document.getElementById("priceValue").value);
+
+      if (!product || !isFinite(price) || price < 0) {
+        msg.className = "ad-msg error";
+        msg.textContent = "Please select a product and enter a valid price.";
+        return;
+      }
+
+      try {
+        // Document ID = product name (so dealer dashboard maps prices by product name)
+        const ref = doc(db, "dealer_prices", product);
+        await setDoc(ref, {
+          product: product,
+          pricePerSqft: price,
+          updatedDate: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        msg.className = "ad-msg success";
+        msg.textContent = `Price for "${product}" saved at ₹${price.toFixed(2)}/sq.ft.`;
+        document.getElementById("priceForm").reset();
+      } catch (err) {
+        msg.className = "ad-msg error";
+        msg.textContent = "Error saving price: " + err.message;
+      }
+    });
+
+    /* ============================================================
+       REFERRALS (collection: "referrals")
+       ============================================================ */
+    function listenReferrals() {
+      const tbody = document.getElementById("tbodyReferrals");
+      const q = query(collection(db, "referrals"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snap) => {
+        document.getElementById("stReferrals").textContent = snap.size;
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="6" class="ad-empty">No referrals yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${esc(d.referredByName || "—")}</td>
+            <td>${esc(d.customerId || "—")}</td>
+            <td><strong>${esc(d.refName || "—")}</strong></td>
+            <td style="color:#4ade80;">${esc(d.refPhone || "—")}</td>
+            <td>${esc(d.refAddress || "—")}</td>
+            <td>${fmtDate(d.createdAt)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+    }
+
+    /* ============================================================
+       MESSAGES (collection: "customer_messages")
+       ============================================================ */
+    function listenMessages() {
+      const tbody = document.getElementById("tbodyMessages");
+      const q = query(collection(db, "customer_messages"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snap) => {
+        document.getElementById("stMessages").textContent = snap.size;
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="5" class="ad-empty">No customer messages yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${esc(d.name || "—")}</td>
+            <td>${esc(d.customerId || "—")}</td>
+            <td style="color:#4ade80;">${esc(d.phone || "—")}</td>
+            <td style="max-width:340px;white-space:normal;">${esc(d.message || "—")}</td>
+            <td>${fmtDate(d.createdAt)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+    }
+
+    /* ============================================================
+       USERS (collection: "users")
+       ============================================================ */
+    function listenUsers() {
+      const tbody = document.getElementById("tbodyUsers");
+      onSnapshot(collection(db, "users"), (snap) => {
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="5" class="ad-empty">No users yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const role = (d.role || "customer").toLowerCase();
+          const id = d.dealerId || d.customerId || "—";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><span class="ad-pill ${role === "dealer" ? "dispatched" : role === "admin" ? "approved" : "pending"}">${esc(role)}</span></td>
+            <td>${esc(id)}</td>
+            <td>${esc(d.company || d.name || "—")}</td>
+            <td style="color:#4ade80;">${esc(d.phone || "—")}</td>
+            <td>${esc(d.email || "—")}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+    }
   </script>
 </body>
 </html>
