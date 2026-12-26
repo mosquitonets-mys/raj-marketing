@@ -176,7 +176,46 @@
     </div>
 
     <!-- PART 2 & PART 3 PLACEHOLDER: Paste Part 2 and Part 3 sections right here -->
-    <div id="part2-container"></div>
+    <div>
+      <!-- PART 2: DAY & MONTH REPORT -->
+<section class="dd-card">
+  <h2>Dealer Order Report (Day &amp; Month)</h2>
+  <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin:0 0 12px;">Today's Summary</p>
+  <div class="dd-stats-grid" style="margin-bottom:20px;">
+    <div class="dd-stat-box"><span>Today Orders</span><strong id="repDayOrders">0</strong></div>
+    <div class="dd-stat-box"><span>Today Qty</span><strong id="repDayQty">0</strong></div>
+    <div class="dd-stat-box"><span>Today Sq.Ft</span><strong id="repDaySqft">0</strong></div>
+  </div>
+  <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin:0 0 12px;">This Month's Summary</p>
+  <div class="dd-stats-grid">
+    <div class="dd-stat-box"><span>Month Orders</span><strong id="repMonthOrders">0</strong></div>
+    <div class="dd-stat-box"><span>Month Qty</span><strong id="repMonthQty">0</strong></div>
+    <div class="dd-stat-box"><span>Month Sq.Ft</span><strong id="repMonthSqft">0</strong></div>
+  </div>
+</section>
+
+<!-- PART 2: ADMIN-SYNCED PRODUCT PRICE LIST -->
+<section class="dd-card">
+  <h2>Dealer Product Price Details (Live)</h2>
+  <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin:-8px 0 16px;">
+    Prices update automatically whenever admin changes them in the Admin Panel.
+  </p>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+      <thead>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.16);text-align:left;font-family:'Montserrat',sans-serif;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.7);">
+          <th style="padding:10px 8px;">Product</th>
+          <th style="padding:10px 8px;">Price / Sq.Ft (₹)</th>
+          <th style="padding:10px 8px;">Updated</th>
+        </tr>
+      </thead>
+      <tbody id="dealerPriceBody">
+        <tr><td colspan="3" style="padding:14px 8px;color:rgba(255,255,255,0.55);">Loading live dealer prices...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+    </div>
     <div id="part3-container"></div>
 
   </main>
