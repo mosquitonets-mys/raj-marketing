@@ -405,5 +405,74 @@
       window.location.href = "login.html";
     });
   </script>
+  <!-- PART 2 SCRIPT: REPORT + LIVE ADMIN-SYNCED PRICES -->
+<script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBgACyfEFviNwNMsgIHNU0l_9cDnwK8VAA",
+    authDomain: "rajmarketingmysore.firebaseapp.com",
+    projectId: "rajmarketingmysore",
+    storageBucket: "rajmarketingmysore.firebasestorage.app",
+    messagingSenderId: "1062070566221",
+    appId: "1:1062070566221:web:2df66a004d82f92af28b04",
+    measurementId: "G-CX4EMJDFHM"
+  };
+
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Day & Month Report Calculation
+  window.addEventListener("dealerOrdersLoaded", (e) => {
+    const orders = e.detail || [];
+    const now = new Date();
+    const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    const dayKey = `${monthKey}-${String(now.getDate()).padStart(2, "0")}`;
+
+    let dOrd = 0, dQty = 0, dSqft = 0;
+    let mOrd = 0, mQty = 0, mSqft = 0;
+
+    orders.forEach((o) => {
+      const qty = Number(o.quantity) || 0;
+      const sqft = Number(o.totalSqft) || 0;
+      if (o.dayKey === dayKey) { dOrd++; dQty += qty; dSqft += sqft; }
+      if (o.monthKey === monthKey) { mOrd++; mQty += qty; mSqft += sqft; }
+    });
+
+    document.getElementById("repDayOrders").textContent = dOrd;
+    document.getElementById("repDayQty").textContent = dQty;
+    document.getElementById("repDaySqft").textContent = dSqft.toFixed(2);
+    document.getElementById("repMonthOrders").textContent = mOrd;
+    document.getElementById("repMonthQty").textContent = mQty;
+    document.getElementById("repMonthSqft").textContent = mSqft.toFixed(2);
+  });
+
+  // Real-time Admin-Synced Dealer Prices (Firestore collection: "dealer_prices")
+  onSnapshot(collection(db, "dealer_prices"), (snap) => {
+    const tbody = document.getElementById("dealerPriceBody");
+    if (snap.empty) {
+      tbody.innerHTML = `<tr><td colspan="3" style="padding:14px 8px;color:rgba(255,255,255,0.55);">No dealer prices added by admin yet.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = "";
+    const priceMap = {};
+    snap.forEach((docSnap) => {
+      const p = docSnap.data();
+      priceMap[p.product || docSnap.id] = Number(p.pricePerSqft) || 0;
+      const tr = document.createElement("tr");
+      tr.style.borderBottom = "1px solid rgba(255,255,255,0.08)";
+      tr.innerHTML = `
+        <td style="padding:12px 8px;font-weight:500;">${p.product || docSnap.id}</td>
+        <td style="padding:12px 8px;color:#4ade80;font-weight:700;">₹${Number(p.pricePerSqft || 0).toFixed(2)}</td>
+        <td style="padding:12px 8px;color:rgba(255,255,255,0.6);font-size:0.8rem;">${p.updatedDate || "—"}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+    // Expose price map for Part 3 Estimate Form
+    window.__dealerPrices = priceMap;
+  });
+</script>
+
 </body>
 </html>
