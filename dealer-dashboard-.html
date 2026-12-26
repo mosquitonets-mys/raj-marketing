@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dealer Dashboard | Raj Marketing Mysore</title>
+  <meta name="theme-color" content="#080808">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dd-wrap { max-width: 1180px; margin: 0 auto; padding: 10px 20px 60px; font-family: 'Poppins', sans-serif; color: #ffffff; }
+
+    /* 5-Image Auto Cover Slider */
+    .dd-cover-slider {
+      position: relative; width: 100%; margin-top: 84px; overflow: hidden;
+      background: #080808; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .dd-cover-track { display: flex; transition: transform 0.6s ease-in-out; width: 100%; }
+    .dd-cover-slide { min-width: 100%; background: #080808; display: flex; align-items: center; justify-content: center; }
+    .dd-cover-slide img { width: 100%; height: 300px; object-fit: cover; display: block; }
+    @media (max-width: 640px) { .dd-cover-slide img { height: 190px; } }
+    .dd-cover-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+    .dd-cover-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.35); border: none; cursor: pointer; padding: 0; }
+    .dd-cover-dot.active { background: #ffffff; }
+
+    /* Profile Bar */
+    .dd-profile-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; padding: 24px 0 28px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 30px;
+    }
+    .dd-profile-left h1 {
+      font-family: 'Montserrat', sans-serif; font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800; margin: 0 0 4px; color: #facc15;
+    }
+    .dd-phone-green { margin: 0 0 6px; font-size: 0.82rem; font-weight: 600; color: #4ade80; letter-spacing: 0.04em; }
+    .dd-id-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(11,37,69,0.85); border: 1px solid rgba(96,165,250,0.4);
+      font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: #ffffff;
+    }
+
+    /* Cards & Forms */
+    .dd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; margin-bottom: 34px; }
+    .dd-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+    .dd-card h2 {
+      font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 16px; color: #ffffff;
+    }
+    .dd-field { margin-bottom: 14px; }
+    .dd-field label {
+      display: block; font-family: 'Montserrat', sans-serif; font-size: 0.72rem;
+      letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 6px;
+    }
+    .dd-field input, .dd-field select, .dd-field textarea {
+      width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16); background: #0d0d0d; color: #ffffff;
+      font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+    }
+    .dd-field input[readonly] { opacity: 0.7; cursor: not-allowed; }
+    .dd-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .dd-row-2 { grid-template-columns: 1fr; } }
+    .dd-msg { font-size: 0.85rem; margin-top: 10px; min-height: 20px; }
+    .dd-msg.error { color: #f87171; }
+    .dd-msg.success { color: #4ade80; }
+    .dd-item { padding: 14px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; margin-bottom: 12px; background: rgba(255,255,255,0.02); }
+    .dd-item strong { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; color: #facc15; }
+    .dd-item small { color: rgba(255,255,255,0.72); display: block; margin-top: 4px; }
+    .dd-status {
+      display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(74,222,128,0.18); color: #86efac;
+    }
+    .dd-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+    .dd-stat-box { background: #0d0d0d; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 14px; text-align: center; }
+    .dd-stat-box span { display: block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.62); font-family: 'Montserrat', sans-serif; }
+    .dd-stat-box strong { display: block; font-size: 1.4rem; font-weight: 800; font-family: 'Montserrat', sans-serif; color: #4ade80; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <!-- 5-IMAGE AUTO COVER SLIDER -->
+  <div class="dd-cover-slider" id="coverSlider" aria-label="Dealer portal highlights">
+    <div class="dd-cover-track" id="coverTrack">
+      <div class="dd-cover-slide"><img src="images/dealer-cover-1.jpg" alt="Dealer Cover 1" onerror="this.src='images/hero-product.png'"></div>
+      <div class="dd-cover-slide"><img src="images/dealer-cover-2.jpg" alt="Dealer Cover 2" onerror="this.src='images/pleated-nets.png'"></div>
+      <div class="dd-cover-slide"><img src="images/dealer-cover-3.jpg" alt="Dealer Cover 3" onerror="this.src='images/frame-system.png'"></div>
+      <div class="dd-cover-slide"><img src="images/dealer-cover-4.jpg" alt="Dealer Cover 4" onerror="this.src='images/security-pleated-nets.png'"></div>
+      <div class="dd-cover-slide"><img src="images/dealer-cover-5.jpg" alt="Dealer Cover 5" onerror="this.src='images/mesh-door-system.png'"></div>
+    </div>
+    <div class="dd-cover-dots" id="coverDots">
+      <button class="dd-cover-dot active" type="button" data-idx="0" aria-label="Slide 1"></button>
+      <button class="dd-cover-dot" type="button" data-idx="1" aria-label="Slide 2"></button>
+      <button class="dd-cover-dot" type="button" data-idx="2" aria-label="Slide 3"></button>
+      <button class="dd-cover-dot" type="button" data-idx="3" aria-label="Slide 4"></button>
+      <button class="dd-cover-dot" type="button" data-idx="4" aria-label="Slide 5"></button>
+    </div>
+  </div>
+
+  <main class="dd-wrap">
+
+    <!-- PROFILE BAR: YELLOW BUSINESS NAME, SMALL GREEN PHONE, DEALER ID -->
+    <div class="dd-profile-bar">
+      <div class="dd-profile-left">
+        <p class="eyebrow" style="margin-bottom:4px;">DEALER / B2B PORTAL</p>
+        <h1 id="dealerBusinessName">Loading Business...</h1>
+        <p class="dd-phone-green" id="dealerPhone">+91 —</p>
+        <span class="dd-id-badge" id="dealerIdBadge">DEALER ID: LOADING...</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="tel:+919483037385" class="secondary-btn">CALL SUPPORT</a>
+        <button type="button" class="secondary-btn" id="logoutBtn">LOGOUT</button>
+      </div>
+    </div>
+
+    <!-- UNLIMITED DEALER ORDER FORM -->
+    <div class="dd-grid">
+      <section class="dd-card">
+        <h2>Place Dealer Order (Unlimited)</h2>
+        <form id="dealerOrderForm">
+          <div class="dd-row-2">
+            <div class="dd-field">
+              <label for="ordDealerId">Dealer ID</label>
+              <input type="text" id="ordDealerId" readonly>
+            </div>
+            <div class="dd-field">
+              <label for="ordDate">Date</label>
+              <input type="text" id="ordDate" readonly>
+            </div>
+          </div>
+          <div class="dd-field">
+            <label for="ordNetType">Type of Net</label>
+            <select id="ordNetType" required>
+              <option value="Security Pleated Nets">Security Pleated Nets</option>
+              <option value="Velcro System">Velcro System</option>
+              <option value="Frame System (Aluminium + SS Mesh)">Frame System (Aluminium + SS Mesh)</option>
+              <option value="Pleated Nets">Pleated Nets</option>
+              <option value="Mesh Door System">Mesh Door System</option>
+              <option value="Double Sliding Pleated Nets">Double Sliding Pleated Nets</option>
+              <option value="Double Mesh Door Openable System">Double Mesh Door Openable System</option>
+            </select>
+          </div>
+          <div class="dd-row-2">
+            <div class="dd-field">
+              <label for="ordCategory">Windows / Doors</label>
+              <select id="ordCategory" required>
+                <option value="Windows">Windows</option>
+                <option value="Doors">Doors</option>
+              </select>
+            </div>
+            <div class="dd-field">
+              <label for="ordQty">Qty</label>
+              <input type="number" id="ordQty" min="1" required placeholder="e.g., 10">
+            </div>
+          </div>
+          <div class="dd-field">
+            <label for="ordSqft">Total Sq. Ft.</label>
+            <input type="number" id="ordSqft" min="0.01" step="0.01" required placeholder="e.g., 185.50">
+          </div>
+          <div class="dd-field">
+            <label for="ordNotes">Message (Write Measurements)</label>
+            <textarea id="ordNotes" rows="3" required placeholder="Enter Width x Height measurements, frame color, mesh finish..."></textarea>
+          </div>
+          <button type="submit" class="primary-btn whatsapp-btn" style="width:100%;justify-content:center;border:none;cursor:pointer;">
+            SUBMIT &amp; SEND WHATSAPP ↗
+          </button>
+          <p class="dd-msg" id="dealerOrderMsg"></p>
+        </form>
+      </section>
+
+      <section class="dd-card">
+        <h2>Recent Dealer Orders</h2>
+        <div id="dealerOrderList"><p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">Loading orders...</p></div>
+      </section>
+    </div>
+
+    <!-- PART 2 & PART 3 PLACEHOLDER: Paste Part 2 and Part 3 sections right here -->
+    <div id="part2-container"></div>
+    <div id="part3-container"></div>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+
+  <!-- COVER AUTO SLIDER -->
+  <script>
+    (function () {
+      const track = document.getElementById("coverTrack");
+      const dots = Array.from(document.querySelectorAll(".dd-cover-dot"));
+      let idx = 0;
+      function goTo(i) {
+        idx = (i + dots.length) % dots.length;
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        dots.forEach((d, k) => d.classList.toggle("active", k === idx));
+      }
+      dots.forEach((dot) => dot.addEventListener("click", () => goTo(Number(dot.dataset.idx))));
+      let timer = setInterval(() => goTo(idx + 1), 4000);
+      document.getElementById("coverSlider").addEventListener("mouseenter", () => clearInterval(timer));
+      document.getElementById("coverSlider").addEventListener("mouseleave", () => {
+        timer = setInterval(() => goTo(idx + 1), 4000);
+      });
+    })();
+  </script>
+
+  <!-- FIREBASE LOGIC (PART 1) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, collection, addDoc, query, where, getDocs,
+      runTransaction, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBgACyfEFviNwNMsgIHNU0l_9cDnwK8VAA",
+      authDomain: "rajmarketingmysore.firebaseapp.com",
+      projectId: "rajmarketingmysore",
+      storageBucket: "rajmarketingmysore.firebasestorage.app",
+      messagingSenderId: "1062070566221",
+      appId: "1:1062070566221:web:2df66a004d82f92af28b04",
+      measurementId: "G-CX4EMJDFHM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let dealerProfile = {};
+
+    async function getNextSequence(counterDocId, startAt) {
+      const ref = doc(db, "stats", counterDocId);
+      return await runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref);
+        const nextVal = snap.exists() ? (snap.data().seq || startAt) + 1 : startAt + 1;
+        tx.set(ref, { seq: nextVal }, { merge: true });
+        return nextVal;
+      });
+    }
+
+    async function ensureDealerId(uid) {
+      const userRef = doc(db, "users", uid);
+      const snap = await getDoc(userRef);
+      if (snap.exists() && snap.data().dealerId) return snap.data();
+      const seq = await getNextSequence("dealer_id_seq", 1000);
+      const did = `RM-D${seq}`;
+      const existing = snap.exists() ? snap.data() : {};
+      await setDoc(userRef, { dealerId: did }, { merge: true });
+      return { ...existing, dealerId: did };
+    }
+
+    async function loadDealerOrders(uid) {
+      const list = document.getElementById("dealerOrderList");
+      const q = query(collection(db, "dealer_orders"), where("uid", "==", uid));
+      const snap = await getDocs(q);
+      if (snap.empty) {
+        list.innerHTML = `<p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">No dealer orders placed yet.</p>`;
+        return;
+      }
+      const orders = [];
+      snap.forEach((d) => orders.push(d.data()));
+      list.innerHTML = "";
+      orders.forEach((o) => {
+        const div = document.createElement("div");
+        div.className = "dd-item";
+        div.innerHTML = `
+          <strong>${o.dealerOrderId || "Order"} — ${o.product}</strong>
+          <small>${o.category || ""} | Qty: ${o.quantity} | Total Sq.Ft: ${o.totalSqft || 0} | Date: ${o.orderDate || "—"}</small>
+          <small>Dispatch Date: ${o.dispatchDate || "Pending admin approval"}</small>
+          <span class="dd-status">${o.status || "Pending Approval"}</span>
+        `;
+        list.appendChild(div);
+      });
+      // Hook for Part 2 Day/Month Report
+      window.dispatchEvent(new CustomEvent("dealerOrdersLoaded", { detail: orders }));
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { window.location.href = "login.html"; return; }
+      currentUser = user;
+      dealerProfile = await ensureDealerId(user.uid);
+      window.__dealerProfile = { ...dealerProfile, uid: user.uid, email: user.email };
+
+      const bizName = dealerProfile.company || dealerProfile.name || user.email.split("@")[0];
+      const phone = dealerProfile.phone || "Not provided";
+      const today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      document.getElementById("dealerBusinessName").textContent = bizName;
+      document.getElementById("dealerPhone").textContent = phone;
+      document.getElementById("dealerIdBadge").textContent = `DEALER ID: ${dealerProfile.dealerId}`;
+      document.getElementById("ordDealerId").value = dealerProfile.dealerId;
+      document.getElementById("ordDate").value = today;
+
+      await loadDealerOrders(user.uid);
+    });
+
+    document.getElementById("dealerOrderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const msg = document.getElementById("dealerOrderMsg");
+      msg.className = "dd-msg";
+      msg.textContent = "Submitting order...";
+
+      try {
+        const seq = await getNextSequence("dealer_order_seq", 1000);
+        const dealerOrderId = `RM-DORD-${seq}`;
+        const now = new Date();
+        const orderDate = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+        const dayKey = `${monthKey}-${String(now.getDate()).padStart(2, "0")}`;
+
+        const product = document.getElementById("ordNetType").value;
+        const category = document.getElementById("ordCategory").value;
+        const quantity = parseInt(document.getElementById("ordQty").value, 10) || 0;
+        const totalSqft = parseFloat(document.getElementById("ordSqft").value) || 0;
+        const notes = document.getElementById("ordNotes").value.trim();
+
+        await addDoc(collection(db, "dealer_orders"), {
+          uid: currentUser.uid,
+          email: currentUser.email,
+          dealerId: dealerProfile.dealerId || "",
+          businessName: dealerProfile.company || dealerProfile.name || "",
+          phone: dealerProfile.phone || "",
+          dealerOrderId,
+          orderDate,
+          dayKey,
+          monthKey,
+          product,
+          category,
+          quantity,
+          totalSqft,
+          notes,
+          dispatchDate: "",
+          status: "Pending Approval",
+          createdAt: serverTimestamp()
+        });
+
+        const waText = encodeURIComponent(
+          `Hello Raj Marketing Mysore,\n` +
+          `Dealer Order ID: ${dealerOrderId}\n` +
+          `Dealer ID: ${dealerProfile.dealerId}\n` +
+          `Business: ${dealerProfile.company || dealerProfile.name}\n` +
+          `Date: ${orderDate}\n` +
+          `Product: ${product} (${category})\n` +
+          `Qty: ${quantity} | Total Sq.Ft: ${totalSqft}\n` +
+          `Measurements: ${notes}`
+        );
+        window.open(`https://wa.me/919483037385?text=${waText}`, "_blank");
+
+        msg.className = "dd-msg success";
+        msg.textContent = `Order ${dealerOrderId} submitted! Sent for admin dispatch approval.`;
+        e.target.reset();
+        document.getElementById("ordDealerId").value = dealerProfile.dealerId;
+        document.getElementById("ordDate").value = orderDate;
+        await loadDealerOrders(currentUser.uid);
+      } catch (err) {
+        msg.className = "dd-msg error";
+        msg.textContent = "Error: " + err.message;
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
