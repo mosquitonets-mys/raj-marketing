@@ -100,7 +100,7 @@
 
   <main class="dd-wrap">
 
-    <!-- PROFILE BAR: YELLOW BUSINESS NAME, SMALL GREEN PHONE, DEALER ID -->
+    <!-- PROFILE BAR -->
     <div class="dd-profile-bar">
       <div class="dd-profile-left">
         <p class="eyebrow" style="margin-bottom:4px;">DEALER / B2B PORTAL</p>
@@ -175,48 +175,204 @@
       </section>
     </div>
 
-    <!-- PART 2 & PART 3 PLACEHOLDER: Paste Part 2 and Part 3 sections right here -->
-    <div>
-      <!-- PART 2: DAY & MONTH REPORT -->
-<section class="dd-card">
-  <h2>Dealer Order Report (Day &amp; Month)</h2>
-  <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin:0 0 12px;">Today's Summary</p>
-  <div class="dd-stats-grid" style="margin-bottom:20px;">
-    <div class="dd-stat-box"><span>Today Orders</span><strong id="repDayOrders">0</strong></div>
-    <div class="dd-stat-box"><span>Today Qty</span><strong id="repDayQty">0</strong></div>
-    <div class="dd-stat-box"><span>Today Sq.Ft</span><strong id="repDaySqft">0</strong></div>
-  </div>
-  <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin:0 0 12px;">This Month's Summary</p>
-  <div class="dd-stats-grid">
-    <div class="dd-stat-box"><span>Month Orders</span><strong id="repMonthOrders">0</strong></div>
-    <div class="dd-stat-box"><span>Month Qty</span><strong id="repMonthQty">0</strong></div>
-    <div class="dd-stat-box"><span>Month Sq.Ft</span><strong id="repMonthSqft">0</strong></div>
-  </div>
-</section>
+    <!-- PART 2: DAY & MONTH REPORT -->
+    <section class="dd-card">
+      <h2>Dealer Order Report (Day &amp; Month)</h2>
+      <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin:0 0 12px;">Today's Summary</p>
+      <div class="dd-stats-grid" style="margin-bottom:20px;">
+        <div class="dd-stat-box"><span>Today Orders</span><strong id="repDayOrders">0</strong></div>
+        <div class="dd-stat-box"><span>Today Qty</span><strong id="repDayQty">0</strong></div>
+        <div class="dd-stat-box"><span>Today Sq.Ft</span><strong id="repDaySqft">0</strong></div>
+      </div>
+      <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin:0 0 12px;">This Month's Summary</p>
+      <div class="dd-stats-grid">
+        <div class="dd-stat-box"><span>Month Orders</span><strong id="repMonthOrders">0</strong></div>
+        <div class="dd-stat-box"><span>Month Qty</span><strong id="repMonthQty">0</strong></div>
+        <div class="dd-stat-box"><span>Month Sq.Ft</span><strong id="repMonthSqft">0</strong></div>
+      </div>
+    </section>
 
-<!-- PART 2: ADMIN-SYNCED PRODUCT PRICE LIST -->
-<section class="dd-card">
-  <h2>Dealer Product Price Details (Live)</h2>
-  <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin:-8px 0 16px;">
-    Prices update automatically whenever admin changes them in the Admin Panel.
-  </p>
-  <div style="overflow-x:auto;">
-    <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-      <thead>
-        <tr style="border-bottom:1px solid rgba(255,255,255,0.16);text-align:left;font-family:'Montserrat',sans-serif;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.7);">
-          <th style="padding:10px 8px;">Product</th>
-          <th style="padding:10px 8px;">Price / Sq.Ft (₹)</th>
-          <th style="padding:10px 8px;">Updated</th>
-        </tr>
-      </thead>
-      <tbody id="dealerPriceBody">
-        <tr><td colspan="3" style="padding:14px 8px;color:rgba(255,255,255,0.55);">Loading live dealer prices...</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+    <!-- PART 2: ADMIN-SYNCED PRODUCT PRICE LIST -->
+    <section class="dd-card">
+      <h2>Dealer Product Price Details (Live)</h2>
+      <p style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin:-8px 0 16px;">
+        Prices update automatically whenever admin changes them in the Admin Panel.
+      </p>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.16);text-align:left;font-family:'Montserrat',sans-serif;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.7);">
+              <th style="padding:10px 8px;">Product</th>
+              <th style="padding:10px 8px;">Price / Sq.Ft (₹)</th>
+              <th style="padding:10px 8px;">Updated</th>
+            </tr>
+          </thead>
+          <tbody id="dealerPriceBody">
+            <tr><td colspan="3" style="padding:14px 8px;color:rgba(255,255,255,0.55);">Loading live dealer prices...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PART 3: DEALER ESTIMATE FORM + PREVIEW MODAL + REFERRAL
+         ============================================================ -->
+    <div id="part3-container">
+
+      <!-- DEALER ESTIMATE FORM -->
+      <div class="dd-card" id="dd-estimate-card">
+        <div style="text-align:center; margin-bottom: 28px;">
+          <div style="font-family:'Montserrat',sans-serif; font-size:1.25rem; font-weight:800; letter-spacing:0.10em; text-transform:uppercase; color:#facc15;" id="ddEstimateDealerName">—</div>
+          <div style="font-family:'Poppins',sans-serif; font-size:0.9rem; font-weight:500; color:#4ade80; margin-top:6px;" id="ddEstimateDealerPhone">—</div>
+          <div style="font-family:'Poppins',sans-serif; font-size:0.82rem; font-weight:400; color:rgba(255,255,255,0.72); margin-top:2px;" id="ddEstimateDealerAddress">—</div>
+        </div>
+
+        <h2>Customer Details</h2>
+
+        <div class="dd-row-2">
+          <div class="dd-field">
+            <label>Customer Name</label>
+            <input type="text" id="ddCustName" placeholder="Full name" autocomplete="off">
+          </div>
+          <div class="dd-field">
+            <label>Phone Number</label>
+            <input type="tel" id="ddCustPhone" placeholder="10-digit mobile" maxlength="10" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="dd-field">
+          <label>Address</label>
+          <input type="text" id="ddCustAddress" placeholder="Site / installation address" autocomplete="off">
+        </div>
+
+        <div class="dd-row-2">
+          <div class="dd-field">
+            <label>Type of Net</label>
+            <select id="ddNetType">
+              <option value="">— Select Type of Net —</option>
+              <option value="Security Pleated Nets">Security Pleated Nets</option>
+              <option value="Velcro System">Velcro System</option>
+              <option value="Frame System (Aluminium + SS Mesh)">Frame System (Aluminium + SS Mesh)</option>
+              <option value="Pleated Nets">Pleated Nets</option>
+              <option value="Mesh Door System">Mesh Door System</option>
+              <option value="Double Sliding Pleated Nets">Double Sliding Pleated Nets</option>
+              <option value="Double Mesh Door Openable System">Double Mesh Door Openable System</option>
+            </select>
+          </div>
+          <div class="dd-field">
+            <label>Windows / Doors</label>
+            <select id="ddWindowDoor">
+              <option value="">— Select —</option>
+              <option value="Windows">Windows</option>
+              <option value="Doors">Doors</option>
+              <option value="Windows & Doors">Windows &amp; Doors</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 style="margin-top:24px;">Measurements</h2>
+
+        <div style="overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid rgba(255,255,255,0.12); border-radius:10px;">
+          <table id="ddMeasureTable" style="width:100%; min-width:720px; border-collapse:collapse; font-family:'Poppins',sans-serif; font-size:0.84rem;">
+            <thead>
+              <tr style="background:rgba(11,37,69,0.55);">
+                <th style="font-family:'Montserrat',sans-serif; font-size:0.68rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:#ffffff; padding:10px 6px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.12); width:40px;">#</th>
+                <th style="font-family:'Montserrat',sans-serif; font-size:0.68rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:#ffffff; padding:10px 6px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.12);">Width (in)</th>
+                <th style="font-family:'Montserrat',sans-serif; font-size:0.68rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:#ffffff; padding:10px 6px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.12);">Height (in)</th>
+                <th style="font-family:'Montserrat',sans-serif; font-size:0.68rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:#ffffff; padding:10px 6px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.12);">Qty</th>
+                <th style="font-family:'Montserrat',sans-serif; font-size:0.68rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:#ffffff; padding:10px 6px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.12);">Sq.Ft</th>
+                <th style="font-family:'Montserrat',sans-serif; font-size:0.68rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:#ffffff; padding:10px 6px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.12);">Price/Sq.Ft (₹)</th>
+                <th style="font-family:'Montserrat',sans-serif; font-size:0.68rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:#ffffff; padding:10px 6px; text-align:center; border-bottom:1px solid rgba(255,255,255,0.12);">Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="ddMeasureBody"></tbody>
+            <tfoot>
+              <tr style="background:rgba(255,255,255,0.04); border-top:1px solid rgba(255,255,255,0.16);">
+                <td colspan="3" style="padding:10px 8px; text-align:right; font-family:'Montserrat',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.72);">Total Qty</td>
+                <td id="ddTotalQty" style="padding:10px 6px; text-align:center; font-weight:600; color:#4ade80;">0</td>
+                <td id="ddTotalSqft" style="padding:10px 6px; text-align:center; font-weight:600; color:#4ade80;">0.00</td>
+                <td style="padding:10px 8px; text-align:right; font-family:'Montserrat',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.72);">Grand Total</td>
+                <td id="ddGrandTotal" style="padding:10px 6px; text-align:center; font-weight:800; font-size:1.05rem; color:#facc15;">₹0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div style="margin-top:14px; padding:12px 14px; background:rgba(74,222,128,0.08); border:1px solid rgba(74,222,128,0.25); border-radius:8px;">
+          <div style="font-family:'Montserrat',sans-serif; font-size:0.66rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:rgba(255,255,255,0.72); margin-bottom:4px;">Total Amount in Words</div>
+          <div id="ddAmountWords" style="font-family:'Poppins',sans-serif; font-size:0.9rem; font-weight:500; color:#4ade80;">Zero Rupees Only</div>
+        </div>
+
+        <div style="margin-top:20px; padding:16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.12); border-radius:8px;">
+          <div style="font-family:'Montserrat',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:#ffffff; margin-bottom:8px;">Terms &amp; Conditions</div>
+          <ul style="margin:0; padding-left:18px; font-family:'Poppins',sans-serif; font-size:0.78rem; color:rgba(255,255,255,0.72); line-height:1.7;">
+            <li>50% advance along with order confirmation.</li>
+            <li>Balance payment on completion of installation.</li>
+            <li>Delivery &amp; installation within 7–10 working days from order confirmation.</li>
+            <li>Prices are inclusive of material &amp; installation; GST extra as applicable.</li>
+            <li>Warranty as per manufacturer terms &amp; conditions.</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px;">
+          <div style="min-width:180px;">
+            <div style="border-bottom:1px solid rgba(255,255,255,0.4); height:36px;"></div>
+            <div style="font-family:'Montserrat',sans-serif; font-size:0.66rem; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; color:rgba(255,255,255,0.72); margin-top:6px;">Authorized Signature</div>
+          </div>
+          <button type="button" class="primary-btn" id="ddPreviewBtn">Preview &amp; Share Estimate</button>
+        </div>
+
+        <div class="dd-msg" id="ddEstimateMsg"></div>
+      </div>
+
+      <!-- ESTIMATE PREVIEW MODAL -->
+      <div id="ddPreviewModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(8,8,8,0.88); backdrop-filter:blur(4px); overflow-y:auto; padding:24px 12px;">
+        <div style="max-width:820px; margin:0 auto; background:#111111; border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:24px; box-shadow:0 24px 60px rgba(0,0,0,0.7);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+            <h2 style="font-family:'Montserrat',sans-serif; font-size:1rem; font-weight:800; letter-spacing:0.10em; text-transform:uppercase; color:#facc15; margin:0;">Estimate Preview</h2>
+            <button type="button" class="secondary-btn" id="ddModalCloseX" style="padding:6px 12px; font-size:0.7rem;">✕</button>
+          </div>
+
+          <div id="ddPreviewContent" style="background:#080808; border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:18px; font-family:'Poppins',sans-serif; font-size:0.84rem; color:#ffffff; line-height:1.6; max-height:52vh; overflow-y:auto; white-space:pre-wrap; word-break:break-word;"></div>
+
+          <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
+            <div class="dd-field" style="flex:1 1 220px; margin-bottom:0;">
+              <label>WhatsApp Number (10 digits)</label>
+              <input type="tel" id="ddWhatsappNumber" placeholder="e.g. 9876543210" maxlength="10" autocomplete="off">
+            </div>
+            <button type="button" class="whatsapp-btn primary-btn" id="ddSendWhatsappBtn">Send to WhatsApp</button>
+            <button type="button" class="secondary-btn" id="ddModalCloseBtn">Close</button>
+          </div>
+          <div class="dd-msg" id="ddModalMsg"></div>
+        </div>
+      </div>
+
+      <!-- DEALER REFERRAL FORM -->
+      <div class="dd-card" id="ddReferralCard">
+        <h2>Dealer Referral Form</h2>
+
+        <div class="dd-row-2">
+          <div class="dd-field">
+            <label>Reference Name</label>
+            <input type="text" id="ddRefName" placeholder="Referred person's name" autocomplete="off">
+          </div>
+          <div class="dd-field">
+            <label>Mobile Number</label>
+            <input type="tel" id="ddRefMobile" placeholder="10-digit mobile" maxlength="10" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="dd-field">
+          <label>Address</label>
+          <input type="text" id="ddRefAddress" placeholder="Referred person's address" autocomplete="off">
+        </div>
+
+        <button type="button" class="whatsapp-btn primary-btn" id="ddReferralSubmitBtn">Submit Referral</button>
+        <div class="dd-msg" id="ddReferralMsg"></div>
+      </div>
+
     </div>
-    <div id="part3-container"></div>
+    <!-- ================= END PART 3 ================= -->
 
   </main>
 
@@ -312,7 +468,6 @@
         `;
         list.appendChild(div);
       });
-      // Hook for Part 2 Day/Month Report
       window.dispatchEvent(new CustomEvent("dealerOrdersLoaded", { detail: orders }));
     }
 
@@ -333,6 +488,14 @@
       document.getElementById("ordDate").value = today;
 
       await loadDealerOrders(user.uid);
+
+      // Populate Part 3 dealer header
+      const dn = document.getElementById("ddEstimateDealerName");
+      const dp = document.getElementById("ddEstimateDealerPhone");
+      const da = document.getElementById("ddEstimateDealerAddress");
+      if (dn) dn.textContent = bizName;
+      if (dp) dp.textContent = phone;
+      if (da) da.textContent = dealerProfile.address || "";
     });
 
     document.getElementById("dealerOrderForm").addEventListener("submit", async (e) => {
@@ -405,74 +568,438 @@
       window.location.href = "login.html";
     });
   </script>
+
   <!-- PART 2 SCRIPT: REPORT + LIVE ADMIN-SYNCED PRICES -->
-<script type="module">
-  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyBgACyfEFviNwNMsgIHNU0l_9cDnwK8VAA",
-    authDomain: "rajmarketingmysore.firebaseapp.com",
-    projectId: "rajmarketingmysore",
-    storageBucket: "rajmarketingmysore.firebasestorage.app",
-    messagingSenderId: "1062070566221",
-    appId: "1:1062070566221:web:2df66a004d82f92af28b04",
-    measurementId: "G-CX4EMJDFHM"
-  };
+    const firebaseConfig = {
+      apiKey: "AIzaSyBgACyfEFviNwNMsgIHNU0l_9cDnwK8VAA",
+      authDomain: "rajmarketingmysore.firebaseapp.com",
+      projectId: "rajmarketingmysore",
+      storageBucket: "rajmarketingmysore.firebasestorage.app",
+      messagingSenderId: "1062070566221",
+      appId: "1:1062070566221:web:2df66a004d82f92af28b04",
+      measurementId: "G-CX4EMJDFHM"
+    };
 
-  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-  // Day & Month Report Calculation
-  window.addEventListener("dealerOrdersLoaded", (e) => {
-    const orders = e.detail || [];
-    const now = new Date();
-    const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-    const dayKey = `${monthKey}-${String(now.getDate()).padStart(2, "0")}`;
+    window.addEventListener("dealerOrdersLoaded", (e) => {
+      const orders = e.detail || [];
+      const now = new Date();
+      const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const dayKey = `${monthKey}-${String(now.getDate()).padStart(2, "0")}`;
 
-    let dOrd = 0, dQty = 0, dSqft = 0;
-    let mOrd = 0, mQty = 0, mSqft = 0;
+      let dOrd = 0, dQty = 0, dSqft = 0;
+      let mOrd = 0, mQty = 0, mSqft = 0;
 
-    orders.forEach((o) => {
-      const qty = Number(o.quantity) || 0;
-      const sqft = Number(o.totalSqft) || 0;
-      if (o.dayKey === dayKey) { dOrd++; dQty += qty; dSqft += sqft; }
-      if (o.monthKey === monthKey) { mOrd++; mQty += qty; mSqft += sqft; }
+      orders.forEach((o) => {
+        const qty = Number(o.quantity) || 0;
+        const sqft = Number(o.totalSqft) || 0;
+        if (o.dayKey === dayKey) { dOrd++; dQty += qty; dSqft += sqft; }
+        if (o.monthKey === monthKey) { mOrd++; mQty += qty; mSqft += sqft; }
+      });
+
+      document.getElementById("repDayOrders").textContent = dOrd;
+      document.getElementById("repDayQty").textContent = dQty;
+      document.getElementById("repDaySqft").textContent = dSqft.toFixed(2);
+      document.getElementById("repMonthOrders").textContent = mOrd;
+      document.getElementById("repMonthQty").textContent = mQty;
+      document.getElementById("repMonthSqft").textContent = mSqft.toFixed(2);
     });
 
-    document.getElementById("repDayOrders").textContent = dOrd;
-    document.getElementById("repDayQty").textContent = dQty;
-    document.getElementById("repDaySqft").textContent = dSqft.toFixed(2);
-    document.getElementById("repMonthOrders").textContent = mOrd;
-    document.getElementById("repMonthQty").textContent = mQty;
-    document.getElementById("repMonthSqft").textContent = mSqft.toFixed(2);
-  });
+    onSnapshot(collection(db, "dealer_prices"), (snap) => {
+      const tbody = document.getElementById("dealerPriceBody");
+      if (snap.empty) {
+        tbody.innerHTML = `<tr><td colspan="3" style="padding:14px 8px;color:rgba(255,255,255,0.55);">No dealer prices added by admin yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = "";
+      const priceMap = {};
+      snap.forEach((docSnap) => {
+        const p = docSnap.data();
+        priceMap[p.product || docSnap.id] = Number(p.pricePerSqft) || 0;
+        const tr = document.createElement("tr");
+        tr.style.borderBottom = "1px solid rgba(255,255,255,0.08)";
+        tr.innerHTML = `
+          <td style="padding:12px 8px;font-weight:500;">${p.product || docSnap.id}</td>
+          <td style="padding:12px 8px;color:#4ade80;font-weight:700;">₹${Number(p.pricePerSqft || 0).toFixed(2)}</td>
+          <td style="padding:12px 8px;color:rgba(255,255,255,0.6);font-size:0.8rem;">${p.updatedDate || "—"}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      window.__dealerPrices = priceMap;
+    });
+  </script>
 
-  // Real-time Admin-Synced Dealer Prices (Firestore collection: "dealer_prices")
-  onSnapshot(collection(db, "dealer_prices"), (snap) => {
-    const tbody = document.getElementById("dealerPriceBody");
-    if (snap.empty) {
-      tbody.innerHTML = `<tr><td colspan="3" style="padding:14px 8px;color:rgba(255,255,255,0.55);">No dealer prices added by admin yet.</td></tr>`;
-      return;
+  <!-- ============================================================
+       PART 3 SCRIPT: ESTIMATE + PREVIEW MODAL + REFERRAL
+       ============================================================ -->
+  <script>
+  (function () {
+    "use strict";
+
+    var profile = (window.__dealerProfile && typeof window.__dealerProfile === "object") ? window.__dealerProfile : {};
+    var prices  = (window.__dealerPrices  && typeof window.__dealerPrices  === "object") ? window.__dealerPrices  : {};
+
+    function fmtMoney(n) {
+      if (!isFinite(n)) n = 0;
+      return "₹" + Number(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
-    tbody.innerHTML = "";
-    const priceMap = {};
-    snap.forEach((docSnap) => {
-      const p = docSnap.data();
-      priceMap[p.product || docSnap.id] = Number(p.pricePerSqft) || 0;
-      const tr = document.createElement("tr");
-      tr.style.borderBottom = "1px solid rgba(255,255,255,0.08)";
-      tr.innerHTML = `
-        <td style="padding:12px 8px;font-weight:500;">${p.product || docSnap.id}</td>
-        <td style="padding:12px 8px;color:#4ade80;font-weight:700;">₹${Number(p.pricePerSqft || 0).toFixed(2)}</td>
-        <td style="padding:12px 8px;color:rgba(255,255,255,0.6);font-size:0.8rem;">${p.updatedDate || "—"}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-    // Expose price map for Part 3 Estimate Form
-    window.__dealerPrices = priceMap;
-  });
-</script>
+    function fmtNum(n, d) {
+      if (!isFinite(n)) n = 0;
+      return Number(n).toFixed(d === undefined ? 2 : d);
+    }
+
+    function numberToWordsIndian(num) {
+      num = Math.floor(Math.abs(Number(num) || 0));
+      if (num === 0) return "Zero Rupees Only";
+
+      var ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine",
+                  "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen",
+                  "Seventeen", "Eighteen", "Nineteen"];
+      var tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+      function twoDigits(n) {
+        if (n < 20) return ones[n];
+        var t = Math.floor(n / 10), o = n % 10;
+        return tens[t] + (o ? " " + ones[o] : "");
+      }
+      function threeDigits(n) {
+        var h = Math.floor(n / 100), rest = n % 100;
+        var s = "";
+        if (h) s += ones[h] + " Hundred";
+        if (rest) s += (s ? " " : "") + twoDigits(rest);
+        return s;
+      }
+
+      var crore = Math.floor(num / 10000000); num %= 10000000;
+      var lakh  = Math.floor(num / 100000);   num %= 100000;
+      var thou  = Math.floor(num / 1000);     num %= 1000;
+      var hund  = num;
+
+      var parts = [];
+      if (crore) parts.push(threeDigits(crore) + " Crore");
+      if (lakh)  parts.push(twoDigits(lakh) + " Lakh");
+      if (thou)  parts.push(twoDigits(thou) + " Thousand");
+      if (hund)  parts.push(threeDigits(hund));
+
+      return parts.join(" ").replace(/\s+/g, " ").trim() + " Rupees Only";
+    }
+
+    function populateDealerHeader() {
+      var nameEl  = document.getElementById("ddEstimateDealerName");
+      var phoneEl = document.getElementById("ddEstimateDealerPhone");
+      var addrEl  = document.getElementById("ddEstimateDealerAddress");
+      if (nameEl)  nameEl.textContent  = profile.company || profile.name || "Dealer Business";
+      if (phoneEl) phoneEl.textContent = profile.phone || "";
+      if (addrEl)  addrEl.textContent  = profile.address || "";
+    }
+
+    function buildRows() {
+      var tbody = document.getElementById("ddMeasureBody");
+      if (!tbody) return;
+      var html = "";
+      for (var i = 1; i <= 10; i++) {
+        html +=
+          '<tr data-row="' + i + '" style="border-bottom:1px solid rgba(255,255,255,0.08);">' +
+            '<td style="padding:6px 4px; text-align:center; color:rgba(255,255,255,0.72); font-weight:600;">' + i + '</td>' +
+            '<td style="padding:4px;"><input type="number" min="0" step="0.01" class="dd-w" data-row="' + i + '" placeholder="0" style="width:100%; padding:7px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.16); background:#0d0d0d; color:#fff; font-family:\'Poppins\',sans-serif; font-size:0.82rem; text-align:center;"></td>' +
+            '<td style="padding:4px;"><input type="number" min="0" step="0.01" class="dd-h" data-row="' + i + '" placeholder="0" style="width:100%; padding:7px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.16); background:#0d0d0d; color:#fff; font-family:\'Poppins\',sans-serif; font-size:0.82rem; text-align:center;"></td>' +
+            '<td style="padding:4px;"><input type="number" min="0" step="1" class="dd-q" data-row="' + i + '" placeholder="0" style="width:100%; padding:7px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.16); background:#0d0d0d; color:#fff; font-family:\'Poppins\',sans-serif; font-size:0.82rem; text-align:center;"></td>' +
+            '<td class="dd-sq" data-row="' + i + '" style="padding:6px 4px; text-align:center; color:#4ade80; font-weight:500;">0.00</td>' +
+            '<td style="padding:4px;"><input type="number" min="0" step="0.01" class="dd-p" data-row="' + i + '" placeholder="0" style="width:100%; padding:7px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.16); background:#0d0d0d; color:#fff; font-family:\'Poppins\',sans-serif; font-size:0.82rem; text-align:center;"></td>' +
+            '<td class="dd-amt" data-row="' + i + '" style="padding:6px 4px; text-align:center; color:#facc15; font-weight:600;">₹0.00</td>' +
+          '</tr>';
+      }
+      tbody.innerHTML = html;
+    }
+
+    function recalc() {
+      var totalQty = 0, totalSqft = 0, grandTotal = 0;
+
+      for (var i = 1; i <= 10; i++) {
+        var wEl = document.querySelector('.dd-w[data-row="' + i + '"]');
+        var hEl = document.querySelector('.dd-h[data-row="' + i + '"]');
+        var qEl = document.querySelector('.dd-q[data-row="' + i + '"]');
+        var pEl = document.querySelector('.dd-p[data-row="' + i + '"]');
+        var sqEl = document.querySelector('.dd-sq[data-row="' + i + '"]');
+        var amtEl = document.querySelector('.dd-amt[data-row="' + i + '"]');
+        if (!wEl || !hEl || !qEl || !pEl) continue;
+
+        var w = parseFloat(wEl.value) || 0;
+        var h = parseFloat(hEl.value) || 0;
+        var q = parseFloat(qEl.value) || 0;
+        var p = parseFloat(pEl.value) || 0;
+
+        var sqft = (w * h / 144) * q;
+        var amt  = sqft * p;
+
+        if (sqEl) sqEl.textContent = fmtNum(sqft, 2);
+        if (amtEl) amtEl.textContent = fmtMoney(amt);
+
+        totalQty   += q;
+        totalSqft  += sqft;
+        grandTotal += amt;
+      }
+
+      var tqEl = document.getElementById("ddTotalQty");
+      var tsEl = document.getElementById("ddTotalSqft");
+      var gtEl = document.getElementById("ddGrandTotal");
+      var wordsEl = document.getElementById("ddAmountWords");
+
+      if (tqEl) tqEl.textContent = fmtNum(totalQty, 0);
+      if (tsEl) tsEl.textContent = fmtNum(totalSqft, 2);
+      if (gtEl) gtEl.textContent = fmtMoney(grandTotal);
+      if (wordsEl) wordsEl.textContent = numberToWordsIndian(grandTotal);
+
+      return { totalQty: totalQty, totalSqft: totalSqft, grandTotal: grandTotal };
+    }
+
+    function applyNetTypePrice() {
+      var sel = document.getElementById("ddNetType");
+      if (!sel) return;
+      var product = sel.value;
+      var price = 0;
+      if (product && Object.prototype.hasOwnProperty.call(prices, product)) {
+        price = parseFloat(prices[product]) || 0;
+      }
+      for (var i = 1; i <= 10; i++) {
+        var pEl = document.querySelector('.dd-p[data-row="' + i + '"]');
+        if (pEl) pEl.value = price ? price : "";
+      }
+      recalc();
+    }
+
+    function gatherEstimate() {
+      var rows = [];
+      for (var i = 1; i <= 10; i++) {
+        var wEl = document.querySelector('.dd-w[data-row="' + i + '"]');
+        var hEl = document.querySelector('.dd-h[data-row="' + i + '"]');
+        var qEl = document.querySelector('.dd-q[data-row="' + i + '"]');
+        var pEl = document.querySelector('.dd-p[data-row="' + i + '"]');
+        if (!wEl || !hEl || !qEl || !pEl) continue;
+
+        var w = parseFloat(wEl.value) || 0;
+        var h = parseFloat(hEl.value) || 0;
+        var q = parseFloat(qEl.value) || 0;
+        var p = parseFloat(pEl.value) || 0;
+
+        if (w > 0 && h > 0 && q > 0) {
+          var sqft = (w * h / 144) * q;
+          var amt  = sqft * p;
+          rows.push({ idx: i, w: w, h: h, q: q, sqft: sqft, p: p, amt: amt });
+        }
+      }
+
+      var totals = recalc();
+
+      return {
+        dealerName: (profile.company || profile.name || "Dealer Business"),
+        dealerPhone: profile.phone || "",
+        dealerAddress: profile.address || "",
+        dealerId: profile.dealerId || "",
+        customerName: (document.getElementById("ddCustName") || {}).value || "",
+        customerPhone: (document.getElementById("ddCustPhone") || {}).value || "",
+        customerAddress: (document.getElementById("ddCustAddress") || {}).value || "",
+        netType: (document.getElementById("ddNetType") || {}).value || "",
+        windowDoor: (document.getElementById("ddWindowDoor") || {}).value || "",
+        rows: rows,
+        totalQty: totals.totalQty,
+        totalSqft: totals.totalSqft,
+        grandTotal: totals.grandTotal,
+        words: numberToWordsIndian(totals.grandTotal)
+      };
+    }
+
+    function buildPreviewText(est) {
+      var lines = [];
+      lines.push("============================================");
+      lines.push("         " + est.dealerName.toUpperCase());
+      lines.push("============================================");
+      if (est.dealerPhone) lines.push("Phone: " + est.dealerPhone);
+      if (est.dealerAddress) lines.push("Address: " + est.dealerAddress);
+      if (est.dealerId) lines.push("Dealer ID: " + est.dealerId);
+      lines.push("");
+      lines.push("--- CUSTOMER DETAILS ---");
+      lines.push("Name: " + (est.customerName || "-"));
+      lines.push("Phone: " + (est.customerPhone || "-"));
+      lines.push("Address: " + (est.customerAddress || "-"));
+      lines.push("Type of Net: " + (est.netType || "-"));
+      lines.push("Windows/Doors: " + (est.windowDoor || "-"));
+      lines.push("");
+      lines.push("--- MEASUREMENTS ---");
+      lines.push("# | Width | Height | Qty | Sq.Ft | Price/Sq.Ft | Amount");
+      lines.push("--------------------------------------------");
+
+      if (est.rows.length === 0) {
+        lines.push("(No measurement rows entered)");
+      } else {
+        est.rows.forEach(function (r) {
+          lines.push(
+            r.idx + " | " + r.w + " | " + r.h + " | " + r.q + " | " +
+            fmtNum(r.sqft, 2) + " | ₹" + fmtNum(r.p, 2) + " | " + fmtMoney(r.amt)
+          );
+        });
+      }
+
+      lines.push("--------------------------------------------");
+      lines.push("Total Qty: " + fmtNum(est.totalQty, 0));
+      lines.push("Total Sq.Ft: " + fmtNum(est.totalSqft, 2));
+      lines.push("GRAND TOTAL: " + fmtMoney(est.grandTotal));
+      lines.push("Amount in Words: " + est.words);
+      lines.push("");
+      lines.push("--- TERMS & CONDITIONS ---");
+      lines.push("• 50% advance along with order confirmation.");
+      lines.push("• Balance payment on completion of installation.");
+      lines.push("• Delivery & installation within 7–10 working days.");
+      lines.push("• Prices inclusive of material & installation; GST extra as applicable.");
+      lines.push("• Warranty as per manufacturer terms & conditions.");
+      lines.push("");
+      lines.push("Authorized Signature: ______________________");
+
+      return lines.join("\n");
+    }
+
+    function openPreviewModal() {
+      var est = gatherEstimate();
+      var text = buildPreviewText(est);
+
+      var contentEl = document.getElementById("ddPreviewContent");
+      if (contentEl) contentEl.textContent = text;
+
+      var modal = document.getElementById("ddPreviewModal");
+      if (modal) modal.style.display = "block";
+
+      var msgEl = document.getElementById("ddModalMsg");
+      if (msgEl) { msgEl.textContent = ""; msgEl.className = "dd-msg"; }
+    }
+
+    function closePreviewModal() {
+      var modal = document.getElementById("ddPreviewModal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function sendEstimateToWhatsapp() {
+      var msgEl = document.getElementById("ddModalMsg");
+      var numEl = document.getElementById("ddWhatsappNumber");
+      var num = (numEl ? numEl.value : "").replace(/\D/g, "");
+
+      if (num.length !== 10) {
+        if (msgEl) { msgEl.textContent = "Please enter a valid 10-digit WhatsApp number."; msgEl.className = "dd-msg error"; }
+        return;
+      }
+
+      var est = gatherEstimate();
+      var text = buildPreviewText(est);
+      var url = "https://wa.me/91" + num + "?text=" + encodeURIComponent(text);
+
+      if (msgEl) { msgEl.textContent = "Opening WhatsApp…"; msgEl.className = "dd-msg success"; }
+      window.open(url, "_blank");
+    }
+
+    function submitReferral() {
+      var msgEl = document.getElementById("ddReferralMsg");
+      var nameEl = document.getElementById("ddRefName");
+      var mobileEl = document.getElementById("ddRefMobile");
+      var addrEl = document.getElementById("ddRefAddress");
+
+      var refName = (nameEl ? nameEl.value : "").trim();
+      var refMobile = (mobileEl ? mobileEl.value : "").replace(/\D/g, "");
+      var refAddr = (addrEl ? addrEl.value : "").trim();
+
+      if (!refName || !refMobile || !refAddr) {
+        if (msgEl) { msgEl.textContent = "Please fill all referral fields."; msgEl.className = "dd-msg error"; }
+        return;
+      }
+      if (refMobile.length !== 10) {
+        if (msgEl) { msgEl.textContent = "Please enter a valid 10-digit mobile number."; msgEl.className = "dd-msg error"; }
+        return;
+      }
+
+      var dealerName = profile.company || profile.name || "Dealer Business";
+      var dealerId = profile.dealerId || "N/A";
+
+      var text =
+        "Dealer Referral\n" +
+        "-------------------------\n" +
+        "Dealer Name: " + dealerName + "\n" +
+        "Dealer ID: " + dealerId + "\n" +
+        "-------------------------\n" +
+        "Reference Name: " + refName + "\n" +
+        "Mobile: " + refMobile + "\n" +
+        "Address: " + refAddr + "\n" +
+        "-------------------------\n" +
+        "Sent via Raj Marketing Mysore";
+
+      var url = "https://wa.me/919483037385?text=" + encodeURIComponent(text);
+      window.open(url, "_blank");
+
+      if (nameEl) nameEl.value = "";
+      if (mobileEl) mobileEl.value = "";
+      if (addrEl) addrEl.value = "";
+
+      if (msgEl) { msgEl.textContent = "Thanks for supporting!"; msgEl.className = "dd-msg success"; }
+    }
+
+    function init() {
+      populateDealerHeader();
+      buildRows();
+      recalc();
+
+      var table = document.getElementById("ddMeasureTable");
+      if (table) {
+        table.addEventListener("input", function (e) {
+          if (e.target && (e.target.classList.contains("dd-w") ||
+                           e.target.classList.contains("dd-h") ||
+                           e.target.classList.contains("dd-q") ||
+                           e.target.classList.contains("dd-p"))) {
+            recalc();
+          }
+        });
+      }
+
+      var netSel = document.getElementById("ddNetType");
+      if (netSel) netSel.addEventListener("change", applyNetTypePrice);
+
+      var previewBtn = document.getElementById("ddPreviewBtn");
+      if (previewBtn) previewBtn.addEventListener("click", openPreviewModal);
+
+      var closeX = document.getElementById("ddModalCloseX");
+      var closeBtn = document.getElementById("ddModalCloseBtn");
+      if (closeX) closeX.addEventListener("click", closePreviewModal);
+      if (closeBtn) closeBtn.addEventListener("click", closePreviewModal);
+
+      var modal = document.getElementById("ddPreviewModal");
+      if (modal) {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closePreviewModal();
+        });
+      }
+
+      var sendBtn = document.getElementById("ddSendWhatsappBtn");
+      if (sendBtn) sendBtn.addEventListener("click", sendEstimateToWhatsapp);
+
+      var refBtn = document.getElementById("ddReferralSubmitBtn");
+      if (refBtn) refBtn.addEventListener("click", submitReferral);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+
+    window.__ddPart3 = {
+      recalc: recalc,
+      gatherEstimate: gatherEstimate,
+      numberToWordsIndian: numberToWordsIndian
+    };
+  })();
+  </script>
 
 </body>
 </html>
