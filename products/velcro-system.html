@@ -782,17 +782,21 @@
 </head>
 <body>
   <div id="site-header">
-    <header class="rm-header">
-      <div class="rm-header-inner">
-        <nav class="rm-nav" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a>
-          <span style="color: rgba(255, 255, 255, 0.45);">/</span>
-          <a href="../index.html#products">Product</a>
-          <span style="color: rgba(255, 255, 255, 0.45);">/</span>
-          <a href="velcro-system.html" style="color: var(--accent-green);">Velcro System</a>
-        </nav>
-      </div>
-    </header>
+    <!-- RAJ MARKETING HEADER COMPONENT -->
+<header class="header">
+  <a href="/index.html#home" class="logo" aria-label="Raj Marketing Mysore home">
+    <span class="logo-main">RAJ MARKETING</span>
+    <small>MYSORE</small>
+  </a>
+  <nav class="navigation" aria-label="Main navigation">
+    <a href="/index.html#home">Home</a>
+    <a href="/index.html#products">Products</a>
+    <a href="/index.html#about">About Us</a>
+    <a href="/index.html#recent-work">Recent Work</a>
+    <a href="/index.html#contact">Contact</a>
+  </nav>
+  <a class="header-phone" href="tel:+919483037385" aria-label="Call Raj Marketing at 9483037385">9483037385</a>
+</header>
   </div>
 
   <main class="product-detail-page">
@@ -1343,5 +1347,26 @@
       item.classList.toggle('open');
     }
   </script>
+  <script>
+  function loadComponent(id, file, callback) {
+    fetch(file)
+      .then(res => {
+        if (!res.ok) throw new Error(`Failed to load ${file}`);
+        return res.text();
+      })
+      .then(html => {
+        document.getElementById(id).innerHTML = html;
+        if (callback) callback();
+      })
+      .catch(err => console.error(err));
+  }
+
+  loadComponent('site-header', '../header.html');
+  loadComponent('site-footer', '../footer.html', () => {
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  });
+</script>
+
 </body>
 </html>
