@@ -378,36 +378,66 @@
       font-weight: 600;
       color: #ffffff;
     }
+
+    /* Compact Google Poppins Subtype Dropdown */
     .calc-subtype-wrap {
       margin-top: 14px;
       max-width: 560px;
     }
     .calc-subtype-label {
       display: block;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.85);
       margin-bottom: 6px;
     }
     .calc-select {
       width: 100%;
-      background: #141414;
+      background-color: #141414;
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 8px 12px;
       color: #ffffff;
       font-family: 'Poppins', sans-serif;
-      font-size: 0.94rem;
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.4;
       box-sizing: border-box;
       outline: none;
       cursor: pointer;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .calc-select:hover {
+      border-color: rgba(255, 255, 255, 0.35);
     }
     .calc-select:focus {
-      border-color: var(--accent-green);
+      border-color: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+    }
+    .calc-select optgroup {
+      background-color: #0b0b0b;
+      color: #22c55e;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .calc-select option {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      padding: 8px;
+    }
+
+    .calc-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.5;
     }
 
     .calc-table-wrap {
@@ -745,7 +775,7 @@
         }
       },
       {
-         "@type": "Question",
+        "@type": "Question",
         "name": "Can Frame Systems be installed on Metal, UPVC, Aluminium Sliding Windows, and Grill Shutters?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -789,7 +819,7 @@
         "name": "How can I get an installation estimate in Mysore?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Select your required Frame System subtype in the calculator on this page and enter your measurements for an instant estimate. For a final quotation and free site measurement anywhere in Mysore, call or WhatsApp Raj Marketing Mysore at 9483037385."
+          "text": "Select your required Frame System subtype in the calculator on this page and enter your measurements in inches for an instant estimate. For a final quotation and free site measurement anywhere in Mysore, call or WhatsApp Raj Marketing Mysore at 9483037385."
         }
       }
     ]
@@ -799,20 +829,20 @@
 <body>
   <div id="site-header">
     <!-- RAJ MARKETING HEADER COMPONENT -->
-<header class="header">
-  <a href="/index.html#home" class="logo" aria-label="Raj Marketing Mysore home">
-    <span class="logo-main">RAJ MARKETING</span>
-    <small>MYSORE</small>
-  </a>
-  <nav class="navigation" aria-label="Main navigation">
-    <a href="/index.html#home">Home</a>
-    <a href="/index.html#products">Products</a>
-    <a href="/index.html#about">About Us</a>
-    <a href="/index.html#recent-work">Recent Work</a>
-    <a href="/index.html#contact">Contact</a>
-  </nav>
-  <a class="header-phone" href="tel:+919483037385" aria-label="Call Raj Marketing at 9483037385">9483037385</a>
-</header>
+    <header class="header">
+      <a href="/index.html#home" class="logo" aria-label="Raj Marketing Mysore home">
+        <span class="logo-main">RAJ MARKETING</span>
+        <small>MYSORE</small>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="/index.html#home">Home</a>
+        <a href="/index.html#products">Products</a>
+        <a href="/index.html#about">About Us</a>
+        <a href="/index.html#recent-work">Recent Work</a>
+        <a href="/index.html#contact">Contact</a>
+      </nav>
+      <a class="header-phone" href="tel:+919483037385" aria-label="Call Raj Marketing at 9483037385">9483037385</a>
+    </header>
   </div>
 
   <main class="product-detail-page">
@@ -893,7 +923,7 @@
           <li><strong>System Types:</strong> Detachable, Fixed Frame, Balcony Covering &amp; Grill Shutter Frames</li>
           <li><strong>Support Framing:</strong> Aluminium Box Section &amp; Wooden Beading options available</li>
           <li><strong>Repair &amp; Upgrades:</strong> SS Mesh Replacement, Wooden Shutter Mesh &amp; Old Frame Rework</li>
-          <li><strong>Sizing:</strong> 100% custom-fabricated to exact on-site measurements</li>
+          <li><strong>Sizing:</strong> Custom-fabricated to exact on-site measurements</li>
         </ul>
       </section>
 
@@ -938,32 +968,48 @@
         <span class="calc-product-badge">Product: Frame System</span>
 
         <div class="calc-subtype-wrap">
-          <label for="calc-subtype" class="calc-subtype-label">Subtype</label>
+          <label for="calc-subtype" class="calc-subtype-label">Select Subtype / Service</label>
           <select id="calc-subtype" class="calc-select" aria-label="Select product subtype" onchange="handleSubtypeChange()">
-            <option value="reg_black_ss">1. Regular Colour – Black Coated Stainless Steel Mesh</option>
-            <option value="reg_bright_ss">2. Regular Colour – Bright Stainless Steel Mesh</option>
-            <option value="wood_black_ss_std">3. Woodgrain Colour – Black Coated Stainless Steel Mesh (Standard)</option>
-            <option value="wood_black_ss_prem">4. Woodgrain Colour – Black Coated Stainless Steel Mesh (Heavy / Premium)</option>
-            <option value="fixed_windows">5. Fixed Frame System: Metal, UPVC, Aluminium Sliding Windows</option>
-            <option value="fixed_balcony">6. Fixed Frame System – Balcony Covering</option>
-            <option value="alu_box_rft">7. Aluminium Box Section fixed before Nets fixed (Balcony / Metal / Alu / UPVC)</option>
-            <option value="wood_beading_rft">8. Wooden Beading fixed before Nets fixed (Balcony / Metal / Alu / UPVC)</option>
-            <option value="replace_black_ss">9. Mesh Replace – Black SS Mesh</option>
-            <option value="replace_bright_ss">10. Mesh Replace – Bright SS Mesh</option>
-            <option value="wooden_shutter_black_1">11. Mesh Installation Work for Wooden Shutter – Black SS Mesh (Standard)</option>
-            <option value="wooden_shutter_black_2">12. Mesh Installation Work for Wooden Shutter – Black SS Mesh (Heavy / Premium)</option>
-            <option value="rework_old_frame">13. Rework Old Frame System</option>
-            <option value="fixed_grill_shutter">14. Fixed Frame System for Grill Shutters</option>
+            <optgroup label="Black SS Mesh – Frame System">
+              <option value="black_reg">Black SS Mesh – Regular Colour Frame</option>
+              <option value="black_wood">Black SS Mesh – Woodgrain Colour Frame</option>
+            </optgroup>
+            <optgroup label="Bright SS Mesh – Frame System">
+              <option value="bright_reg">Bright SS Mesh – Regular Colour Frame</option>
+              <option value="bright_wood">Bright SS Mesh – Woodgrain Colour Frame</option>
+            </optgroup>
+            <optgroup label="Fixed Frame System">
+              <option value="fixed_windows">Windows (Metal, UPVC, Aluminium Sliding)</option>
+              <option value="fixed_balcony">Balcony Covering</option>
+              <option value="fixed_grill_shutter">Grill Shutters</option>
+            </optgroup>
+            <optgroup label="Additional Works">
+              <option value="alu_box_rft">Aluminium Box Section (Before Net Fixing)</option>
+              <option value="wood_beading_rft">Wooden Beading (Before Net Fixing)</option>
+              <option value="rework_old_frame">Old Frame Rework</option>
+            </optgroup>
+            <optgroup label="Mesh Replacement">
+              <option value="replace_black_ss">Mesh Replacement – Black SS Mesh</option>
+              <option value="replace_bright_ss">Mesh Replacement – Bright SS Mesh</option>
+            </optgroup>
+            <optgroup label="Wooden Shutter Installation">
+              <option value="wooden_shutter_black">Wooden Shutter – Black SS Mesh</option>
+              <option value="wooden_shutter_bright">Wooden Shutter – Bright SS Mesh</option>
+            </optgroup>
           </select>
         </div>
+
+        <p class="calc-note" id="calc-unit-note">
+          Enter Width and Height in <strong>Inches</strong>. Any Width or Height below <strong>24 inches</strong> is automatically counted as <strong>24 inches (2 feet)</strong>.
+        </p>
       </div>
 
       <div class="calc-table-wrap">
         <table class="calc-table" id="calc-table">
           <thead>
             <tr>
-              <th id="th-width">Width (Feet)</th>
-              <th id="th-height">Height (Feet)</th>
+              <th id="th-width">Width (Inches)</th>
+              <th id="th-height">Height (Inches)</th>
               <th>Quantity</th>
               <th id="th-total">Total Sq.Ft</th>
               <th style="width: 96px;">Action</th>
@@ -971,8 +1017,8 @@
           </thead>
           <tbody id="calc-tbody">
             <tr class="calc-row">
-              <td><input type="number" step="0.1" min="0.1" class="calc-input input-width" placeholder="e.g. 3.5" aria-label="Width or length in feet"></td>
-              <td><input type="number" step="0.1" min="0.1" class="calc-input input-height" placeholder="e.g. 4.0" aria-label="Height in feet"></td>
+              <td><input type="number" step="0.1" min="0.1" class="calc-input input-width" placeholder="e.g. 18.5" aria-label="Width in inches"></td>
+              <td><input type="number" step="0.1" min="0.1" class="calc-input input-height" placeholder="e.g. 22.5" aria-label="Height in inches"></td>
               <td><input type="number" step="1" min="1" class="calc-input input-qty" value="1" aria-label="Quantity"></td>
               <td class="calc-row-sqft">0.00 sq.ft</td>
               <td><button type="button" class="calc-remove-btn" onclick="removeCalcRow(this)">Remove</button></td>
@@ -995,7 +1041,7 @@
 
       <div class="calc-error" id="calc-error" role="alert"></div>
 
-      <!-- MOQ Notice (< 15 Sq.Ft / Feet) -->
+      <!-- MOQ Notice (< 15 Sq.Ft) -->
       <div class="calc-moq-box" id="calc-moq-box" role="status">
         Minimum 15 Sq.Ft is considered for this product. Your entered measurement is below 15 Sq.Ft, so the estimated price below is calculated for the minimum 15 Sq.Ft.
       </div>
@@ -1009,7 +1055,7 @@
         </div>
         <div class="summary-row">
           <span>Subtype</span>
-          <strong id="summary-subtype">Regular Colour – Black Coated Stainless Steel Mesh</strong>
+          <strong id="summary-subtype">Black SS Mesh – Regular Colour Frame</strong>
         </div>
         <div class="summary-row">
           <span id="summary-area-label">Total Area (Billable Sq.Ft)</span>
@@ -1093,7 +1139,7 @@
             <span>8. How can I get an installation estimate in Mysore?</span>
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer">Select your required Frame System subtype in the calculator on this page and enter your measurements for an instant estimate. For a final quotation and free site measurement anywhere in Mysore, call or WhatsApp Raj Marketing Mysore at <a href="tel:+919483037385" style="color:#22c55e;text-decoration:none;font-weight:600;">9483037385</a>.</div>
+          <div class="faq-answer">Select your required Frame System subtype in the calculator on this page and enter your measurements in inches for an instant estimate. For a final quotation and free site measurement anywhere in Mysore, call or WhatsApp Raj Marketing Mysore at <a href="tel:+919483037385" style="color:#22c55e;text-decoration:none;font-weight:600;">9483037385</a>.</div>
         </div>
       </div>
     </section>
@@ -1144,52 +1190,62 @@
        ============================================================ */
     const FRAME_SYSTEM_CONFIG = {
       subtypes: {
-        reg_black_ss:            { label: 'Regular Colour – Black Coated Stainless Steel Mesh',                                       rate: 220, unit: 'sqft' },
-        reg_bright_ss:           { label: 'Regular Colour – Bright Stainless Steel Mesh',                                             rate: 250, unit: 'sqft' },
-        wood_black_ss_std:       { label: 'Woodgrain Colour – Black Coated Stainless Steel Mesh (Standard)',                          rate: 350, unit: 'sqft' },
-        wood_black_ss_prem:      { label: 'Woodgrain Colour – Black Coated Stainless Steel Mesh (Heavy / Premium)',                   rate: 380, unit: 'sqft' },
-        fixed_windows:           { label: 'Fixed Frame System: Metal, UPVC, Aluminium Sliding Windows',                               rate: 250, unit: 'sqft' },
-        fixed_balcony:           { label: 'Fixed Frame System – Balcony Covering',                                                    rate: 280, unit: 'sqft' },
-        alu_box_rft:             { label: 'Aluminium Box Section fixed before Nets fixed (Balcony / Metal / Alu / UPVC)',             rate: 65,  unit: 'rft'  },
-        wood_beading_rft:        { label: 'Wooden Beading fixed before Nets fixed (Balcony / Metal / Alu / UPVC)',                    rate: 45,  unit: 'rft'  },
-        replace_black_ss:        { label: 'Mesh Replace – Black SS Mesh',                                                             rate: 80,  unit: 'sqft' },
-        replace_bright_ss:       { label: 'Mesh Replace – Bright SS Mesh',                                                            rate: 100, unit: 'sqft' },
-        wooden_shutter_black_1:  { label: 'Mesh Installation Work for Wooden Shutter – Black SS Mesh (Standard)',                     rate: 100, unit: 'sqft' },
-        wooden_shutter_black_2:  { label: 'Mesh Installation Work for Wooden Shutter – Black SS Mesh (Heavy / Premium)',              rate: 120, unit: 'sqft' },
-        rework_old_frame:        { label: 'Rework Old Frame System',                                                                  rate: 150, unit: 'sqft' },
-        fixed_grill_shutter:     { label: 'Fixed Frame System for Grill Shutters',                                                    rate: 280, unit: 'sqft' }
+        black_reg:             { label: 'Black SS Mesh – Regular Colour Frame',         rate: 220, unit: 'sqft' },
+        black_wood:            { label: 'Black SS Mesh – Woodgrain Colour Frame',       rate: 350, unit: 'sqft' },
+        bright_reg:            { label: 'Bright SS Mesh – Regular Colour Frame',        rate: 250, unit: 'sqft' },
+        bright_wood:           { label: 'Bright SS Mesh – Woodgrain Colour Frame',      rate: 380, unit: 'sqft' },
+        fixed_windows:         { label: 'Fixed Frame – Windows (Metal, UPVC, Alu)',     rate: 250, unit: 'sqft' },
+        fixed_balcony:         { label: 'Fixed Frame – Balcony Covering',               rate: 280, unit: 'sqft' },
+        fixed_grill_shutter:   { label: 'Fixed Frame – Grill Shutters',                 rate: 280, unit: 'sqft' },
+        alu_box_rft:           { label: 'Aluminium Box Section (Before Net Fixing)',    rate: 65,  unit: 'rft'  },
+        wood_beading_rft:      { label: 'Wooden Beading (Before Net Fixing)',           rate: 45,  unit: 'rft'  },
+        rework_old_frame:      { label: 'Old Frame Rework',                             rate: 150, unit: 'sqft' },
+        replace_black_ss:      { label: 'Mesh Replacement – Black SS Mesh',             rate: 80,  unit: 'sqft' },
+        replace_bright_ss:     { label: 'Mesh Replacement – Bright SS Mesh',            rate: 100, unit: 'sqft' },
+        wooden_shutter_black:  { label: 'Wooden Shutter Installation – Black SS Mesh',  rate: 100, unit: 'sqft' },
+        wooden_shutter_bright: { label: 'Wooden Shutter Installation – Bright SS Mesh', rate: 120, unit: 'sqft' }
       },
-      minOrderSqFt: 15
+      minOrderSqFt: 15,
+      minSideInches: 24
     };
 
-    // Rounding up to the next 0.5 foot (matches 2.3 -> 2.5, 4.1 -> 4.5, 5.7 -> 6, 6.7 -> 7)
-    // To round up to the next whole foot instead, change to: Math.ceil(value)
-    function roundMeasurement(value) {
-      return Math.ceil(value * 2) / 2;
+    // Convert inches to feet; any value below 24 inches is treated as 24 inches (2 feet).
+    // Values above 24 inches are converted to feet and rounded up to the next 0.5 foot.
+    function inchesToBillableFeet(inches) {
+      const clampedInches = inches < FRAME_SYSTEM_CONFIG.minSideInches
+        ? FRAME_SYSTEM_CONFIG.minSideInches
+        : inches;
+      const feet = clampedInches / 12;
+      return Math.ceil(feet * 2) / 2;
     }
 
     function getSelectedSubtype() {
       const key = document.getElementById('calc-subtype').value;
-      return FRAME_SYSTEM_CONFIG.subtypes[key] || FRAME_SYSTEM_CONFIG.subtypes.reg_black_ss;
+      return FRAME_SYSTEM_CONFIG.subtypes[key] || FRAME_SYSTEM_CONFIG.subtypes.black_reg;
     }
 
     function handleSubtypeChange() {
       const selected = getSelectedSubtype();
       const isRft = selected.unit === 'rft';
 
-      document.getElementById('th-width').textContent = isRft ? 'Length (Feet)' : 'Width (Feet)';
-      document.getElementById('th-height').textContent = isRft ? 'Height (N/A)' : 'Height (Feet)';
+      document.getElementById('th-width').textContent = isRft ? 'Length (Feet)' : 'Width (Inches)';
+      document.getElementById('th-height').textContent = isRft ? 'Height (N/A)' : 'Height (Inches)';
       document.getElementById('th-total').textContent = isRft ? 'Total Feet' : 'Total Sq.Ft';
       document.getElementById('tfoot-label').textContent = isRft ? 'Grand Total Feet:' : 'Grand Total Sq.Ft:';
+      document.getElementById('calc-unit-note').innerHTML = isRft
+        ? 'Enter Length in <strong>Feet</strong> for running-foot items.'
+        : 'Enter Width and Height in <strong>Inches</strong>. Any Width or Height below <strong>24 inches</strong> is automatically counted as <strong>24 inches (2 feet)</strong>.';
 
       document.querySelectorAll('#calc-tbody .calc-row').forEach((row) => {
+        const wInput = row.querySelector('.input-width');
         const hInput = row.querySelector('.input-height');
+        wInput.placeholder = isRft ? 'e.g. 10.0' : 'e.g. 18.5';
         hInput.disabled = isRft;
         if (isRft) {
           hInput.value = '';
           hInput.placeholder = '—';
         } else {
-          hInput.placeholder = 'e.g. 4.0';
+          hInput.placeholder = 'e.g. 22.5';
         }
       });
 
@@ -1233,8 +1289,8 @@
       const tr = document.createElement('tr');
       tr.className = 'calc-row';
       tr.innerHTML = `
-        <td><input type="number" step="0.1" min="0.1" class="calc-input input-width" placeholder="e.g. 3.5" aria-label="Width or length in feet"></td>
-        <td><input type="number" step="0.1" min="0.1" class="calc-input input-height" placeholder="${isRft ? '—' : 'e.g. 4.0'}" ${isRft ? 'disabled' : ''} aria-label="Height in feet"></td>
+        <td><input type="number" step="0.1" min="0.1" class="calc-input input-width" placeholder="${isRft ? 'e.g. 10.0' : 'e.g. 18.5'}" aria-label="Width in inches or length in feet"></td>
+        <td><input type="number" step="0.1" min="0.1" class="calc-input input-height" placeholder="${isRft ? '—' : 'e.g. 22.5'}" ${isRft ? 'disabled' : ''} aria-label="Height in inches"></td>
         <td><input type="number" step="1" min="1" class="calc-input input-qty" value="1" aria-label="Quantity"></td>
         <td class="calc-row-sqft">0.00 ${isRft ? 'ft' : 'sq.ft'}</td>
         <td><button type="button" class="calc-remove-btn" onclick="removeCalcRow(this)">Remove</button></td>
@@ -1271,8 +1327,8 @@
 
         if (isRft) {
           if (!isNaN(w) && w > 0 && !isNaN(q) && q > 0) {
-            const rw = roundMeasurement(w);
-            const rowTotal = rw * Math.floor(q);
+            const rf = Math.ceil(w * 2) / 2;
+            const rowTotal = rf * Math.floor(q);
             grandTotal += rowTotal;
             row.querySelector('.calc-row-sqft').textContent = `${rowTotal.toFixed(2)} ${unitLabel}`;
           } else {
@@ -1280,9 +1336,9 @@
           }
         } else {
           if (!isNaN(w) && w > 0 && !isNaN(h) && h > 0 && !isNaN(q) && q > 0) {
-            const rw = roundMeasurement(w);
-            const rh = roundMeasurement(h);
-            const rowTotal = rw * rh * Math.floor(q);
+            const wf = inchesToBillableFeet(w);
+            const hf = inchesToBillableFeet(h);
+            const rowTotal = wf * hf * Math.floor(q);
             grandTotal += rowTotal;
             row.querySelector('.calc-row-sqft').textContent = `${rowTotal.toFixed(2)} ${unitLabel}`;
           } else {
@@ -1341,7 +1397,7 @@
           }
         } else {
           if (wVal === '' || hVal === '' || qVal === '') {
-            errorBox.textContent = `Please enter Width, Height, and Quantity for row ${i + 1}.`;
+            errorBox.textContent = `Please enter Width (Inches), Height (Inches), and Quantity for row ${i + 1}.`;
             errorBox.style.display = 'block';
             return;
           }
@@ -1358,8 +1414,10 @@
           return;
         }
 
-        const roundedW = roundMeasurement(w);
-        const rowTotal = isRft ? (roundedW * q) : (roundedW * roundMeasurement(h) * q);
+        const rowTotal = isRft
+          ? ((Math.ceil(w * 2) / 2) * q)
+          : (inchesToBillableFeet(w) * inchesToBillableFeet(h) * q);
+
         row.querySelector('.calc-row-sqft').textContent = `${rowTotal.toFixed(2)} ${unitLabel}`;
         grandTotal += rowTotal;
         hasValidRow = true;
@@ -1387,33 +1445,31 @@
       document.getElementById('summary-amount').textContent = `₹${estimatedAmount.toLocaleString('en-IN')}`;
       summaryBox.style.display = 'block';
     }
-
-    // FAQ Accordion
+// FAQ Accordion
     function toggleFaq(btn) {
       const item = btn.closest('.faq-item');
       item.classList.toggle('open');
     }
   </script>
-    <script>
-  function loadComponent(id, file, callback) {
-    fetch(file)
-      .then(res => {
-        if (!res.ok) throw new Error(`Failed to load ${file}`);
-        return res.text();
-      })
-      .then(html => {
-        document.getElementById(id).innerHTML = html;
-        if (callback) callback();
-      })
-      .catch(err => console.error(err));
-  }
+  <script>
+    function loadComponent(id, file, callback) {
+      fetch(file)
+        .then(res => {
+          if (!res.ok) throw new Error(`Failed to load ${file}`);
+          return res.text();
+        })
+        .then(html => {
+          document.getElementById(id).innerHTML = html;
+          if (callback) callback();
+        })
+        .catch(err => console.error(err));
+    }
 
-  loadComponent('site-header', '../header.html');
-  loadComponent('site-footer', '../footer.html', () => {
-    const yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
-  });
-</script>
-
+    loadComponent('site-header', '../header.html');
+    loadComponent('site-footer', '../footer.html', () => {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    });
+  </script>
 </body>
 </html>
