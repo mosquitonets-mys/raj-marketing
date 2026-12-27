@@ -174,7 +174,7 @@
     }
 
     /* Slider (Images + Videos) */
-      /* Bulletproof Image & Video Slider */
+        /* Bulletproof Image & Video Slider */
 .pd-slider-wrap {
   position: relative;
   background: #0d0d0d;
@@ -281,7 +281,7 @@
   border-radius: 999px;
   background: #22c55e;
 }
-
+    
     /* Info Sections */
     .section-heading {
       font-family: 'Montserrat', sans-serif;
@@ -867,7 +867,6 @@
     <p class="product-tagline">Rigid aluminium window and balcony frames fitted with rust-resistant SS 304 stainless steel mesh in bright or black-coated finishes—custom-built to match your home.</p>
 
     <!-- 1. 5 Product Photos + 2 Product Videos Inside Slider -->
-    <section class="pd-slider-wrap" aria-label="Frame System Product Photos and Videos">
     <section class="pd-slider-wrap" aria-label="Frame System Photos and Videos">
   <div class="pd-slider-stage" id="pd-stage">
     <div class="pd-slide active">
@@ -897,14 +896,14 @@
     </div>
     <div class="pd-slide">
       <video controls preload="metadata" playsinline webkit-playsinline poster="../images/frame-system.png" onerror="handleMediaError(this, '../videos/frame-system-demo-1.mp4')">
-        <source src="../images/frame-system-demo-1.mp4" type="video/mp4">
+        <source src="../videos/frame-system-demo-1.mp4" type="video/mp4">
       </video>
       <div class="pd-media-fallback"></div>
       <span class="pd-slide-label">Video 01 / 02 – Product Demo</span>
     </div>
     <div class="pd-slide">
       <video controls preload="metadata" playsinline webkit-playsinline poster="../images/frame-system-2.jpg" onerror="handleMediaError(this, '../videos/frame-system-demo-2.mp4')">
-        <source src="../images/frame-system-demo-2.mp4" type="video/mp4">
+        <source src="../videos/frame-system-demo-2.mp4" type="video/mp4">
       </video>
       <div class="pd-media-fallback"></div>
       <span class="pd-slide-label">Video 02 / 02 – Installation Overview</span>
@@ -924,8 +923,6 @@
     <button class="slider-arrow" type="button" id="slider-next" aria-label="Next slide">→</button>
   </div>
 </section>
-
-
     <!-- 2. Product Information -->
     <section class="pd-hero-info-card">
       <h2><span class="pd-icon">🛡️</span> Product Description</h2>
@@ -1276,8 +1273,7 @@
     }
 
     // Slider controls
-    (function initSlider() {
-    function handleMediaError(el, path) {
+        function handleMediaError(el, path) {
   el.style.display = 'none';
   const fallback = el.parentElement.querySelector('.pd-media-fallback');
   if (fallback) {
@@ -1325,7 +1321,7 @@
     });
   });
 })();
-
+    
     // Calculator row management
     function addCalcRow() {
       const isRft = getSelectedSubtype().unit === 'rft';
