@@ -1101,4 +1101,265 @@
             <span>8. How long do Security Pleated Nets last?</span>
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer">With normal res
+          <div class="faq-answer">With normal residential use and occasional track cleaning, a professionally installed Security Pleated Net lasts many years without rusting, warping, or losing its smooth sliding action.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>9. Can Security Pleated Nets be customised?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">Yes. Every unit is custom-manufactured to your exact opening dimensions at our Mysore facility, with options for frame colors including matte black, ivory, brown, and woodgrain finishes to match your existing doors.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>10. Can they be installed in existing door frames?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">Yes. Our installation team mounts the Security Pleated Net neatly onto existing wooden, uPVC, or aluminium door frames with minimal disruption and no major civil work.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>11. Are Security Pleated Nets suitable for homes and apartments?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">Yes. They are ideal for independent houses, duplexes, villas, and high-rise apartments alike, offering quiet operation, child- and pet-friendly ventilation, and a clean architectural appearance.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>12. How can I get an installation estimate in Mysore?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">Use the instant estimate calculator on this page to check an approximate price based on your door measurements. For an exact final quotation and free site measurement anywhere in Mysore, call or WhatsApp Raj Marketing Mysore at <a href="tel:+919483037385" style="color:#22c55e;text-decoration:none;font-weight:600;">9483037385</a>.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pd-actions">
+      <a href="https://wa.me/919483037385?text=Hello%20Raj%20Marketing%20Mysore%2C%20I%20would%20like%20details%20and%20a%20site%20visit%20for%20Security%20Pleated%20Net." class="primary-btn whatsapp-btn" target="_blank" rel="noopener">ENQUIRE ON WHATSAPP ↗</a>
+      <a href="../index.html#products" class="secondary-btn">← BACK TO PRODUCTS</a>
+    </div>
+  </main>
+
+  <div id="site-footer">
+    <footer class="rm-footer">
+      <div class="rm-footer-inner">
+        <div>
+          <h4>Raj Marketing Mysore</h4>
+          <p>Custom mosquito net systems for windows, doors, and wide openings across Mysuru and nearby cities.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p>
+            <a href="../index.html">Home</a><br>
+            <a href="../index.html#products">Products</a><br>
+            <a href="#estimate-calculator">Estimate Calculator</a><br>
+            <a href="#faqs">FAQs</a>
+          </p>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <p>
+            #65, near Pragathi Logistics,<br>
+            Hootgalli Industrial Area, Mysuru - 570018<br>
+            Phone / WhatsApp: <a href="tel:+919483037385">+91 94830 37385</a>
+          </p>
+        </div>
+      </div>
+      <div class="rm-footer-bottom">
+        &copy; 2026 Raj Marketing Mysore. All rights reserved.
+      </div>
+    </footer>
+  </div>
+
+  <script src="../script.js"></script>
+
+  <script>
+    /* ============================================================
+       ADMIN-CONFIGURABLE RATES (NEVER DISPLAYED TO CUSTOMERS)
+       Update these values whenever the product prices change.
+       ============================================================ */
+    const SECURITY_PLEATED_CONFIG = {
+      ratesPerSqFt: {
+        single: { label: 'Single Slide', rate: 950 },
+        double: { label: 'Double Slide', rate: 1250 }
+      },
+      minOrderSqFt: 15
+    };
+
+    // Rounding up to the next 0.5 foot (matches 2.3 -> 2.5, 4.1 -> 4.5, 5.7 -> 6, 6.7 -> 7)
+    // To round up to the next whole foot instead, change to: Math.ceil(value)
+    function roundMeasurement(value) {
+      return Math.ceil(value * 2) / 2;
+    }
+
+    // Slider controls
+    (function initSlider() {
+      const track = document.getElementById('pd-track');
+      const prevBtn = document.getElementById('slider-prev');
+      const nextBtn = document.getElementById('slider-next');
+      const dots = document.querySelectorAll('#pd-dots .pd-dot');
+
+      function updateActiveDot() {
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+      }
+
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+      });
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.getAttribute('data-index'));
+          track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+        });
+      });
+      track.addEventListener('scroll', updateActiveDot, { passive: true });
+    })();
+
+    // Calculator row management
+    function addCalcRow() {
+      const tbody = document.getElementById('calc-tbody');
+      const tr = document.createElement('tr');
+      tr.className = 'calc-row';
+      tr.innerHTML = `
+        <td><input type="number" step="0.1" min="0.1" class="calc-input input-width" placeholder="e.g. 3.5" aria-label="Width in feet"></td>
+        <td><input type="number" step="0.1" min="0.1" class="calc-input input-height" placeholder="e.g. 7.0" aria-label="Height in feet"></td>
+        <td><input type="number" step="1" min="1" class="calc-input input-qty" value="1" aria-label="Quantity"></td>
+        <td class="calc-row-sqft">0.00 sq.ft</td>
+        <td><button type="button" class="calc-remove-btn" onclick="removeCalcRow(this)">Remove</button></td>
+      `;
+      tbody.appendChild(tr);
+      bindRowAutoUpdate(tr);
+    }
+
+    function removeCalcRow(btn) {
+      const tbody = document.getElementById('calc-tbody');
+      if (tbody.querySelectorAll('.calc-row').length <= 1) {
+        const row = btn.closest('.calc-row');
+        row.querySelector('.input-width').value = '';
+        row.querySelector('.input-height').value = '';
+        row.querySelector('.input-qty').value = '1';
+        row.querySelector('.calc-row-sqft').textContent = '0.00 sq.ft';
+      } else {
+        btn.closest('.calc-row').remove();
+      }
+      updateSqFtPreviewOnly();
+    }
+
+    function updateSqFtPreviewOnly() {
+      const rows = document.querySelectorAll('#calc-tbody .calc-row');
+      let grandSqFt = 0;
+
+      rows.forEach((row) => {
+        const w = parseFloat(row.querySelector('.input-width').value);
+        const h = parseFloat(row.querySelector('.input-height').value);
+        const q = parseFloat(row.querySelector('.input-qty').value);
+
+        if (!isNaN(w) && w > 0 && !isNaN(h) && h > 0 && !isNaN(q) && q > 0) {
+          const rw = roundMeasurement(w);
+          const rh = roundMeasurement(h);
+          const rowSqFt = rw * rh * Math.floor(q);
+          grandSqFt += rowSqFt;
+          row.querySelector('.calc-row-sqft').textContent = `${rowSqFt.toFixed(2)} sq.ft`;
+        } else {
+          row.querySelector('.calc-row-sqft').textContent = '0.00 sq.ft';
+        }
+      });
+
+      document.getElementById('calc-grand-sqft').textContent = `${grandSqFt.toFixed(2)} sq.ft`;
+    }
+
+    function bindRowAutoUpdate(row) {
+      row.querySelectorAll('.calc-input').forEach((input) => {
+        input.addEventListener('input', updateSqFtPreviewOnly);
+      });
+    }
+
+    document.querySelectorAll('#calc-tbody .calc-row').forEach(bindRowAutoUpdate);
+
+    function calculateEstimate() {
+      const errorBox = document.getElementById('calc-error');
+      const moqBox = document.getElementById('calc-moq-box');
+      const summaryBox = document.getElementById('calc-summary-box');
+
+      errorBox.style.display = 'none';
+      moqBox.style.display = 'none';
+      summaryBox.style.display = 'none';
+
+      const rows = document.querySelectorAll('#calc-tbody .calc-row');
+      let grandSqFt = 0;
+      let hasValidRow = false;
+
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const wVal = row.querySelector('.input-width').value.trim();
+        const hVal = row.querySelector('.input-height').value.trim();
+        const qVal = row.querySelector('.input-qty').value.trim();
+
+        const w = parseFloat(wVal);
+        const h = parseFloat(hVal);
+        const q = parseFloat(qVal);
+
+        if (wVal === '' || hVal === '' || qVal === '') {
+          errorBox.textContent = `Please enter Width, Height, and Quantity for row ${i + 1}.`;
+          errorBox.style.display = 'block';
+          return;
+        }
+        if (isNaN(w) || w <= 0 || isNaN(h) || h <= 0) {
+          errorBox.textContent = `Width and Height in row ${i + 1} must be greater than zero.`;
+          errorBox.style.display = 'block';
+          return;
+        }
+        if (isNaN(q) || q <= 0 || !Number.isInteger(q)) {
+          errorBox.textContent = `Quantity in row ${i + 1} must be a positive whole number.`;
+          errorBox.style.display = 'block';
+          return;
+        }
+
+        const roundedW = roundMeasurement(w);
+        const roundedH = roundMeasurement(h);
+        const rowSqFt = roundedW * roundedH * q;
+        row.querySelector('.calc-row-sqft').textContent = `${rowSqFt.toFixed(2)} sq.ft`;
+        grandSqFt += rowSqFt;
+        hasValidRow = true;
+      }
+
+      if (!hasValidRow || grandSqFt <= 0) {
+        errorBox.textContent = 'Please enter valid measurements to calculate your estimate.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      document.getElementById('calc-grand-sqft').textContent = `${grandSqFt.toFixed(2)} sq.ft`;
+
+      let billableSqFt = grandSqFt;
+      if (grandSqFt < SECURITY_PLEATED_CONFIG.minOrderSqFt) {
+        billableSqFt = SECURITY_PLEATED_CONFIG.minOrderSqFt;
+        moqBox.style.display = 'block';
+      }
+
+      const subtypeKey = document.getElementById('calc-subtype').value;
+      const selectedSubtype = SECURITY_PLEATED_CONFIG.ratesPerSqFt[subtypeKey] || SECURITY_PLEATED_CONFIG.ratesPerSqFt.single;
+      const estimatedAmount = Math.round(billableSqFt * selectedSubtype.rate);
+
+      document.getElementById('summary-subtype').textContent = selectedSubtype.label;
+      document.getElementById('summary-sqft').textContent = `${billableSqFt.toFixed(2)} Sq.Ft`;
+      document.getElementById('summary-amount').textContent = `₹${estimatedAmount.toLocaleString('en-IN')}`;
+      summaryBox.style.display = 'block';
+    }
+
+    // FAQ Accordion
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
