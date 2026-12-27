@@ -535,57 +535,62 @@
     <p class="product-tagline">Center-meeting bi-parting pleated mosquito net system crafted specifically for wide balcony openings, big sliding doors, and spacious sit-outs.</p>
 
     <!-- 5 Product Photos + 2 Product Videos Inside Slider -->
-    <section class="pd-slider-wrap" aria-label="Double Sliding Pleated Nets Product Photos and Videos">
-      <div class="pd-slider-track" id="pd-track">
-        <div class="pd-slide">
-          <img src="../images/double-pleated-nets.png" alt="Double Sliding Pleated Nets Mysore view 1" loading="eager" onerror="this.style.opacity='0.25'">
-          <span class="pd-slide-label">Image 01 / 05</span>
-        </div>
-        <div class="pd-slide">
-          <img src="../images/double-pleated-2.jpg" alt="Wide balcony double sliding pleated net installation" loading="lazy" onerror="this.style.opacity='0.25'">
-          <span class="pd-slide-label">Image 02 / 05</span>
-        </div>
-        <div class="pd-slide">
-          <img src="../images/double-pleated-3.jpg" alt="Bi-parting center-meeting pleated mesh doors" loading="lazy" onerror="this.style.opacity='0.25'">
-          <span class="pd-slide-label">Image 03 / 05</span>
-        </div>
-        <div class="pd-slide">
-          <img src="../images/double-pleated-4.jpg" alt="Woodgrain SS double sliding pleated mosquito net" loading="lazy" onerror="this.style.opacity='0.25'">
-          <span class="pd-slide-label">Image 04 / 05</span>
-        </div>
-        <div class="pd-slide">
-          <img src="../images/double-pleated-5.jpg" alt="Raj Marketing Mysore double sliding track detail" loading="lazy" onerror="this.style.opacity='0.25'">
-          <span class="pd-slide-label">Image 05 / 05</span>
-        </div>
-        <div class="pd-slide">
-          <video controls preload="metadata" playsinline poster="../images/double-pleated-nets.png">
-            <source src="../videos/double-pleated-demo-1.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <span class="pd-slide-label">Video 01 / 02 – Double Sliding Action Demo</span>
-        </div>
-        <div class="pd-slide">
-          <video controls preload="metadata" playsinline poster="../images/double-pleated-2.jpg">
-            <source src="../videos/double-pleated-demo-2.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <span class="pd-slide-label">Video 02 / 02 – Installation Overview</span>
-        </div>
-      </div>
-      <div class="pd-slider-controls">
-        <button class="slider-arrow" type="button" id="slider-prev" aria-label="Previous slide">←</button>
-        <div class="pd-dots" id="pd-dots" aria-label="Slide navigation">
-          <button class="pd-dot active" type="button" data-index="0" aria-label="Go to image 1"></button>
-          <button class="pd-dot" type="button" data-index="1" aria-label="Go to image 2"></button>
-          <button class="pd-dot" type="button" data-index="2" aria-label="Go to image 3"></button>
-          <button class="pd-dot" type="button" data-index="3" aria-label="Go to image 4"></button>
-          <button class="pd-dot" type="button" data-index="4" aria-label="Go to image 5"></button>
-          <button class="pd-dot" type="button" data-index="5" aria-label="Go to video 1"></button>
-          <button class="pd-dot" type="button" data-index="6" aria-label="Go to video 2"></button>
-        </div>
-        <button class="slider-arrow" type="button" id="slider-next" aria-label="Next slide">→</button>
-      </div>
-    </section>
+    <section class="pd-slider-wrap" aria-label="Double Sliding Pleated Nets Photos and Videos">
+  <div class="pd-slider-stage" id="pd-stage">
+    <div class="pd-slide active">
+      <img src="../images/double-pleated-nets.png" alt="Double Sliding Pleated Nets view 1" onerror="handleMediaError(this, '../images/double-pleated-nets.png')">
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Image 01 / 05</span>
+    </div>
+    <div class="pd-slide">
+      <img src="../images/double-pleated-2.jpg" alt="Double Sliding Pleated Nets view 2" onerror="handleMediaError(this, '../images/double-pleated-2.jpg')">
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Image 02 / 05</span>
+    </div>
+    <div class="pd-slide">
+      <img src="../images/double-pleated-3.jpg" alt="Double Sliding Pleated Nets view 3" onerror="handleMediaError(this, '../images/double-pleated-3.jpg')">
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Image 03 / 05</span>
+    </div>
+    <div class="pd-slide">
+      <img src="../images/double-pleated-4.jpg" alt="Double Sliding Pleated Nets view 4" onerror="handleMediaError(this, '../images/double-pleated-4.jpg')">
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Image 04 / 05</span>
+    </div>
+    <div class="pd-slide">
+      <img src="../images/double-pleated-5.jpg" alt="Double Sliding Pleated Nets view 5" onerror="handleMediaError(this, '../images/double-pleated-5.jpg')">
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Image 05 / 05</span>
+    </div>
+    <div class="pd-slide">
+      <video controls preload="metadata" playsinline webkit-playsinline poster="../images/double-pleated-nets.png" onerror="handleMediaError(this, '../videos/double-pleated-demo-1.mp4')">
+        <source src="../videos/double-pleated-demo-1.mp4" type="video/mp4">
+      </video>
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Video 01 / 02 – Product Demo</span>
+    </div>
+    <div class="pd-slide">
+      <video controls preload="metadata" playsinline webkit-playsinline poster="../images/double-pleated-2.jpg" onerror="handleMediaError(this, '../videos/double-pleated-demo-2.mp4')">
+        <source src="../videos/double-pleated-demo-2.mp4" type="video/mp4">
+      </video>
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Video 02 / 02 – Installation Overview</span>
+    </div>
+  </div>
+  <div class="pd-slider-controls">
+    <button class="slider-arrow" type="button" id="slider-prev" aria-label="Previous slide">←</button>
+    <div class="pd-dots" id="pd-dots" aria-label="Slide navigation">
+      <button class="pd-dot active" type="button" data-index="0" aria-label="Slide 1"></button>
+      <button class="pd-dot" type="button" data-index="1" aria-label="Slide 2"></button>
+      <button class="pd-dot" type="button" data-index="2" aria-label="Slide 3"></button>
+      <button class="pd-dot" type="button" data-index="3" aria-label="Slide 4"></button>
+      <button class="pd-dot" type="button" data-index="4" aria-label="Slide 5"></button>
+      <button class="pd-dot" type="button" data-index="5" aria-label="Video 1"></button>
+      <button class="pd-dot" type="button" data-index="6" aria-label="Video 2"></button>
+    </div>
+    <button class="slider-arrow" type="button" id="slider-next" aria-label="Next slide">→</button>
+  </div>
+</section>
 
     <!-- Product Information -->
     <section class="pd-hero-info-card">
