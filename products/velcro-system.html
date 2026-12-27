@@ -174,100 +174,113 @@
     }
 
     /* Slider (Images + Videos) */
-    .pd-slider-wrap {
-      position: relative;
-      background: #0d0d0d;
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      overflow: hidden;
-      margin: 24px 0 44px;
-    }
-    .pd-slider-track {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
-    .pd-slider-track::-webkit-scrollbar { display: none; }
-    .pd-slide {
-      min-width: 100%;
-      scroll-snap-align: start;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #080808;
-      padding: 18px;
-      box-sizing: border-box;
-    }
-    .pd-slide img {
-      width: 100%;
-      height: auto;
-      max-height: 480px;
-      object-fit: contain;
-      display: block;
-      border-radius: 8px;
-    }
-    .pd-slide video {
-      width: 100%;
-      max-width: 860px;
-      aspect-ratio: 16 / 9;
-      max-height: 480px;
-      display: block;
-      background: #000000;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-    .pd-slide-label {
-      margin-top: 12px;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-    }
-    .pd-slider-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: #0d0d0d;
-    }
-    .slider-arrow {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .slider-arrow:hover {
-      background: rgba(255, 255, 255, 0.18);
-      transform: translateY(-1px);
-    }
-    .pd-dots {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .pd-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .pd-dot.active {
-      width: 24px;
-      border-radius: 999px;
-      background: #ffffff;
-    }
+    /* Bulletproof Image & Video Slider */
+.pd-slider-wrap {
+  position: relative;
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 24px 0 44px;
+}
+.pd-slider-stage {
+  position: relative;
+  width: 100%;
+  background: #080808;
+}
+.pd-slide {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #080808;
+  padding: 18px;
+  box-sizing: border-box;
+  min-height: 320px;
+}
+.pd-slide.active {
+  display: flex;
+}
+.pd-slide img {
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+.pd-slide video {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 9 / 16;
+  max-height: 600px;
+  display: block;
+  margin: 0 auto;
+  background: #000000;
+  border-radius: 12px;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+.pd-media-fallback {
+  display: none;
+  padding: 40px 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.88rem;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  width: 100%;
+  max-width: 640px;
+  box-sizing: border-box;
+}
+.pd-slide-label {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.pd-slider-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0d0d0d;
+}
+.slider-arrow {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.slider-arrow:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.pd-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.pd-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pd-dot.active {
+  width: 24px;
+  border-radius: 999px;
+  background: #22c55e;
+}
 
     /* Info Sections */
     .section-heading {
@@ -838,57 +851,63 @@
     <p class="product-tagline">Practical, cost-effective Economic and Premium Velcro fiberglass mosquito net options designed for wooden, metal, UPVC, and aluminium sliding windows—with easy peel-and-wash convenience.</p>
 
     <!-- 1. 5 Product Photos + 2 Product Videos Inside Slider -->
-    <section class="pd-slider-wrap" aria-label="Velcro System Product Photos and Videos">
-      <div class="pd-slider-track" id="pd-track">
-        <div class="pd-slide">
-          <img src="../images/velcro-system.png" alt="Velcro Mosquito Net System Mysore view 1" loading="eager" onerror="this.style.opacity='0.25'">
-          <span class="pd-slide-label">Image 01 / 05</span>
-        </div>
-        <div class="pd-slide">
-          <img src="../images/velcro-system-2.jpg" alt="Velcro fiberglass window mesh installed on wooden window" loading="lazy" onerror="this.style.opacity='0.25'">
-          <span class="pd-slide-label">Image 02 / 05</span>
-        </div>
-        <div class="pd-slide">
-          <img src="../images/velcro-system-3.jpg" alt="Premium Saint-Gobain fiber net Velcro system close-up" loading="lazy" onerror="this.style.opacity='0.25'">
-          <span class="pd-slide-label">Image 03 / 05</span>
-        </div>
-        <div class="pd-slide">
-          <img src="../images/velcro-system-4.jpg" alt="Velcro System for metal, UPVC, and aluminium sliding windows" loading="lazy" onerror="this.style.opacity='0.25'">
-          <span class="pd-slide-label">Image 04 / 05</span>
-        </div>
-        <div class="pd-slide">
-          <img src="../images/velcro-system-5.jpg" alt="Raj Marketing Mysore stitched border hook and loop Velcro strap detail" loading="lazy" onerror="this.style.opacity='0.25'">
-          <span class="pd-slide-label">Image 05 / 05</span>
-        </div>
-        <div class="pd-slide">
-          <video controls preload="metadata" playsinline poster="../images/velcro-system.png">
-            <source src="../videos/velcro-system-demo-1.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <span class="pd-slide-label">Video 01 / 02 – Velcro System Peel &amp; Fix Demo</span>
-        </div>
-        <div class="pd-slide">
-          <video controls preload="metadata" playsinline poster="../images/velcro-system-2.jpg">
-            <source src="../videos/velcro-system-demo-2.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <span class="pd-slide-label">Video 02 / 02 – Installation Overview</span>
-        </div>
-      </div>
-      <div class="pd-slider-controls">
-        <button class="slider-arrow" type="button" id="slider-prev" aria-label="Previous slide">←</button>
-        <div class="pd-dots" id="pd-dots" aria-label="Slide navigation">
-          <button class="pd-dot active" type="button" data-index="0" aria-label="Go to image 1"></button>
-          <button class="pd-dot" type="button" data-index="1" aria-label="Go to image 2"></button>
-          <button class="pd-dot" type="button" data-index="2" aria-label="Go to image 3"></button>
-          <button class="pd-dot" type="button" data-index="3" aria-label="Go to image 4"></button>
-          <button class="pd-dot" type="button" data-index="4" aria-label="Go to image 5"></button>
-          <button class="pd-dot" type="button" data-index="5" aria-label="Go to video 1"></button>
-          <button class="pd-dot" type="button" data-index="6" aria-label="Go to video 2"></button>
-        </div>
-        <button class="slider-arrow" type="button" id="slider-next" aria-label="Next slide">→</button>
-      </div>
-    </section>
+    <section class="pd-slider-wrap" aria-label="Velcro System Photos and Videos">
+  <div class="pd-slider-stage" id="pd-stage">
+    <div class="pd-slide active">
+      <img src="../images/velcro-system.png" alt="Velcro System view 1" onerror="handleMediaError(this, '../images/velcro-system.png')">
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Image 01 / 05</span>
+    </div>
+    <div class="pd-slide">
+      <img src="../images/velcro-system-2.jpg" alt="Velcro System view 2" onerror="handleMediaError(this, '../images/velcro-system-2.jpg')">
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Image 02 / 05</span>
+    </div>
+    <div class="pd-slide">
+      <img src="../images/velcro-system-3.jpg" alt="Velcro System view 3" onerror="handleMediaError(this, '../images/velcro-system-3.jpg')">
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Image 03 / 05</span>
+    </div>
+    <div class="pd-slide">
+      <img src="../images/velcro-system-4.jpg" alt="Velcro System view 4" onerror="handleMediaError(this, '../images/velcro-system-4.jpg')">
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Image 04 / 05</span>
+    </div>
+    <div class="pd-slide">
+      <img src="../images/velcro-system-5.jpg" alt="Velcro System view 5" onerror="handleMediaError(this, '../images/velcro-system-5.jpg')">
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Image 05 / 05</span>
+    </div>
+    <div class="pd-slide">
+      <video controls preload="metadata" playsinline webkit-playsinline poster="../images/velcro-system.png" onerror="handleMediaError(this, '../videos/velcro-system-demo-1.mp4')">
+        <source src="../videos/velcro-system-demo-1.mp4" type="video/mp4">
+      </video>
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Video 01 / 02 – Product Demo</span>
+    </div>
+    <div class="pd-slide">
+      <video controls preload="metadata" playsinline webkit-playsinline poster="../images/velcro-system-2.jpg" onerror="handleMediaError(this, '../videos/velcro-system-demo-2.mp4')">
+        <source src="../videos/velcro-system-demo-2.mp4" type="video/mp4">
+      </video>
+      <div class="pd-media-fallback"></div>
+      <span class="pd-slide-label">Video 02 / 02 – Installation Overview</span>
+    </div>
+  </div>
+  <div class="pd-slider-controls">
+    <button class="slider-arrow" type="button" id="slider-prev" aria-label="Previous slide">←</button>
+    <div class="pd-dots" id="pd-dots" aria-label="Slide navigation">
+      <button class="pd-dot active" type="button" data-index="0" aria-label="Slide 1"></button>
+      <button class="pd-dot" type="button" data-index="1" aria-label="Slide 2"></button>
+      <button class="pd-dot" type="button" data-index="2" aria-label="Slide 3"></button>
+      <button class="pd-dot" type="button" data-index="3" aria-label="Slide 4"></button>
+      <button class="pd-dot" type="button" data-index="4" aria-label="Slide 5"></button>
+      <button class="pd-dot" type="button" data-index="5" aria-label="Video 1"></button>
+      <button class="pd-dot" type="button" data-index="6" aria-label="Video 2"></button>
+    </div>
+    <button class="slider-arrow" type="button" id="slider-next" aria-label="Next slide">→</button>
+  </div>
+</section>
+
 
     <!-- 2. Product Information -->
     <section class="pd-hero-info-card">
@@ -1200,31 +1219,55 @@
     }
 
     // Slider controls
-    (function initSlider() {
-      const track = document.getElementById('pd-track');
-      const prevBtn = document.getElementById('slider-prev');
-      const nextBtn = document.getElementById('slider-next');
-      const dots = document.querySelectorAll('#pd-dots .pd-dot');
+    function handleMediaError(el, path) {
+  el.style.display = 'none';
+  const fallback = el.parentElement.querySelector('.pd-media-fallback');
+  if (fallback) {
+    fallback.style.display = 'block';
+    fallback.textContent = 'Media file not found at: ' + path + ' — Please verify exact filename & folder in GitHub.';
+  }
+}
 
-      function updateActiveDot() {
-        const index = Math.round(track.scrollLeft / track.clientWidth);
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+(function initSlider() {
+  const slides = document.querySelectorAll('#pd-stage .pd-slide');
+  const dots = document.querySelectorAll('#pd-dots .pd-dot');
+  const prevBtn = document.getElementById('slider-prev');
+  const nextBtn = document.getElementById('slider-next');
+  let currentIndex = 0;
+
+  function showSlide(index) {
+    if (!slides.length) return;
+    currentIndex = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      const video = slide.querySelector('video');
+      if (video && i !== currentIndex) {
+        video.pause();
       }
+      slide.classList.toggle('active', i === currentIndex);
+    });
 
-      prevBtn.addEventListener('click', () => {
-        track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
-      });
-      nextBtn.addEventListener('click', () => {
-        track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
-      });
-      dots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          const idx = Number(dot.getAttribute('data-index'));
-          track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
-        });
-      });
-      track.addEventListener('scroll', updateActiveDot, { passive: true });
-    })();
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  document.querySelectorAll('#pd-stage video source').forEach((srcEl) => {
+    srcEl.addEventListener('error', () => {
+      const video = srcEl.parentElement;
+      handleMediaError(video, srcEl.getAttribute('src'));
+    });
+  });
+
+  prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+  nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      showSlide(Number(dot.getAttribute('data-index')));
+    });
+  });
+})();
+
 
     // Calculator row management
     function addCalcRow() {
