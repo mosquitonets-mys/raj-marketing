@@ -211,13 +211,14 @@
 }
 .pd-slide video {
   width: 100%;
-  max-width: 860px;
-  aspect-ratio: 16 / 9;
-  max-height: 480px;
+  max-width: 340px;       /* YouTube Shorts vertical width */
+  aspect-ratio: 9 / 16;   /* Vertical Shorts ratio */
+  max-height: 600px;      /* Prevents overflowing on desktop screens */
   display: block;
+  margin: 0 auto;         /* Centers the vertical video in the slide */
   background: #000000;
-  border-radius: 8px;
-  object-fit: contain;
+  border-radius: 12px;
+  object-fit: cover;      /* Change to 'contain' if any text/logo gets cropped */
   position: relative;
   z-index: 2;
 }
