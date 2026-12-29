@@ -145,6 +145,40 @@
       background: #080808;
     }
 
+    .crm-forms-section {
+      padding: 85px 7%;
+      background: #080808;
+    }
+
+    .crm-forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      max-width: 1100px;
+      margin: 35px auto 0;
+    }
+
+    .crm-form-card {
+      background: #151515;
+      border: 1px solid #333;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .crm-form-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+      color: #fff;
+    }
+
+    .crm-form-card p {
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
     .hero-product-img {
       width: 100%;
       height: 100%;
@@ -546,6 +580,37 @@
       <div class="service-city-grid"><a class="service-city-card" href="areas/mysuru.html" target="_blank" rel="noopener">Mysuru<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/nanjangud.html" target="_blank" rel="noopener">Nanjangud<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/srirangapatna.html" target="_blank" rel="noopener">Srirangapatna<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/hunsur.html" target="_blank" rel="noopener">Hunsur<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/t-narasipura.html" target="_blank" rel="noopener">T. Narasipura<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/kollegala.html" target="_blank" rel="noopener">Kollegala<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/k-r-nagar.html" target="_blank" rel="noopener">K. R. Nagar<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/h-d-kote.html" target="_blank" rel="noopener">H. D. Kote<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/periyapatna.html" target="_blank" rel="noopener">Periyapatna<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/mandya.html" target="_blank" rel="noopener">Mandya<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/chamarajanagar.html" target="_blank" rel="noopener">Chamarajanagar<span>VIEW CITY →</span></a><a class="service-city-card" href="areas/bannur.html" target="_blank" rel="noopener">Bannur<span>VIEW CITY →</span></a></div>
     </section>
 
+    <!-- CRM-LINKED ENQUIRY FORMS -->
+    <section class="crm-forms-section" id="crm-forms">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ENQUIRE WITH RAJ MARKETING</p>
+          <h2>Customer, Dealer &amp; <span>Service Forms.</span></h2>
+        </div>
+        <p>Send a customer enquiry, dealer registration, or complaint. Initial customer enquiries do not ask for window or door measurements.</p>
+      </div>
+      <div class="crm-forms-grid">
+        <article class="crm-form-card">
+          <p class="eyebrow">FORM 01</p>
+          <h3>Customer Enquiry</h3>
+          <p>Share your name, mobile number, city, installation address, required mosquito net and approximate quantity.</p>
+          <a class="product-enquiry" href="enquiry.html">OPEN ENQUIRY FORM ↗</a>
+        </article>
+        <article class="crm-form-card">
+          <p class="eyebrow">FORM 02</p>
+          <h3>Dealer Registration</h3>
+          <p>Trade partners can share business name, owner name, mobile number, business address, category and interested products.</p>
+          <a class="product-enquiry" href="dealer-registration.html">OPEN DEALER FORM ↗</a>
+        </article>
+        <article class="crm-form-card">
+          <p class="eyebrow">FORM 03</p>
+          <h3>Customer Complaint</h3>
+          <p>Share installation date, product installed, complaint details and a photo reference for service support.</p>
+          <a class="product-enquiry" href="customer-complaint.html">OPEN COMPLAINT FORM ↗</a>
+        </article>
+      </div>
+    </section>
+
     <!-- CONTACT -->
 
     <section class="contact-section" id="contact">
@@ -601,6 +666,7 @@
   <div id="site-footer"></div>
 
   <script src="script.js"></script>
+  <script src="website-enquiry-bridge.js"></script>
   
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";

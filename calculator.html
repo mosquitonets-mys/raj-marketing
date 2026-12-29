@@ -71,7 +71,7 @@
       <p class="eyebrow">CUSTOM QUOTE ENQUIRY</p>
       <h2 class="page-heading">Request Custom Quote via <span>WhatsApp / Call.</span></h2>
       <p class="page-intro">Fill in your details. WhatsApp will open with your enquiry prepared for +91 94830 37385.</p>
-      <form id="quoteForm">
+      <form id="quoteForm" data-bridge-form="enquiry">
         <div class="calc-grid">
           <div class="calc-field"><label for="name">Name *</label><input id="name" name="name" required></div>
           <div class="calc-field"><label for="mobile">Mobile Number *</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required></div>
@@ -118,5 +118,6 @@
     window.open("https://wa.me/919483037385?text=" + encodeURIComponent(msg), "_blank");
   });
 </script>
+<script src="website-enquiry-bridge.js"></script>
 </body>
 </html>

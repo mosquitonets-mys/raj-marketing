@@ -1,0 +1,21 @@
+<!-- Reference field list for the live dealer-registration.html page. Not a public design template. -->
+<form id="dealerRegistrationForm" data-bridge-form="dealer" data-bridge-submit="bridge">
+  <p>Dealer Registration</p>
+  <p><label for="business_name">Business name</label><br><input id="business_name" name="business_name" required></p>
+  <p><label for="owner_name">Owner name</label><br><input id="owner_name" name="owner_name" required></p>
+  <p><label for="mobile">Mobile number</label><br><input id="mobile" name="mobile" type="tel" required></p>
+  <p><label for="business_address">Business address</label><br><textarea id="business_address" name="business_address" required></textarea></p>
+  <p><label for="business_category">Business category</label><br>
+    <select id="business_category" name="business_category">
+      <option value="">Select category</option>
+      <option>Carpenters</option>
+      <option>Aluminium Fabricators</option>
+      <option>Hardware Shops</option>
+      <option>Painters</option>
+      <option>Plumbers</option>
+      <option>Other</option>
+    </select>
+  </p>
+  <p><label for="interested_products">Interested products</label><br><input id="interested_products" name="interested_products"></p>
+  <p><button type="submit">Send dealer registration</button></p>
+</form>
