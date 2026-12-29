@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Offline | Raj Marketing Mysore</title>
+    <meta name="theme-color" content="#080808" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #080808;
+        color: #fff;
+        font-family: Poppins, sans-serif;
+        padding: 32px 20px;
+      }
+      h1 { font-family: Montserrat, sans-serif; }
+      a { color: #25d366; }
+      .btn {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        padding: 0 16px;
+        margin: 8px 8px 0 0;
+        border: 1px solid #555;
+        color: #fff;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <p>RAJ MARKETING · MYSORE</p>
+    <h1>You are offline</h1>
+    <p>The app shell is available, but this page could not be loaded. You can still call or WhatsApp Raj Marketing.</p>
+    <p><a href="tel:+919483037385">Call +91 94830 37385</a></p>
+    <p><a id="offline-wa" href="https://wa.me/919483037385?text=Hello%20Raj%20Marketing%2C%20I%20am%20interested%20in%20your%20products.">WhatsApp Raj Marketing</a></p>
+    <p>#65, near Pragathi Logistics, Hootgalli Industrial Area, Mysuru, Karnataka 570018, India</p>
+    <p><a class="btn" href="./">Back to app</a></p>
+    <script>
+      (function () {
+        var KEY = "rm_utm";
+        var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+        function sanitize(value) {
+          return String(value || "")
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9_]+/g, "_")
+            .replace(/_+/g, "_")
+            .replace(/^_+|_+$/g, "")
+            .slice(0, 40);
+        }
+        function readStored() {
+          try {
+            return JSON.parse(sessionStorage.getItem(KEY) || "{}") || {};
+          } catch (err) {
+            return {};
+          }
+        }
+        var params = new URLSearchParams(location.search);
+        var incoming = {};
+        var hasAny = false;
+        for (var i = 0; i < KEYS.length; i++) {
+          if (!params.has(KEYS[i])) continue;
+          hasAny = true;
+          incoming[KEYS[i]] = sanitize(params.get(KEYS[i]));
+        }
+        if (hasAny) sessionStorage.setItem(KEY, JSON.stringify(incoming));
+        var utm = hasAny ? incoming : readStored();
+        var parts = [sanitize(utm.utm_source), sanitize(utm.utm_campaign), sanitize(utm.utm_content)].filter(Boolean);
+        var standalone =
+          window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+        var ref = parts.length ? "[Ref: " + parts.join("/") + "]" : standalone ? "[Ref: app_direct]" : "[Ref: web_direct]";
+        var text = "Hello Raj Marketing, I am interested in your products.\n\n" + ref;
+        var link = document.getElementById("offline-wa");
+        if (link) link.href = "https://wa.me/919483037385?text=" + encodeURIComponent(text);
+      })();
+    </script>
+  </body>
+</html>
