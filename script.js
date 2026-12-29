@@ -1,5 +1,11 @@
 /* RAJ MARKETING - COMPONENT LOADER + SITE INTERACTIONS */
 (async function () {
+  function siteBase() {
+    const path = window.location.pathname;
+    if (path.includes("/products/") || path.includes("/areas/")) return "../";
+    return "";
+  }
+
   async function loadComponent(id, file) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -11,7 +17,11 @@
       console.error("Component loading error:", error);
     }
   }
-  await Promise.all([loadComponent("site-header", "header.html"), loadComponent("site-footer", "footer.html")]);
+  const base = siteBase();
+  await Promise.all([
+    loadComponent("site-header", base + "header.html"),
+    loadComponent("site-footer", base + "footer.html")
+  ]);
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
