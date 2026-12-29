@@ -9,4 +9,4 @@ Disallow: /customer-dashboard.html
 Disallow: /dealer-dashboard.html
 Disallow: /product.html
 
-Sitemap: https://rajmarketingmysore.info/sitemap.xml
+Sitemap: https://www.rajmarketingmysore.info/sitemap.xml
