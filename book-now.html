@@ -151,7 +151,7 @@
       <p class="eyebrow">BOOKING FORM</p>
       <h2 class="page-heading">Request a <span>Booking.</span></h2>
       <p class="page-intro">Fill in your details. Your booking enquiry will open in WhatsApp for review.</p>
-      <form id="bookForm">
+      <form id="bookForm" data-bridge-form="enquiry">
         <div class="book-grid">
           <div class="book-field"><label for="name">Customer Name *</label><input id="name" name="name" required></div>
           <div class="book-field"><label for="mobile">Mobile Number *</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number" required></div>
@@ -196,5 +196,6 @@
   });
   const key = "rajMarketingBookVisits"; let v = Number(localStorage.getItem(key) || 0); v++; localStorage.setItem(key, v); document.getElementById("visitorCount").textContent = v;
 </script>
+<script src="website-enquiry-bridge.js"></script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+<!-- Reference field list for the live enquiry.html page. Not a public design template. -->
+<form id="customerEnquiryForm" data-bridge-form="enquiry" data-bridge-submit="bridge">
+  <p>Customer Enquiry</p>
+  <p><label for="name">Customer name</label><br><input id="name" name="name" required></p>
+  <p><label for="mobile">Mobile number</label><br><input id="mobile" name="mobile" type="tel" required></p>
+  <p><label for="city">City</label><br><input id="city" name="city" required></p>
+  <p><label for="address">Full installation address</label><br><textarea id="address" name="address" required></textarea></p>
+  <p><label for="product">Required mosquito net</label><br>
+    <select id="product" name="product">
+      <option value="">Select product</option>
+      <option>Security Pleated Nets</option>
+      <option>Velcro System</option>
+      <option>Aluminium Frame System (SS mesh)</option>
+      <option>Pleated Nets</option>
+      <option>Mesh Door System</option>
+      <option>Double Sliding Pleated Nets</option>
+      <option>Double Mesh Door Openable System</option>
+    </select>
+  </p>
+  <p><label for="openings">Approximate quantity</label><br><input id="openings" name="openings"></p>
+  <p><button type="submit">Send enquiry</button></p>
+</form>

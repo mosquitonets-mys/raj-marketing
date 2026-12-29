@@ -1,0 +1,22 @@
+<!-- Reference field list for the live customer-complaint.html page. Not a public design template. -->
+<form id="customerComplaintForm" data-bridge-form="complaint" data-bridge-submit="bridge">
+  <p>Customer Complaint</p>
+  <p><label for="name">Customer name</label><br><input id="name" name="name" required></p>
+  <p><label for="mobile">Mobile number</label><br><input id="mobile" name="mobile" type="tel" required></p>
+  <p><label for="installation_date">Installation date</label><br><input id="installation_date" name="installation_date" type="date"></p>
+  <p><label for="product">Product installed</label><br>
+    <select id="product" name="product">
+      <option value="">Select product</option>
+      <option>Security Pleated Nets</option>
+      <option>Velcro System</option>
+      <option>Aluminium Frame System (SS mesh)</option>
+      <option>Pleated Nets</option>
+      <option>Mesh Door System</option>
+      <option>Double Sliding Pleated Nets</option>
+      <option>Double Mesh Door Openable System</option>
+    </select>
+  </p>
+  <p><label for="complaint_description">Complaint description</label><br><textarea id="complaint_description" name="complaint_description" required></textarea></p>
+  <p><label for="photo">Photo attachment</label><br><input id="photo" name="photo" type="file" accept="image/*"></p>
+  <p><button type="submit">Send complaint</button></p>
+</form>

@@ -1,0 +1,70 @@
+Raj Marketing Mysore — Connect the website to the Windows CRM
+================================================================
+
+Website: https://www.rajmarketingmysore.info/
+GitHub Pages repo: mosquitonets-mys/raj-marketing
+
+This folder versions the CRM bridge setup beside the website.
+Do not merge website changes until Raj approves the pull request.
+The bridge script is non-visual and must not change the design or font style.
+
+Public CRM-linked pages
+-----------------------
+- enquiry.html — Customer Enquiry
+  Fields: Customer name, Mobile number, City, Full installation address,
+  Required mosquito net, Approximate quantity.
+  This form does not ask for window/door measurements or square footage.
+- dealer-registration.html — Dealer Registration
+  Fields: Business name, Owner name, Mobile number, Business address,
+  Business category, Interested products.
+- customer-complaint.html — Customer Complaint / Service
+  Fields: Customer name, Mobile number, Installation date, Product installed,
+  Complaint description, Photo attachment reference.
+
+The live bridge is website-enquiry-bridge.js.
+Until ENDPOINT is set, form submissions still open a pre-filled WhatsApp
+message to +91 94830 37385 tagged [Ref: web_direct], or
+[Ref: utm_source/utm_campaign/utm_content] when those UTM values are present.
+
+4 steps
+-------
+1. Create the Google Sheet bridge.
+   Create a Google Sheet in Raj's Google account.
+   Open Extensions > Apps Script.
+   Paste the contents of crm-bridge/google-apps-script-webhook.gs and save.
+
+2. Deploy the Apps Script web app.
+   Click Deploy > New deployment > Web app.
+   Execute as: Me.
+   Who has access: Anyone.
+   Copy the web app URL.
+
+3. Save that URL in the Windows CRM.
+   Open the CRM, go to Website Sync, paste the URL, and click Save URL.
+   Later, click Sync Website Enquiries Now.
+   New website enquiries are added to qualified leads with source = Website-Organic.
+   Rows that match an existing phone or name are skipped.
+   If the browser cannot read the feed directly, start the CRM with Start-Raj-Marketing-CRM.bat.
+
+4. Connect the website form after Raj approves.
+   After approval, set ENDPOINT in website-enquiry-bridge.js to the Apps Script web app URL.
+   The snippet copies form fields when a visitor submits a CRM-linked form.
+   It does not change the page appearance.
+   WhatsApp still opens so the customer can review and press Send.
+
+Manual capture without waiting for the webhook
+----------------------------------------------
+On Website Sync, paste a website or WhatsApp enquiry, including any [Ref: ...] tag,
+and click Parse & Add to CRM.
+The parser fills name, phone, city or locality, openings, property type, timeline, source, and campaign_ref when those details are present in the pasted text.
+
+Ready-to-connect forms
+----------------------
+- enquiry.html: Name, Mobile, City, Full installation address, Required mosquito net, Approximate quantity. It does not ask for measurements or square feet.
+- dealer-registration.html: Business name, Owner name, Mobile, Business address, Business category, Interested products.
+- customer-complaint.html: Customer name, Mobile, Installation date, Product installed, Complaint description, Photo attachment.
+
+The Apps Script feed can be read as:
+- enquiries: the web app URL
+- dealers: add ?sheet=dealers
+- complaints: add ?sheet=complaints
