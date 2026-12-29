@@ -1,11 +1,12 @@
-const CACHE_VERSION = "rm-app-v1";
+const CACHE_VERSION = "rm-app-v3";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const IMAGE_CACHE = `${CACHE_VERSION}-images`;
 const PRECACHE = [
   "./apple-touch-icon.png",
-  "./assets/index-DitfPTQX.js",
-  "./assets/style-DufKkOFd.css",
+  "./assets/index-C-w2YxpI.js",
+  "./assets/style-DBzXwWWR.css",
+  "./favicon.ico",
   "./fonts/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2",
   "./fonts/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2",
   "./fonts/pxiByp8kv8JHgFVrLDz8Z1JlFc-K.woff2",
@@ -77,11 +78,23 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+function isAppShellNavigation(request) {
+  const url = new URL(request.url);
+  const scopePath = new URL(self.registration.scope).pathname;
+  const shellPaths = new Set([
+    scopePath,
+    new URL("index.html", self.registration.scope).pathname,
+    "/app/",
+    "/app/index.html",
+  ]);
+  return shellPaths.has(url.pathname);
+}
+
 async function networkFirstHtml(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
     const fresh = await fetch(request);
-    if (fresh && fresh.ok) cache.put("./index.html", fresh.clone());
+    if (fresh && fresh.ok && isAppShellNavigation(request)) cache.put("./index.html", fresh.clone());
     return fresh;
   } catch {
     return (await cache.match("./index.html")) || (await cache.match("./offline.html")) || Response.error();
