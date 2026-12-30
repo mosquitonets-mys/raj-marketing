@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product page moved | Raj Marketing Mysore</title>
+  <link rel="canonical" href="https://www.rajmarketingmysore.info/index.html#products">
+  <meta http-equiv="refresh" content="0; url=/index.html#products">
+  <script>
+    (function () {
+      var map = {
+        "security-screen-single-door": "/products/security-pleated-nets.html",
+        "security-pleated-nets": "/products/security-pleated-nets.html",
+        "security-pleated-net": "/products/security-pleated-nets.html",
+        "ss-black-mesh": "/products/frame-system.html",
+        "ss-304-mesh": "/products/frame-system.html",
+        "frame-system": "/products/frame-system.html",
+        "aluminium-frame": "/products/frame-system.html",
+        "velcro-system": "/products/velcro-system.html",
+        "velcro": "/products/velcro-system.html",
+        "pleated-nets": "/products/pleated-nets.html",
+        "pleated-net": "/products/pleated-nets.html",
+        "mesh-door-system": "/products/mesh-door-system.html",
+        "mesh-door": "/products/mesh-door-system.html",
+        "double-sliding-pleated-nets": "/products/double-sliding-pleated-nets.html",
+        "double-pleated-nets": "/products/double-sliding-pleated-nets.html",
+        "double-mesh-door-openable-system": "/products/double-mesh-door-openable-system.html",
+        "double-mesh-door": "/products/double-mesh-door-openable-system.html"
+      };
+      var id = new URLSearchParams(location.search).get("id") || "";
+      var target = map[id] || "/index.html#products";
+      var canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute("href", "https://www.rajmarketingmysore.info" + target.split("#")[0]);
+      location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <p>This product page has moved. Choose the current product page:</p>
+  <ul>
+    <li><a href="/products/security-pleated-nets.html">Security Pleated Nets</a></li>
+    <li><a href="/products/velcro-system.html">Velcro System</a></li>
+    <li><a href="/products/frame-system.html">Frame System</a></li>
+    <li><a href="/products/pleated-nets.html">Pleated Nets</a></li>
+    <li><a href="/products/mesh-door-system.html">Mesh Door System</a></li>
+    <li><a href="/products/double-sliding-pleated-nets.html">Double Sliding Pleated Nets</a></li>
+    <li><a href="/products/double-mesh-door-openable-system.html">Double Mesh Door Openable System</a></li>
+    <li><a href="/index.html#products">All products</a></li>
+  </ul>
+</body>
+</html>
