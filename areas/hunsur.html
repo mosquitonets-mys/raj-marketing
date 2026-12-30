@@ -486,23 +486,13 @@
 </section>
 
 <!-- PHOTOS -->
-<section class="city-section" id="installations">
+<section class="city-section" id="installations" hidden>
  <p class="eyebrow">OUR RECENT INSTALLATIONS</p>
  <h2 class="city-heading">Work in <span>Hunsur.</span></h2>
  <p class="city-intro">A selection of our installation photographs.</p>
+    <!-- Slider controls hidden until city photos are uploaded. -->
 
- <div class="city-slider-controls">
-  <button type="button" onclick="moveGallery(-1)">‹</button>
-  <button type="button" onclick="moveGallery(1)">›</button>
- </div>
-
- <div class="city-gallery" id="cityGallery">
-  <div class="city-photo"><img src="../images/city-hunsur-1.jpg" alt="Mosquito net installation Hunsur Raj Marketing" onerror="this.parentElement.style.display=\'none\'"></div>
-  <div class="city-photo"><img src="../images/city-hunsur-2.jpg" alt="Window mosquito mesh Hunsur" onerror="this.parentElement.style.display=\'none\'"></div>
-  <div class="city-photo"><img src="../images/city-hunsur-3.jpg" alt="Raj Marketing window frame system" onerror="this.parentElement.style.display=\'none\'"></div>
-  <div class="city-photo"><img src="../images/city-hunsur-4.jpg" alt="Mosquito mesh installation work" onerror="this.parentElement.style.display=\'none\'"></div>
-  <div class="city-photo"><img src="../images/city-hunsur-5.jpg" alt="Mosquito net product installation" onerror="this.parentElement.style.display=\'none\'"></div>
- </div>
+ <div class="city-gallery" id="cityGallery"><!-- Installation photos are not uploaded yet. Expected files are listed in the pull request. --></div>
 </section>
 
 <!-- PRODUCTS -->
@@ -768,7 +758,33 @@
 </main>
 
 <!-- FOOTER (replaced with existing footer.html) -->
-<div id="footer-placeholder"></div>
+<div id="footer-placeholder">
+<footer class="footer">
+  <a href="../index.html#home" class="logo">RAJ<span>MARKETING</span><small>MYSORE</small></a>
+  <p>Premium Mosquito Net & Window Solutions.</p>
+  <div class="footer-links" aria-label="Site pages">
+    <a href="../index.html#home">Home</a>
+    <a href="../index.html#products">Products</a>
+    <a href="../products/security-pleated-nets.html">Security Pleated Nets</a>
+    <a href="../products/velcro-system.html">Velcro System</a>
+    <a href="../products/frame-system.html">Frame System</a>
+    <a href="../products/pleated-nets.html">Pleated Nets</a>
+    <a href="../products/mesh-door-system.html">Mesh Door System</a>
+    <a href="../products/double-sliding-pleated-nets.html">Double Sliding Pleated Nets</a>
+    <a href="../products/double-mesh-door-openable-system.html">Double Mesh Door</a>
+    <a href="../services.html">Services</a>
+    <a href="../book-now.html">Book Now</a>
+    <a href="../enquiry.html">Customer Enquiry</a>
+    <a href="../calculator.html">Request Quote</a>
+    <a href="../payment.html">Payment</a>
+    <a href="../terms-and-conditions.html">Terms &amp; Conditions</a>
+    <a href="../disclaimer.html">Disclaimer</a>
+    <a href="../privacy-policy.html">Privacy Policy</a>
+    <a href="../index.html#contact">Contact</a>
+  </div>
+  <div class="footer-bottom">© Raj Marketing, Mysore. All Rights Reserved.</div>
+</footer>
+</div>
 
 <script>
 // Load existing footer.html
