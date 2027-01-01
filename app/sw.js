@@ -1,4 +1,4 @@
-const CACHE_VERSION = "rm-app-v1";
+const CACHE_VERSION = "rm-app-v2";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const IMAGE_CACHE = `${CACHE_VERSION}-images`;
