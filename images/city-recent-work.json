@@ -1,0 +1,26 @@
+{
+  "mysuru": {
+    "photos": [
+      "../images/recent-work-1.jpg",
+      "../images/recent-work-2.jpg",
+      "../images/recent-work-3.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../images/recent-work-video.mp4",
+        "poster": "../images/recent-work-1.jpg"
+      }
+    ]
+  },
+  "nanjangud": { "photos": [], "videos": [] },
+  "srirangapatna": { "photos": [], "videos": [] },
+  "hunsur": { "photos": [], "videos": [] },
+  "t-narasipura": { "photos": [], "videos": [] },
+  "kollegala": { "photos": [], "videos": [] },
+  "k-r-nagar": { "photos": [], "videos": [] },
+  "h-d-kote": { "photos": [], "videos": [] },
+  "periyapatna": { "photos": [], "videos": [] },
+  "mandya": { "photos": [], "videos": [] },
+  "chamarajanagar": { "photos": [], "videos": [] },
+  "bannur": { "photos": [], "videos": [] }
+}

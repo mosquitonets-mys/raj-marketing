@@ -326,6 +326,37 @@
         grid-column: auto;
       }
     }
+  
+    .city-recent-video video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+    .city-recent-dots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .city-recent-dots button {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 1px solid #555;
+      background: #151515;
+      cursor: pointer;
+    }
+    .city-recent-dots button.is-active {
+      background: #fff;
+      border-color: #fff;
+    }
+  
+    .city-slider-controls[hidden],
+    .city-recent-dots[hidden],
+    [data-recent-empty][hidden] { display: none !important; }
   </style>
   <script type="application/ld+json">
 {
@@ -376,7 +407,7 @@
     <a href="../index.html#home">Home</a>
     <a href="../index.html#products">Products</a>
     <a href="../index.html#about">About Us</a>
-    <a href="#installations">Our Work</a>
+    <a href="#recent-work">Our Work</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -422,20 +453,18 @@
     <a href="#contact" class="secondary-btn">ENQUIRE NOW ↗</a>
   </section>
 
-  <!-- FIVE INSTALLATION PHOTOS -->
-  <section class="city-section" id="installations" hidden>
-    <p class="eyebrow">OUR RECENT INSTALLATIONS</p>
-
-    <h2 class="city-heading">
-      Work in <span>Mandya.</span>
-    </h2>
-
-    <p class="city-intro">
-      A selection of installation photographs from our work.
-    </p>
-    <!-- Slider controls hidden until city photos are uploaded. -->
-
-    <div class="city-gallery" id="cityGallery"><!-- Installation photos are not uploaded yet. Expected files are listed in the pull request. --></div>
+  <section class="city-section" id="recent-work" data-city="mandya" data-town="Mandya">
+    <p class="eyebrow">RECENT WORK</p>
+    <h2 class="city-heading">Recent <span>Work.</span></h2>
+    <p class="city-intro">Recent mosquito net installations in Mandya.</p>
+    <div class="city-slider-controls" data-recent-controls hidden>
+      <button type="button" data-recent-prev aria-label="Previous recent work">‹</button>
+      <button type="button" data-recent-next aria-label="Next recent work">›</button>
+    </div>
+    <div class="city-gallery" data-recent-track></div>
+    <div class="city-recent-dots" data-recent-dots hidden></div>
+    <p class="city-intro" data-recent-empty>Installation photos and videos for Mandya will appear here after they are uploaded.</p>
+    <!-- Upload photos to images/city-mandya-1.jpg through images/city-mandya-5.jpg and videos to videos/city-mandya-1.mp4 and videos/city-mandya-2.mp4, then list those files in images/city-recent-work.json. -->
   </section>
 
   <!-- PRODUCTS -->
@@ -883,38 +912,7 @@ Please contact me regarding this enquiry.
   document.getElementById("visitorCount").textContent = visits;
 </script>
 
-
-  <script>
-    (function hideMissingCityMedia() {
-      const photos = Array.from(document.querySelectorAll(".city-photo"));
-      let remaining = photos.length;
-      function finish() {
-        remaining -= 1;
-        if (remaining > 0) return;
-        const anyVisible = photos.some(function (card) {
-          const img = card.querySelector("img");
-          return img && img.naturalWidth > 0 && card.style.display !== "none";
-        });
-        if (!anyVisible) {
-          const section = document.getElementById("installations");
-          if (section) section.style.display = "none";
-        }
-      }
-      if (!photos.length) return;
-      photos.forEach(function (card) {
-        const img = card.querySelector("img");
-        if (!img) { card.style.display = "none"; finish(); return; }
-        function missing() { card.style.display = "none"; finish(); }
-        function loaded() { if (!img.naturalWidth) missing(); else finish(); }
-        if (img.complete) loaded();
-        else {
-          img.addEventListener("load", loaded, { once: true });
-          img.addEventListener("error", missing, { once: true });
-        }
-      });
-    })();
-  </script>
-
 <script src="../website-enquiry-bridge.js"></script>
+<script src="../js/city-recent-work.js"></script>
 </body>
 </html>
