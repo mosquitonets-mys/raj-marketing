@@ -719,22 +719,14 @@ button, a {
 }
 
 /* Reserve space for JS-injected chrome and media to limit layout shift. */
-#site-header {
-  display: block;
-  min-height: 88px;
-}
-
-#site-footer {
-  display: block;
-  min-height: 280px;
-}
-
+#site-header,
 .header {
-  min-height: 88px;
+  min-height: 78px;
 }
 
+#site-footer,
 .footer {
-  min-height: 220px;
+  min-height: 433px;
 }
 
 .hero-image-placeholder picture {
@@ -804,15 +796,41 @@ button, a {
   border-radius: 999px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   #site-header,
   .header {
-    min-height: 118px;
+    min-height: 131px;
   }
 
   #site-footer,
   .footer {
-    min-height: 320px;
+    min-height: 483px;
+  }
+}
+
+@media (max-width: 600px) {
+  #site-header,
+  .header {
+    min-height: 128px;
+  }
+
+  #site-footer,
+  .footer {
+    min-height: 519px;
+  }
+}
+
+@media (max-width: 414px) {
+  #site-footer,
+  .footer {
+    min-height: 618px;
+  }
+}
+
+@media (max-width: 390px) {
+  #site-footer,
+  .footer {
+    min-height: 668px;
   }
 }
 
