@@ -1,26 +1,228 @@
 {
   "mysuru": {
     "photos": [
-      "../images/recent-work-1.jpg",
-      "../images/recent-work-2.jpg",
-      "../images/recent-work-3.jpg"
+      "../images/city-mysuru-1.jpg",
+      "../images/city-mysuru-2.jpg",
+      "../images/city-mysuru-3.jpg",
+      "../images/city-mysuru-4.jpg",
+      "../images/city-mysuru-5.jpg"
     ],
     "videos": [
       {
-        "src": "../images/recent-work-video.mp4",
-        "poster": "../images/recent-work-1.jpg"
+        "src": "../videos/city-mysuru-1.mp4",
+        "poster": "../images/city-mysuru-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-mysuru-2.mp4",
+        "poster": "../images/city-mysuru-video-2.jpg"
       }
     ]
   },
-  "nanjangud": { "photos": [], "videos": [] },
-  "srirangapatna": { "photos": [], "videos": [] },
-  "hunsur": { "photos": [], "videos": [] },
-  "t-narasipura": { "photos": [], "videos": [] },
-  "kollegala": { "photos": [], "videos": [] },
-  "k-r-nagar": { "photos": [], "videos": [] },
-  "h-d-kote": { "photos": [], "videos": [] },
-  "periyapatna": { "photos": [], "videos": [] },
-  "mandya": { "photos": [], "videos": [] },
-  "chamarajanagar": { "photos": [], "videos": [] },
-  "bannur": { "photos": [], "videos": [] }
+  "nanjangud": {
+    "photos": [
+      "../images/city-nanjangud-1.jpg",
+      "../images/city-nanjangud-2.jpg",
+      "../images/city-nanjangud-3.jpg",
+      "../images/city-nanjangud-4.jpg",
+      "../images/city-nanjangud-5.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-nanjangud-1.mp4",
+        "poster": "../images/city-nanjangud-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-nanjangud-2.mp4",
+        "poster": "../images/city-nanjangud-video-2.jpg"
+      }
+    ]
+  },
+  "srirangapatna": {
+    "photos": [
+      "../images/city-srirangapatna-1.jpg",
+      "../images/city-srirangapatna-2.jpg",
+      "../images/city-srirangapatna-3.jpg",
+      "../images/city-srirangapatna-4.jpg",
+      "../images/city-srirangapatna-5.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-srirangapatna-1.mp4",
+        "poster": "../images/city-srirangapatna-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-srirangapatna-2.mp4",
+        "poster": "../images/city-srirangapatna-video-2.jpg"
+      }
+    ]
+  },
+  "hunsur": {
+    "photos": [
+      "../images/city-hunsur-1.jpg",
+      "../images/city-hunsur-2.jpg",
+      "../images/city-hunsur-3.jpg",
+      "../images/city-hunsur-4.jpg",
+      "../images/city-hunsur-5.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-hunsur-1.mp4",
+        "poster": "../images/city-hunsur-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-hunsur-2.mp4",
+        "poster": "../images/city-hunsur-video-2.jpg"
+      }
+    ]
+  },
+  "t-narasipura": {
+    "photos": [
+      "../images/city-tnarasipura-1.jpg",
+      "../images/city-tnarasipura-2.jpg",
+      "../images/city-tnarasipura-3.jpg",
+      "../images/city-tnarasipura-4.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-tnarasipura-1.mp4",
+        "poster": "../images/city-tnarasipura-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-tnarasipura-2.mp4",
+        "poster": "../images/city-tnarasipura-video-2.jpg"
+      }
+    ]
+  },
+  "kollegala": {
+    "photos": [
+      "../images/city-kollegala-1.jpg",
+      "../images/city-kollegala-2.jpg",
+      "../images/city-kollegala-3.jpg",
+      "../images/city-kollegala-4.jpg",
+      "../images/city-kollegala-5.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-kollegala-1.mp4",
+        "poster": "../images/city-kollegala-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-kollegala-2.mp4",
+        "poster": "../images/city-kollegala-video-2.jpg"
+      }
+    ]
+  },
+  "k-r-nagar": {
+    "photos": [
+      "../images/city-krnagar-1.jpg",
+      "../images/city-krnagar-2.jpg",
+      "../images/city-krnagar-3.jpg",
+      "../images/city-krnagar-4.jpg",
+      "../images/city-krnagar-5.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-krnagar-1.mp4",
+        "poster": "../images/city-krnagar-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-krnagar-2.mp4",
+        "poster": "../images/city-krnagar-video-2.jpg"
+      }
+    ]
+  },
+  "h-d-kote": {
+    "photos": [
+      "../images/city-hdkote-1.jpg",
+      "../images/city-hdkote-2.jpg",
+      "../images/city-hdkote-3.jpg",
+      "../images/city-hdkote-4.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-hdkote-1.mp4",
+        "poster": "../images/city-hdkote-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-hdkote-2.mp4",
+        "poster": "../images/city-hdkote-video-2.jpg"
+      }
+    ]
+  },
+  "periyapatna": {
+    "photos": [
+      "../images/city-periyapatna-1.jpg",
+      "../images/city-periyapatna-2.jpg",
+      "../images/city-periyapatna-3.jpg",
+      "../images/city-periyapatna-4.jpg",
+      "../images/city-periyapatna-5.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-periyapatna-1.mp4",
+        "poster": "../images/city-periyapatna-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-periyapatna-2.mp4",
+        "poster": "../images/city-periyapatna-video-2.jpg"
+      }
+    ]
+  },
+  "mandya": {
+    "photos": [
+      "../images/city-mandya-1.jpg",
+      "../images/city-mandya-2.jpg",
+      "../images/city-mandya-3.jpg",
+      "../images/city-mandya-4.jpg",
+      "../images/city-mandya-5.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-mandya-1.mp4",
+        "poster": "../images/city-mandya-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-mandya-2.mp4",
+        "poster": "../images/city-mandya-video-2.jpg"
+      }
+    ]
+  },
+  "chamarajanagar": {
+    "photos": [
+      "../images/city-chamarajanagar-1.jpg",
+      "../images/city-chamarajanagar-2.jpg",
+      "../images/city-chamarajanagar-3.jpg",
+      "../images/city-chamarajanagar-4.jpg",
+      "../images/city-chamarajanagar-5.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-chamarajanagar-1.mp4",
+        "poster": "../images/city-chamarajanagar-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-chamarajanagar-2.mp4",
+        "poster": "../images/city-chamarajanagar-video-2.jpg"
+      }
+    ]
+  },
+  "bannur": {
+    "photos": [
+      "../images/city-bannur-1.jpg",
+      "../images/city-bannur-2.jpg",
+      "../images/city-bannur-3.jpg",
+      "../images/city-bannur-4.jpg",
+      "../images/city-bannur-5.jpg"
+    ],
+    "videos": [
+      {
+        "src": "../videos/city-bannur-1.mp4",
+        "poster": "../images/city-bannur-video-1.jpg"
+      },
+      {
+        "src": "../videos/city-bannur-2.mp4",
+        "poster": "../images/city-bannur-video-2.jpg"
+      }
+    ]
+  }
 }
