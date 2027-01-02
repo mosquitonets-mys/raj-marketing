@@ -64,7 +64,19 @@
       img.alt = "Recent mosquito net installation in " + town;
       img.loading = "lazy";
       img.decoding = "async";
-      slide.appendChild(img);
+      img.fetchPriority = "low";
+      var webp = src.replace(/\.(jpe?g|png)$/i, ".webp");
+      if (webp !== src) {
+        var picture = document.createElement("picture");
+        var source = document.createElement("source");
+        source.srcset = webp;
+        source.type = "image/webp";
+        picture.appendChild(source);
+        picture.appendChild(img);
+        slide.appendChild(picture);
+      } else {
+        slide.appendChild(img);
+      }
       stage.appendChild(slide);
     });
 
@@ -105,6 +117,8 @@
         var dot = document.createElement("button");
         dot.type = "button";
         dot.className = "pd-dot";
+        dot.style.minWidth = "24px";
+        dot.style.minHeight = "24px";
         dot.setAttribute("aria-label", "Show recent work item " + (index + 1));
         dot.addEventListener("click", function () { showSlide(index); });
         dotsWrap.appendChild(dot);

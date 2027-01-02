@@ -195,6 +195,29 @@
       object-fit: contain;
       display: block;
     }
+
+    .latest-x-section {
+      padding: 85px 7%;
+      background: #101010;
+    }
+    .latest-x-card {
+      max-width: 560px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+    .latest-x-frame {
+      min-height: 600px;
+    }
+    .latest-x-section.is-fallback .latest-x-frame {
+      display: none;
+      min-height: 0;
+    }
+    .latest-x-fallback {
+      margin: 0;
+    }
+    @media (max-width: 600px) {
+      .latest-x-section { padding: 75px 6%; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -209,10 +232,10 @@
     "description": "Manufacturer, supplier, and installer of custom mosquito nets for windows and doors in Mysuru. Raj Marketing has 8 years of experience serving Mysuru, Mandya, Chamarajanagar and nearby Karnataka towns with pleated mosquito nets, security pleated nets, aluminium frames with SS 304 mesh, Velcro nets, and foldable mesh doors.",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "#65, Hootgalli Industrial Area",
+      "streetAddress": "65/C3, Hebbal Industries Area, Hebbal, Hutagalli",
       "addressLocality": "Mysuru",
       "addressRegion": "Karnataka",
-      "postalCode": "570018",
+      "postalCode": "571130",
       "addressCountry": "IN"
     },
     "areaServed": [
@@ -298,12 +321,12 @@
 
       <div class="hero-visual">
         <div class="hero-image-placeholder">
-          <img
+          <picture><source srcset="images/hero-product.webp" type="image/webp"><img
             src="images/hero-product.png"
             alt="Raj Marketing Mysore - Mosquito Net Solutions for Windows and Doors"
             class="hero-product-img"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          >
+            width="1200" height="1600" fetchpriority="high" decoding="async"></picture>
           <div class="hero-fallback" style="display: none;">
             <span>RAJ MARKETING</span>
             <p>YOUR PRODUCT PHOTOGRAPH</p>
@@ -357,7 +380,7 @@
           <div class="product-visual visual-one">
             <span>01</span>
             <div class="product-placeholder">SECURITY PLEATED NETS</div>
-            <img class="product-photo" loading="lazy" decoding="async" src="images/security-pleated-nets.png" alt="Security Pleated Mosquito Net for Doors and Windows in Mysuru" onerror="this.style.display='none'">
+            <picture><source srcset="images/security-pleated-nets.webp" type="image/webp"><img class="product-photo" loading="lazy" decoding="async" src="images/security-pleated-nets.png" alt="Security Pleated Mosquito Net for Doors and Windows in Mysuru" onerror="this.style.display='none'" width="1200" height="1600" fetchpriority="low"></picture>
           </div>
           <div class="product-info">
             <p>PREMIUM SECURITY SOLUTION</p>
@@ -371,7 +394,7 @@
           <div class="product-visual visual-two">
             <span>02</span>
             <div class="product-placeholder">VELCRO SYSTEM</div>
-            <img class="product-photo" loading="lazy" decoding="async" src="images/velcro-system.png" alt="Velcro Window Mosquito Net System in Mysore" onerror="this.style.display='none'">
+            <picture><source srcset="images/velcro-system.webp" type="image/webp"><img class="product-photo" loading="lazy" decoding="async" src="images/velcro-system.png" alt="Velcro Window Mosquito Net System in Mysore" onerror="this.style.display='none'" width="1600" height="1600" fetchpriority="low"></picture>
           </div>
           <div class="product-info">
             <p>WOODEN WINDOW SOLUTIONS</p>
@@ -385,7 +408,7 @@
           <div class="product-visual visual-three">
             <span>03</span>
             <div class="product-placeholder">ALUMINIUM FRAME SYSTEM</div>
-            <img class="product-photo" loading="lazy" decoding="async" src="images/frame-system.png" alt="Aluminium Frame Stainless Steel Mosquito Mesh for Windows in Mysore" onerror="this.style.display='none'">
+            <picture><source srcset="images/frame-system.webp" type="image/webp"><img class="product-photo" loading="lazy" decoding="async" src="images/frame-system.png" alt="Aluminium Frame Stainless Steel Mosquito Mesh for Windows in Mysore" onerror="this.style.display='none'" width="1200" height="1600" fetchpriority="low"></picture>
           </div>
           <div class="product-info">
             <p>WINDOW SOLUTIONS</p>
@@ -399,7 +422,7 @@
           <div class="product-visual visual-one">
             <span>04</span>
             <div class="product-placeholder">PLEATED NETS</div>
-            <img class="product-photo" loading="lazy" decoding="async" src="images/pleated-nets.png" alt="Pleated Mosquito Net for Windows and Doors in Mysuru" onerror="this.style.display='none'">
+            <picture><source srcset="images/pleated-nets.webp" type="image/webp"><img class="product-photo" loading="lazy" decoding="async" src="images/pleated-nets.png" alt="Pleated Mosquito Net for Windows and Doors in Mysuru" onerror="this.style.display='none'" width="1200" height="1600" fetchpriority="low"></picture>
           </div>
           <div class="product-info">
             <p>WINDOW &amp; DOOR SOLUTIONS</p>
@@ -413,7 +436,7 @@
           <div class="product-visual visual-two">
             <span>05</span>
             <div class="product-placeholder">MESH DOOR SYSTEM</div>
-            <img class="product-photo" loading="lazy" decoding="async" src="images/mesh-door-system.png" alt="Foldable and Openable Mesh Door System in Mysuru" onerror="this.style.display='none'">
+            <picture><source srcset="images/mesh-door-system.webp" type="image/webp"><img class="product-photo" loading="lazy" decoding="async" src="images/mesh-door-system.png" alt="Foldable and Openable Mesh Door System in Mysuru" onerror="this.style.display='none'" width="1200" height="1600" fetchpriority="low"></picture>
           </div>
           <div class="product-info">
             <p>DOOR SOLUTIONS</p>
@@ -427,7 +450,7 @@
           <div class="product-visual visual-three">
             <span>06</span>
             <div class="product-placeholder">DOUBLE SLIDING PLEATED NETS</div>
-            <img class="product-photo" loading="lazy" decoding="async" src="images/double-pleated-nets.png" alt="Double Sliding Pleated Mosquito Nets for Wide Doors in Mysore" onerror="this.style.display='none'">
+            <picture><source srcset="images/double-pleated-nets.webp" type="image/webp"><img class="product-photo" loading="lazy" decoding="async" src="images/double-pleated-nets.png" alt="Double Sliding Pleated Mosquito Nets for Wide Doors in Mysore" onerror="this.style.display='none'" width="1200" height="1600" fetchpriority="low"></picture>
           </div>
           <div class="product-info">
             <p>WINDOW SECURITY</p>
@@ -441,7 +464,7 @@
           <div class="product-visual visual-one">
             <span>07</span>
             <div class="product-placeholder">Double Openable Mesh Door</div>
-            <img class="product-photo" loading="lazy" decoding="async" src="images/double-mesh-door.png" alt="Double Openable Mesh Door Mosquito Net System in Mysore" onerror="this.style.display='none'">
+            <picture><source srcset="images/double-mesh-door.webp" type="image/webp"><img class="product-photo" loading="lazy" decoding="async" src="images/double-mesh-door.png" alt="Double Openable Mesh Door Mosquito Net System in Mysore" onerror="this.style.display='none'" width="1200" height="1600" fetchpriority="low"></picture>
           </div>
           <div class="product-info">
             <p>DOOR SCREEN SOLUTIONS</p>
@@ -481,7 +504,7 @@
 
         <div class="recent-work-media">
           <div class="recent-video-wrap">
-            <video autoplay muted loop playsinline controls preload="metadata">
+            <video muted loop playsinline controls preload="none" poster="images/recent-work-video-poster.jpg" width="800" height="450">
               <source src="images/recent-work-video.mp4" type="video/mp4">
               Your browser does not support the video element.
             </video>
@@ -491,15 +514,15 @@
           <div class="recent-gallery">
             <div class="recent-gallery-track" id="recent-gallery-track">
               <div class="recent-gallery-slide">
-                <img loading="lazy" decoding="async" src="images/recent-work-1.jpg" alt="Balcony pleated mosquito net installation at Adishwar Vatika Apartment, Nazarbad, Mysuru - Photo 1" onerror="this.classList.add('media-missing')">
+                <picture><source srcset="images/recent-work-1.webp" type="image/webp"><img loading="lazy" decoding="async" src="images/recent-work-1.jpg" alt="Balcony pleated mosquito net installation at Adishwar Vatika Apartment, Nazarbad, Mysuru - Photo 1" onerror="this.classList.add('media-missing')" width="1200" height="900" fetchpriority="low"></picture>
                 <span>INSTALLATION PHOTO 01</span>
               </div>
               <div class="recent-gallery-slide">
-                <img loading="lazy" decoding="async" src="images/recent-work-2.jpg" alt="Balcony pleated mosquito net installation at Adishwar Vatika Apartment, Nazarbad, Mysuru - Photo 2" onerror="this.classList.add('media-missing')">
+                <picture><source srcset="images/recent-work-2.webp" type="image/webp"><img loading="lazy" decoding="async" src="images/recent-work-2.jpg" alt="Balcony pleated mosquito net installation at Adishwar Vatika Apartment, Nazarbad, Mysuru - Photo 2" onerror="this.classList.add('media-missing')" width="900" height="1200" fetchpriority="low"></picture>
                 <span>INSTALLATION PHOTO 02</span>
               </div>
               <div class="recent-gallery-slide">
-                <img loading="lazy" decoding="async" src="images/recent-work-3.jpg" alt="Balcony pleated mosquito net installation at Adishwar Vatika Apartment, Nazarbad, Mysuru - Photo 3" onerror="this.classList.add('media-missing')">
+                <picture><source srcset="images/recent-work-3.webp" type="image/webp"><img loading="lazy" decoding="async" src="images/recent-work-3.jpg" alt="Balcony pleated mosquito net installation at Adishwar Vatika Apartment, Nazarbad, Mysuru - Photo 3" onerror="this.classList.add('media-missing')" width="900" height="1200" fetchpriority="low"></picture>
                 <span>INSTALLATION PHOTO 03</span>
               </div>
             </div>
@@ -552,7 +575,7 @@
 
       <div class="about-visual"><div class="about-video-area">
            <div class="about-video-heading"><span>INSTALLATION &amp; PRODUCT VIDEOS</span><strong id="aboutVideoCount">01 / 10</strong></div>
-          <div class="about-video-track" id="aboutVideoTrack"><div class="about-video-slide"><video controls playsinline preload="metadata"><source src="images/about-video-1.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="metadata"><source src="images/about-video-2.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="metadata"><source src="images/about-video-3.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="metadata"><source src="images/about-video-4.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="metadata"><source src="images/about-video-5.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="metadata"><source src="images/about-video-6.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="metadata"><source src="images/about-video-7.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="metadata"><source src="images/about-video-8.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="metadata"><source src="images/about-video-9.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="metadata"><source src="images/about-video-10.mp4" type="video/mp4">Your browser does not support HTML video.</video></div></div>
+          <div class="about-video-track" id="aboutVideoTrack"><div class="about-video-slide"><video controls playsinline preload="none" poster="images/about-video-1-poster.jpg" width="450" height="800"><source src="images/about-video-1.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="none" poster="images/about-video-2-poster.jpg" width="450" height="800"><source src="images/about-video-2.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="none" poster="images/about-video-3-poster.jpg" width="450" height="800"><source src="images/about-video-3.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="none" poster="images/about-video-4-poster.jpg" width="450" height="800"><source src="images/about-video-4.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="none" poster="images/about-video-5-poster.jpg" width="450" height="800"><source src="images/about-video-5.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="none" poster="images/about-video-6-poster.jpg" width="450" height="800"><source src="images/about-video-6.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="none" poster="images/about-video-7-poster.jpg" width="450" height="800"><source src="images/about-video-7.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="none" poster="images/about-video-8-poster.jpg" width="450" height="800"><source src="images/about-video-8.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="none" poster="images/about-video-9-poster.jpg" width="450" height="800"><source src="images/about-video-9.mp4" type="video/mp4">Your browser does not support HTML video.</video></div><div class="about-video-slide"><video controls playsinline preload="none" poster="images/about-video-10-poster.jpg" width="450" height="800"><source src="images/about-video-10.mp4" type="video/mp4">Your browser does not support HTML video.</video></div></div>
           <div class="about-video-controls"><button type="button" id="aboutVideoPrev" aria-label="Previous video">←</button><button type="button" id="aboutVideoNext" aria-label="Next video">→</button></div>
         </div></div>
 
@@ -663,6 +686,24 @@
 
     </section>
 
+    <!-- LATEST FROM X -->
+    <section class="latest-x-section" id="latest-from-x" aria-labelledby="latest-x-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LATEST FROM X</p>
+          <h2 id="latest-x-heading">Recent posts from <span>Raj Marketing.</span></h2>
+        </div>
+        <p>See recent mosquito net work and updates from @Mosquito_Nets_.</p>
+      </div>
+      <div class="crm-form-card latest-x-card">
+        <a class="primary-btn" href="https://x.com/Mosquito_Nets_" target="_blank" rel="noopener">Follow us on X</a>
+        <div class="latest-x-frame" data-x-frame>
+          <a class="twitter-timeline" data-height="600" data-dnt="true" href="https://twitter.com/Mosquito_Nets_?ref_src=twsrc%5Etfw">Posts by @Mosquito_Nets_</a>
+        </div>
+        <p class="latest-x-fallback" data-x-fallback hidden>The X timeline could not be loaded here. You can still follow Raj Marketing on X for recent posts.</p>
+      </div>
+    </section>
+
     <!-- VISITOR COUNTER -->
     <section class="visitor-counter-section" aria-label="Website visitor count">
       <p class="visitor-counter-label">Total Visitors — rajmarketingmysore.info</p>
@@ -679,34 +720,62 @@
       </a>
       <p>Premium Mosquito Net &amp; Window Solutions.</p>
       <div class="footer-links" aria-label="Site pages">
-        <a href="/index.html#home">Home</a>
-        <a href="/index.html#products">Products</a>
-        <a href="/products/security-pleated-nets.html">Security Pleated Nets</a>
-        <a href="/products/velcro-system.html">Velcro System</a>
-        <a href="/products/frame-system.html">Frame System</a>
-        <a href="/products/pleated-nets.html">Pleated Nets</a>
-        <a href="/products/mesh-door-system.html">Mesh Door System</a>
-        <a href="/products/double-sliding-pleated-nets.html">Double Sliding Pleated Nets</a>
-        <a href="/products/double-mesh-door-openable-system.html">Double Mesh Door</a>
         <a href="/services.html">Services</a>
+        <a href="/calculator.html">Price Calculator</a>
         <a href="/book-now.html">Book Now</a>
-        <a href="/enquiry.html">Customer Enquiry</a>
-        <a href="/calculator.html">Request Quote</a>
-        <a href="/dealer-registration.html">Dealer Registration</a>
-        <a href="/customer-complaint.html">Customer Complaint</a>
-        <a href="/payment.html">Payment</a>
-        <a href="/tracker.html">Tracker</a>
-        <a href="/terms-and-conditions.html">Terms &amp; Conditions</a>
-        <a href="/disclaimer.html">Disclaimer</a>
+        <a href="/login.html">Login</a>
         <a href="/privacy-policy.html">Privacy Policy</a>
-        <a href="/login.html">Dealers Login</a>
-        <a href="/login.html">Customer Login</a>
-        <a href="/index.html#contact">Contact</a>
+        <a href="/terms-and-conditions.html">Terms &amp; Conditions</a>
       </div>
       <div class="footer-bottom">© <span id="year"></span> Raj Marketing, Mysore. All Rights Reserved.</div>
     </footer>
   </div>
 
+  <script>
+    (function () {
+      var section = document.getElementById("latest-from-x");
+      if (!section) return;
+      var loaded = false;
+
+      function timelineReady() {
+        var frame = section.querySelector("iframe");
+        return !!(frame && frame.offsetHeight > 40 && frame.offsetWidth > 40);
+      }
+
+      function showFallback() {
+        if (timelineReady()) return;
+        section.classList.add("is-fallback");
+        var note = section.querySelector("[data-x-fallback]");
+        if (note) note.hidden = false;
+      }
+
+      function loadWidgets() {
+        if (loaded) return;
+        loaded = true;
+        var script = document.createElement("script");
+        script.src = "https://platform.twitter.com/widgets.js";
+        script.async = true;
+        script.charset = "utf-8";
+        script.onload = function () {
+          window.setTimeout(showFallback, 8000);
+        };
+        script.onerror = showFallback;
+        document.body.appendChild(script);
+      }
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) {
+            observer.disconnect();
+            loadWidgets();
+          }
+        }, { rootMargin: "200px" });
+        observer.observe(section);
+      } else {
+        loadWidgets();
+      }
+    })();
+  </script>
   <script src="script.js"></script>
   <script src="website-enquiry-bridge.js"></script>
   
