@@ -107,6 +107,83 @@
     };
   }
 
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBgACyfEFviNwNMsgIHNU0l_9cDnwK8VAA",
+    authDomain: "rajmarketingmysore.firebaseapp.com",
+    projectId: "rajmarketingmysore",
+    storageBucket: "rajmarketingmysore.firebasestorage.app",
+    messagingSenderId: "1062070566221",
+    appId: "1:1062070566221:web:2df66a004d82f92af28b04"
+  };
+  var firebaseReady = null;
+
+  function clip(value, max) {
+    var text = String(value || "").trim();
+    if (text.length > max) text = text.slice(0, max);
+    return text;
+  }
+
+  function websiteFormType(form, kind) {
+    if (kind === "dealer") return "dealer";
+    if (kind === "complaint") return "complaint";
+    if (!form || !form.id) return "enquiry";
+    if (form.id === "bookForm") return "book-now";
+    if (form.id === "quoteForm") return "quote";
+    if (form.id === "customerEnquiryForm") return "enquiry";
+    if (form.id === "productEnquiryForm") return "product-page";
+    if (form.id === "cityEnquiryForm") return "town-page";
+    return "enquiry";
+  }
+
+  function putField(doc, key, value, max) {
+    var text = clip(value, max || 1000);
+    if (text) doc[key] = text;
+  }
+
+  function websiteEnquiryDoc(form, kind) {
+    var doc = {
+      name: clip(firstVal(form, ["name", "customerName", "owner_name"]), 1000),
+      phone: clip(firstVal(form, ["mobile", "phone"]), 20),
+      formType: websiteFormType(form, kind),
+      page: clip(window.location.pathname || "", 1000)
+    };
+    putField(doc, "email", firstVal(form, ["email"]));
+    putField(doc, "town", firstVal(form, ["city", "town"]));
+    putField(doc, "address", firstVal(form, ["address", "business_address"]));
+    putField(doc, "product", firstVal(form, ["product", "netType", "interested_products"]));
+    putField(doc, "message", firstVal(form, ["message", "complaint_description"]), 2000);
+    putField(doc, "preferredDate", firstVal(form, ["date", "installation_date"]));
+    return doc;
+  }
+
+  function loadFirebase() {
+    if (firebaseReady) return firebaseReady;
+    firebaseReady = Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+    ]).then(function (mods) {
+      var appMod = mods[0];
+      var storeMod = mods[1];
+      var app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(FIREBASE_CONFIG);
+      return {
+        db: storeMod.getFirestore(app),
+        collection: storeMod.collection,
+        addDoc: storeMod.addDoc,
+        serverTimestamp: storeMod.serverTimestamp
+      };
+    });
+    return firebaseReady;
+  }
+
+  function saveWebsiteEnquiry(form, kind) {
+    var doc = websiteEnquiryDoc(form, kind);
+    if (!doc.name || doc.phone.length < 7 || doc.phone.length > 20) return;
+    loadFirebase().then(function (api) {
+      doc.createdAt = api.serverTimestamp();
+      return api.addDoc(api.collection(api.db, "website_enquiries"), doc);
+    }).catch(function () {});
+  }
+
   function send(payload) {
     if (!ENDPOINT) return;
     var body = JSON.stringify(payload);
@@ -228,6 +305,7 @@
     }
 
     try { send(payload); } catch (err) {}
+    try { saveWebsiteEnquiry(form, kind); } catch (err) {}
 
     if (!ownsSubmit(form)) return;
 

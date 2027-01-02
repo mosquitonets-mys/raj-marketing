@@ -19,6 +19,10 @@ service cloud.firestore {
     // Collection: enquiries / referrals / customer_messages / dealer_orders
     //   created by the signed-in owner (uid field); admin updates/deletes
     //
+    // Collection: website_enquiries
+    //   public website forms may create a document; only admin may read.
+    //   No public update or delete.
+    //
     // Collection: dealer_prices  Document ID: product name
     //   product, pricePerSqft, updatedDate, updatedAt — admin writes
     //
@@ -185,6 +189,39 @@ service cloud.firestore {
     match /dealer_prices/{productId} {
       allow read: if isSignedIn();
       allow create, update, delete: if isAdmin();
+    }
+
+    function websiteString(field, maxLen) {
+      return !(field in request.resource.data)
+        || (request.resource.data[field] is string
+          && request.resource.data[field].size() <= maxLen);
+    }
+
+    function isValidWebsiteEnquiry() {
+      return request.resource.data.keys().hasOnly([
+          'name', 'phone', 'email', 'town', 'address', 'product',
+          'formType', 'message', 'page', 'preferredDate', 'createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+        && request.resource.data.phone.size() <= 20
+        && websiteString('name', 1000)
+        && websiteString('email', 1000)
+        && websiteString('town', 1000)
+        && websiteString('address', 1000)
+        && websiteString('product', 1000)
+        && websiteString('formType', 1000)
+        && websiteString('page', 1000)
+        && websiteString('preferredDate', 1000)
+        && websiteString('message', 2000)
+        && request.resource.data.createdAt == request.time;
+    }
+
+    match /website_enquiries/{enquiryId} {
+      allow create: if isValidWebsiteEnquiry();
+      allow read: if isAdmin();
+      allow update, delete: if false;
     }
   }
 }
