@@ -195,6 +195,29 @@
       object-fit: contain;
       display: block;
     }
+
+    .latest-x-section {
+      padding: 85px 7%;
+      background: #101010;
+    }
+    .latest-x-card {
+      max-width: 560px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+    .latest-x-frame {
+      min-height: 600px;
+    }
+    .latest-x-section.is-fallback .latest-x-frame {
+      display: none;
+      min-height: 0;
+    }
+    .latest-x-fallback {
+      margin: 0;
+    }
+    @media (max-width: 600px) {
+      .latest-x-section { padding: 75px 6%; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -663,6 +686,24 @@
 
     </section>
 
+    <!-- LATEST FROM X -->
+    <section class="latest-x-section" id="latest-from-x" aria-labelledby="latest-x-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LATEST FROM X</p>
+          <h2 id="latest-x-heading">Recent posts from <span>Raj Marketing.</span></h2>
+        </div>
+        <p>See recent mosquito net work and updates from @Mosquito_Nets_.</p>
+      </div>
+      <div class="crm-form-card latest-x-card">
+        <a class="primary-btn" href="https://x.com/Mosquito_Nets_" target="_blank" rel="noopener">Follow us on X</a>
+        <div class="latest-x-frame" data-x-frame>
+          <a class="twitter-timeline" data-height="600" data-dnt="true" href="https://twitter.com/Mosquito_Nets_?ref_src=twsrc%5Etfw">Posts by @Mosquito_Nets_</a>
+        </div>
+        <p class="latest-x-fallback" data-x-fallback hidden>The X timeline could not be loaded here. You can still follow Raj Marketing on X for recent posts.</p>
+      </div>
+    </section>
+
     <!-- VISITOR COUNTER -->
     <section class="visitor-counter-section" aria-label="Website visitor count">
       <p class="visitor-counter-label">Total Visitors — rajmarketingmysore.info</p>
@@ -707,6 +748,51 @@
     </footer>
   </div>
 
+  <script>
+    (function () {
+      var section = document.getElementById("latest-from-x");
+      if (!section) return;
+      var loaded = false;
+
+      function timelineReady() {
+        var frame = section.querySelector("iframe");
+        return !!(frame && frame.offsetHeight > 40 && frame.offsetWidth > 40);
+      }
+
+      function showFallback() {
+        if (timelineReady()) return;
+        section.classList.add("is-fallback");
+        var note = section.querySelector("[data-x-fallback]");
+        if (note) note.hidden = false;
+      }
+
+      function loadWidgets() {
+        if (loaded) return;
+        loaded = true;
+        var script = document.createElement("script");
+        script.src = "https://platform.twitter.com/widgets.js";
+        script.async = true;
+        script.charset = "utf-8";
+        script.onload = function () {
+          window.setTimeout(showFallback, 8000);
+        };
+        script.onerror = showFallback;
+        document.body.appendChild(script);
+      }
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) {
+            observer.disconnect();
+            loadWidgets();
+          }
+        }, { rootMargin: "200px" });
+        observer.observe(section);
+      } else {
+        loadWidgets();
+      }
+    })();
+  </script>
   <script src="script.js"></script>
   <script src="website-enquiry-bridge.js"></script>
   
