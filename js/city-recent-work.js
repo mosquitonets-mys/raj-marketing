@@ -1,20 +1,22 @@
-/* City Recent Work slider. Loads only files listed in images/city-recent-work.json
-   so missing uploads do not create 404 requests. */
+/* City Recent Work slider. Uses the same one-photo gallery fit as product pages.
+   Loads only files listed in images/city-recent-work.json. */
 (function () {
   var section = document.getElementById("recent-work");
   if (!section) return;
 
   var town = section.getAttribute("data-town") || "this town";
   var city = section.getAttribute("data-city") || "";
-  var track = section.querySelector("[data-recent-track]");
+  var stage = section.querySelector("[data-recent-track]");
   var controls = section.querySelector("[data-recent-controls]");
   var dotsWrap = section.querySelector("[data-recent-dots]");
   var emptyNote = section.querySelector("[data-recent-empty]");
   var prevBtn = section.querySelector("[data-recent-prev]");
   var nextBtn = section.querySelector("[data-recent-next]");
+  var currentIndex = 0;
+  var touchStartX = 0;
 
   function hideEmpty() {
-    if (track) track.innerHTML = "";
+    if (stage) stage.innerHTML = "";
     if (controls) controls.hidden = true;
     if (dotsWrap) {
       dotsWrap.hidden = true;
@@ -23,41 +25,24 @@
     if (emptyNote) emptyNote.hidden = false;
   }
 
-  function slideStep() {
-    var slide = track.querySelector(".city-photo");
-    return slide ? slide.getBoundingClientRect().width + 20 : track.clientWidth * 0.85;
+  function slides() {
+    return stage ? stage.querySelectorAll(".pd-slide") : [];
   }
 
-  function currentIndex() {
-    var slides = track.querySelectorAll(".city-photo");
-    if (!slides.length) return 0;
-    var left = track.scrollLeft;
-    var best = 0;
-    var bestDist = Infinity;
-    slides.forEach(function (slide, index) {
-      var dist = Math.abs(slide.offsetLeft - left);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = index;
-      }
+  function showSlide(index) {
+    var items = slides();
+    if (!items.length) return;
+    currentIndex = (index + items.length) % items.length;
+    items.forEach(function (slide, i) {
+      var video = slide.querySelector("video");
+      if (video && i !== currentIndex) video.pause();
+      slide.classList.toggle("active", i === currentIndex);
     });
-    return best;
-  }
-
-  function updateDots() {
-    if (!dotsWrap) return;
-    var active = currentIndex();
-    dotsWrap.querySelectorAll("button").forEach(function (dot, index) {
-      dot.classList.toggle("is-active", index === active);
-      dot.setAttribute("aria-current", index === active ? "true" : "false");
-    });
-  }
-
-  function goTo(index) {
-    var slides = track.querySelectorAll(".city-photo");
-    if (!slides.length) return;
-    var next = (index + slides.length) % slides.length;
-    track.scrollTo({ left: slides[next].offsetLeft - track.offsetLeft, behavior: "smooth" });
+    if (dotsWrap) {
+      dotsWrap.querySelectorAll(".pd-dot").forEach(function (dot, i) {
+        dot.classList.toggle("active", i === currentIndex);
+      });
+    }
   }
 
   function build(media) {
@@ -69,26 +54,26 @@
     }
 
     if (emptyNote) emptyNote.hidden = true;
-    track.innerHTML = "";
+    stage.innerHTML = "";
 
-    photos.forEach(function (src, index) {
-      var card = document.createElement("div");
-      card.className = "city-photo";
+    photos.forEach(function (src) {
+      var slide = document.createElement("div");
+      slide.className = "pd-slide";
       var img = document.createElement("img");
       img.src = src;
       img.alt = "Recent mosquito net installation in " + town;
       img.loading = "lazy";
       img.decoding = "async";
-      card.appendChild(img);
-      track.appendChild(card);
+      slide.appendChild(img);
+      stage.appendChild(slide);
     });
 
     videos.forEach(function (item) {
       var src = typeof item === "string" ? item : item.src;
       var poster = typeof item === "string" ? "" : item.poster || "";
       if (!src) return;
-      var card = document.createElement("div");
-      card.className = "city-photo city-recent-video";
+      var slide = document.createElement("div");
+      slide.className = "pd-slide";
       var video = document.createElement("video");
       video.controls = true;
       video.muted = true;
@@ -102,43 +87,46 @@
       source.src = src;
       source.type = "video/mp4";
       video.appendChild(source);
-      card.appendChild(video);
-      track.appendChild(card);
+      slide.appendChild(video);
+      stage.appendChild(slide);
     });
 
-    var slides = track.querySelectorAll(".city-photo");
-    if (!slides.length) {
+    var items = slides();
+    if (!items.length) {
       hideEmpty();
       return;
     }
 
-    if (controls) controls.hidden = slides.length < 2;
+    if (controls) controls.hidden = items.length < 2;
     if (dotsWrap) {
       dotsWrap.innerHTML = "";
-      dotsWrap.hidden = slides.length < 2;
-      slides.forEach(function (_, index) {
+      dotsWrap.hidden = items.length < 2;
+      items.forEach(function (_, index) {
         var dot = document.createElement("button");
         dot.type = "button";
+        dot.className = "pd-dot";
         dot.setAttribute("aria-label", "Show recent work item " + (index + 1));
-        dot.addEventListener("click", function () { goTo(index); });
+        dot.addEventListener("click", function () { showSlide(index); });
         dotsWrap.appendChild(dot);
       });
     }
 
-    track.querySelectorAll("video").forEach(function (video) {
-      video.addEventListener("play", function () {
-        track.querySelectorAll("video").forEach(function (other) {
-          if (other !== video) other.pause();
-        });
-      });
-    });
-
-    track.addEventListener("scroll", updateDots, { passive: true });
-    updateDots();
+    showSlide(0);
   }
 
-  if (prevBtn) prevBtn.addEventListener("click", function () { goTo(currentIndex() - 1); });
-  if (nextBtn) nextBtn.addEventListener("click", function () { goTo(currentIndex() + 1); });
+  if (prevBtn) prevBtn.addEventListener("click", function () { showSlide(currentIndex - 1); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { showSlide(currentIndex + 1); });
+
+  if (stage) {
+    stage.addEventListener("touchstart", function (event) {
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    stage.addEventListener("touchend", function (event) {
+      var delta = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(delta) < 40) return;
+      showSlide(currentIndex + (delta < 0 ? 1 : -1));
+    }, { passive: true });
+  }
 
   fetch("../images/city-recent-work.json")
     .then(function (response) {
