@@ -872,7 +872,7 @@
         "name": "How can I get an installation estimate in Mysore?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Use the enquiry form on this page, or call / WhatsApp Raj Marketing Mysore at +91 94830 37385, to request a custom quote."
+          "text": "Select your required Frame System subtype in the calculator on this page and enter your measurements in inches for an instant estimate. For a final quotation and free site measurement anywhere in Mysore, call or WhatsApp Raj Marketing Mysore at 9483037385."
         }
       }
     ]
@@ -1019,9 +1019,123 @@
     </div>
 
     <!-- Custom quote enquiry: prices under revision -->
+    <!-- Product Estimate Calculator -->
     <section class="calc-section" id="estimate-calculator" aria-labelledby="calc-heading">
       <div class="calc-header">
-        <h2 id="calc-heading">Request Custom Quote via WhatsApp / Call</h2>
+        <h2 id="calc-heading">Get Estimate of This Product</h2>
+        <span class="calc-product-badge">Product: Frame System</span>
+
+        <div class="calc-subtype-wrap">
+          <label for="calc-subtype" class="calc-subtype-label">Select Subtype / Service</label>
+          <select id="calc-subtype" class="calc-select" aria-label="Select product subtype" onchange="handleSubtypeChange()">
+            <optgroup label="Black SS Mesh – Frame System">
+              <option value="black_reg">Black SS Mesh – Regular Colour Frame</option>
+              <option value="black_wood">Black SS Mesh – Woodgrain Colour Frame</option>
+            </optgroup>
+            <optgroup label="Bright SS Mesh – Frame System">
+              <option value="bright_reg">Bright SS Mesh – Regular Colour Frame</option>
+              <option value="bright_wood">Bright SS Mesh – Woodgrain Colour Frame</option>
+            </optgroup>
+            <optgroup label="Fixed Frame System">
+              <option value="fixed_windows">Windows (Metal, UPVC, Aluminium Sliding)</option>
+              <option value="fixed_balcony">Balcony Covering</option>
+              <option value="fixed_grill_shutter">Grill Shutters</option>
+            </optgroup>
+            <optgroup label="Additional Works">
+              <option value="alu_box_rft">Aluminium Box Section (Before Net Fixing)</option>
+              <option value="wood_beading_rft">Wooden Beading (Before Net Fixing)</option>
+              <option value="rework_old_frame">Old Frame Rework</option>
+            </optgroup>
+            <optgroup label="Mesh Replacement">
+              <option value="replace_black_ss">Mesh Replacement – Black SS Mesh</option>
+              <option value="replace_bright_ss">Mesh Replacement – Bright SS Mesh</option>
+            </optgroup>
+            <optgroup label="Wooden Shutter Installation">
+              <option value="wooden_shutter_black">Wooden Shutter – Black SS Mesh</option>
+              <option value="wooden_shutter_bright">Wooden Shutter – Bright SS Mesh</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <p class="calc-note" id="calc-unit-note">
+          Enter Width and Height in <strong>Inches</strong>. Any Width or Height below <strong>24 inches</strong> is automatically counted as <strong>24 inches (2 feet)</strong>.
+        </p>
+      </div>
+
+      <div class="calc-table-wrap">
+        <table class="calc-table" id="calc-table">
+          <thead>
+            <tr>
+              <th id="th-width">Width (Inches)</th>
+              <th id="th-height">Height (Inches)</th>
+              <th>Quantity</th>
+              <th id="th-total">Total Sq.Ft</th>
+              <th style="width: 96px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="calc-tbody">
+            <tr class="calc-row">
+              <td><input type="number" step="0.1" min="0.1" class="calc-input input-width" placeholder="e.g. 18.5" aria-label="Width in inches"></td>
+              <td><input type="number" step="0.1" min="0.1" class="calc-input input-height" placeholder="e.g. 22.5" aria-label="Height in inches"></td>
+              <td><input type="number" step="1" min="1" class="calc-input input-qty" value="1" aria-label="Quantity"></td>
+              <td class="calc-row-sqft">0.00 sq.ft</td>
+              <td><button type="button" class="calc-remove-btn" onclick="removeCalcRow(this)">Remove</button></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" style="text-align: right;" id="tfoot-label">Grand Total Sq.Ft:</td>
+              <td id="calc-grand-sqft">0.00 sq.ft</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" class="btn-add-row" onclick="addCalcRow()">+ Add Row</button>
+        <button type="button" class="btn-calculate" onclick="calculateEstimate()">Calculate</button>
+      </div>
+
+      <div class="calc-error" id="calc-error" role="alert"></div>
+
+      <!-- MOQ Notice (< 15 Sq.Ft) -->
+      <div class="calc-moq-box" id="calc-moq-box" role="status">
+        Minimum 15 Sq.Ft is considered for this product. Your entered measurement is below 15 Sq.Ft, so the estimated price below is calculated for the minimum 15 Sq.Ft.
+      </div>
+
+      <!-- Estimate Summary -->
+      <div class="calc-summary-box" id="calc-summary-box" role="status">
+        <h3>Estimate Summary</h3>
+        <div class="summary-row">
+          <span>Product</span>
+          <strong>Frame System</strong>
+        </div>
+        <div class="summary-row">
+          <span>Subtype</span>
+          <strong id="summary-subtype">Black SS Mesh – Regular Colour Frame</strong>
+        </div>
+        <div class="summary-row">
+          <span id="summary-area-label">Total Area (Billable Sq.Ft)</span>
+          <strong id="summary-sqft">0.00 Sq.Ft</strong>
+        </div>
+        <div class="summary-total-row">
+          <span class="summary-total-label">Estimated Amount</span>
+          <span class="summary-total-amount" id="summary-amount">₹0</span>
+        </div>
+
+        <div class="calc-disclaimer">
+          Please note: This is only an approximate estimate and not a final quotation. The exact price will be confirmed after our site visit and verification of actual measurements. Our team will inspect your requirements and provide the final quotation.<br><br>
+          For further information, please feel free to contact us.<br><br>
+          Call: <a href="tel:+919483037385">9483037385</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom quote enquiry -->
+    <section class="calc-section" id="quote-enquiry" aria-labelledby="quote-heading">
+      <div class="calc-header">
+        <h2 id="quote-heading">Request Custom Quote via WhatsApp / Call</h2>
         <span class="calc-product-badge">Product: Frame System</span>
       </div>
       <p class="product-tagline">Prices are under revision. Share your details and Raj Marketing will confirm a custom quote. Call or WhatsApp +91 94830 37385.</p>
@@ -1131,7 +1245,7 @@
             <span>8. How can I get an installation estimate in Mysore?</span>
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer">Use the enquiry form on this page, or call / WhatsApp Raj Marketing Mysore at +91 94830 37385, to request a custom quote.</div>
+          <div class="faq-answer">Select your required Frame System subtype in the calculator on this page and enter your measurements in inches for an instant estimate. For a final quotation and free site measurement anywhere in Mysore, call or WhatsApp Raj Marketing Mysore at <a href="tel:+919483037385" style="color:#22c55e;text-decoration:none;font-weight:600;">9483037385</a>.</div>
         </div>
       </div>
     </section>
@@ -1248,6 +1362,242 @@
         });
       });
     })();
+
+    /* Restored product estimate calculator */
+    /* ============================================================
+       ADMIN-CONFIGURABLE RATES (NEVER DISPLAYED TO CUSTOMERS)
+       Update these values whenever the product prices change.
+       ============================================================ */
+    const FRAME_SYSTEM_CONFIG = {
+      subtypes: {
+        black_reg:             { label: 'Black SS Mesh – Regular Colour Frame',         rate: 220, unit: 'sqft' },
+        black_wood:            { label: 'Black SS Mesh – Woodgrain Colour Frame',       rate: 350, unit: 'sqft' },
+        bright_reg:            { label: 'Bright SS Mesh – Regular Colour Frame',        rate: 250, unit: 'sqft' },
+        bright_wood:           { label: 'Bright SS Mesh – Woodgrain Colour Frame',      rate: 380, unit: 'sqft' },
+        fixed_windows:         { label: 'Fixed Frame – Windows (Metal, UPVC, Alu)',     rate: 250, unit: 'sqft' },
+        fixed_balcony:         { label: 'Fixed Frame – Balcony Covering',               rate: 280, unit: 'sqft' },
+        fixed_grill_shutter:   { label: 'Fixed Frame – Grill Shutters',                 rate: 280, unit: 'sqft' },
+        alu_box_rft:           { label: 'Aluminium Box Section (Before Net Fixing)',    rate: 65,  unit: 'rft'  },
+        wood_beading_rft:      { label: 'Wooden Beading (Before Net Fixing)',           rate: 45,  unit: 'rft'  },
+        rework_old_frame:      { label: 'Old Frame Rework',                             rate: 150, unit: 'sqft' },
+        replace_black_ss:      { label: 'Mesh Replacement – Black SS Mesh',             rate: 80,  unit: 'sqft' },
+        replace_bright_ss:     { label: 'Mesh Replacement – Bright SS Mesh',            rate: 100, unit: 'sqft' },
+        wooden_shutter_black:  { label: 'Wooden Shutter Installation – Black SS Mesh',  rate: 100, unit: 'sqft' },
+        wooden_shutter_bright: { label: 'Wooden Shutter Installation – Bright SS Mesh', rate: 120, unit: 'sqft' }
+      },
+      minOrderSqFt: 15,
+      minSideInches: 24
+    };
+
+    // Convert inches to feet; any value below 24 inches is treated as 24 inches (2 feet).
+    // Values above 24 inches are converted to feet and rounded up to the next 0.5 foot.
+    function inchesToBillableFeet(inches) {
+      const clampedInches = inches < FRAME_SYSTEM_CONFIG.minSideInches
+        ? FRAME_SYSTEM_CONFIG.minSideInches
+        : inches;
+      const feet = clampedInches / 12;
+      return Math.ceil(feet * 2) / 2;
+    }
+
+    function getSelectedSubtype() {
+      const key = document.getElementById('calc-subtype').value;
+      return FRAME_SYSTEM_CONFIG.subtypes[key] || FRAME_SYSTEM_CONFIG.subtypes.black_reg;
+    }
+
+    function handleSubtypeChange() {
+      const selected = getSelectedSubtype();
+      const isRft = selected.unit === 'rft';
+
+      document.getElementById('th-width').textContent = isRft ? 'Length (Feet)' : 'Width (Inches)';
+      document.getElementById('th-height').textContent = isRft ? 'Height (N/A)' : 'Height (Inches)';
+      document.getElementById('th-total').textContent = isRft ? 'Total Feet' : 'Total Sq.Ft';
+      document.getElementById('tfoot-label').textContent = isRft ? 'Grand Total Feet:' : 'Grand Total Sq.Ft:';
+      document.getElementById('calc-unit-note').innerHTML = isRft
+        ? 'Enter Length in <strong>Feet</strong> for running-foot items.'
+        : 'Enter Width and Height in <strong>Inches</strong>. Any Width or Height below <strong>24 inches</strong> is automatically counted as <strong>24 inches (2 feet)</strong>.';
+
+      document.querySelectorAll('#calc-tbody .calc-row').forEach((row) => {
+        const wInput = row.querySelector('.input-width');
+        const hInput = row.querySelector('.input-height');
+        wInput.placeholder = isRft ? 'e.g. 10.0' : 'e.g. 18.5';
+        hInput.disabled = isRft;
+        if (isRft) {
+          hInput.value = '';
+          hInput.placeholder = '—';
+        } else {
+          hInput.placeholder = 'e.g. 22.5';
+        }
+      });
+
+      document.getElementById('calc-error').style.display = 'none';
+      document.getElementById('calc-moq-box').style.display = 'none';
+      document.getElementById('calc-summary-box').style.display = 'none';
+      updateSqFtPreviewOnly();
+    }
+
+    // Calculator row management
+    function addCalcRow() {
+      const isRft = getSelectedSubtype().unit === 'rft';
+      const tbody = document.getElementById('calc-tbody');
+      const tr = document.createElement('tr');
+      tr.className = 'calc-row';
+      tr.innerHTML = `
+        <td><input type="number" step="0.1" min="0.1" class="calc-input input-width" placeholder="${isRft ? 'e.g. 10.0' : 'e.g. 18.5'}" aria-label="Width in inches or length in feet"></td>
+        <td><input type="number" step="0.1" min="0.1" class="calc-input input-height" placeholder="${isRft ? '—' : 'e.g. 22.5'}" ${isRft ? 'disabled' : ''} aria-label="Height in inches"></td>
+        <td><input type="number" step="1" min="1" class="calc-input input-qty" value="1" aria-label="Quantity"></td>
+        <td class="calc-row-sqft">0.00 ${isRft ? 'ft' : 'sq.ft'}</td>
+        <td><button type="button" class="calc-remove-btn" onclick="removeCalcRow(this)">Remove</button></td>
+      `;
+      tbody.appendChild(tr);
+      bindRowAutoUpdate(tr);
+    }
+
+    function removeCalcRow(btn) {
+      const isRft = getSelectedSubtype().unit === 'rft';
+      const tbody = document.getElementById('calc-tbody');
+      if (tbody.querySelectorAll('.calc-row').length <= 1) {
+        const row = btn.closest('.calc-row');
+        row.querySelector('.input-width').value = '';
+        row.querySelector('.input-height').value = '';
+        row.querySelector('.input-qty').value = '1';
+        row.querySelector('.calc-row-sqft').textContent = `0.00 ${isRft ? 'ft' : 'sq.ft'}`;
+      } else {
+        btn.closest('.calc-row').remove();
+      }
+      updateSqFtPreviewOnly();
+    }
+
+    function updateSqFtPreviewOnly() {
+      const isRft = getSelectedSubtype().unit === 'rft';
+      const unitLabel = isRft ? 'ft' : 'sq.ft';
+      const rows = document.querySelectorAll('#calc-tbody .calc-row');
+      let grandTotal = 0;
+
+      rows.forEach((row) => {
+        const w = parseFloat(row.querySelector('.input-width').value);
+        const h = parseFloat(row.querySelector('.input-height').value);
+        const q = parseFloat(row.querySelector('.input-qty').value);
+
+        if (isRft) {
+          if (!isNaN(w) && w > 0 && !isNaN(q) && q > 0) {
+            const rf = Math.ceil(w * 2) / 2;
+            const rowTotal = rf * Math.floor(q);
+            grandTotal += rowTotal;
+            row.querySelector('.calc-row-sqft').textContent = `${rowTotal.toFixed(2)} ${unitLabel}`;
+          } else {
+            row.querySelector('.calc-row-sqft').textContent = `0.00 ${unitLabel}`;
+          }
+        } else {
+          if (!isNaN(w) && w > 0 && !isNaN(h) && h > 0 && !isNaN(q) && q > 0) {
+            const wf = inchesToBillableFeet(w);
+            const hf = inchesToBillableFeet(h);
+            const rowTotal = wf * hf * Math.floor(q);
+            grandTotal += rowTotal;
+            row.querySelector('.calc-row-sqft').textContent = `${rowTotal.toFixed(2)} ${unitLabel}`;
+          } else {
+            row.querySelector('.calc-row-sqft').textContent = `0.00 ${unitLabel}`;
+          }
+        }
+      });
+
+      document.getElementById('calc-grand-sqft').textContent = `${grandTotal.toFixed(2)} ${unitLabel}`;
+    }
+
+    function bindRowAutoUpdate(row) {
+      row.querySelectorAll('.calc-input').forEach((input) => {
+        input.addEventListener('input', updateSqFtPreviewOnly);
+      });
+    }
+
+    document.querySelectorAll('#calc-tbody .calc-row').forEach(bindRowAutoUpdate);
+
+    function calculateEstimate() {
+      const errorBox = document.getElementById('calc-error');
+      const moqBox = document.getElementById('calc-moq-box');
+      const summaryBox = document.getElementById('calc-summary-box');
+
+      errorBox.style.display = 'none';
+      moqBox.style.display = 'none';
+      summaryBox.style.display = 'none';
+
+      const selectedSubtype = getSelectedSubtype();
+      const isRft = selectedSubtype.unit === 'rft';
+      const unitLabel = isRft ? 'ft' : 'sq.ft';
+      const rows = document.querySelectorAll('#calc-tbody .calc-row');
+      let grandTotal = 0;
+      let hasValidRow = false;
+
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const wVal = row.querySelector('.input-width').value.trim();
+        const hVal = row.querySelector('.input-height').value.trim();
+        const qVal = row.querySelector('.input-qty').value.trim();
+
+        const w = parseFloat(wVal);
+        const h = parseFloat(hVal);
+        const q = parseFloat(qVal);
+
+        if (isRft) {
+          if (wVal === '' || qVal === '') {
+            errorBox.textContent = `Please enter Length and Quantity for row ${i + 1}.`;
+            errorBox.style.display = 'block';
+            return;
+          }
+          if (isNaN(w) || w <= 0) {
+            errorBox.textContent = `Length in row ${i + 1} must be greater than zero.`;
+            errorBox.style.display = 'block';
+            return;
+          }
+        } else {
+          if (wVal === '' || hVal === '' || qVal === '') {
+            errorBox.textContent = `Please enter Width (Inches), Height (Inches), and Quantity for row ${i + 1}.`;
+            errorBox.style.display = 'block';
+            return;
+          }
+          if (isNaN(w) || w <= 0 || isNaN(h) || h <= 0) {
+            errorBox.textContent = `Width and Height in row ${i + 1} must be greater than zero.`;
+            errorBox.style.display = 'block';
+            return;
+          }
+        }
+
+        if (isNaN(q) || q <= 0 || !Number.isInteger(q)) {
+          errorBox.textContent = `Quantity in row ${i + 1} must be a positive whole number.`;
+          errorBox.style.display = 'block';
+          return;
+        }
+
+        const rowTotal = isRft
+          ? ((Math.ceil(w * 2) / 2) * q)
+          : (inchesToBillableFeet(w) * inchesToBillableFeet(h) * q);
+
+        row.querySelector('.calc-row-sqft').textContent = `${rowTotal.toFixed(2)} ${unitLabel}`;
+        grandTotal += rowTotal;
+        hasValidRow = true;
+      }
+
+      if (!hasValidRow || grandTotal <= 0) {
+        errorBox.textContent = 'Please enter valid measurements to calculate your estimate.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      document.getElementById('calc-grand-sqft').textContent = `${grandTotal.toFixed(2)} ${unitLabel}`;
+
+      let billableUnits = grandTotal;
+      if (!isRft && grandTotal < FRAME_SYSTEM_CONFIG.minOrderSqFt) {
+        billableUnits = FRAME_SYSTEM_CONFIG.minOrderSqFt;
+        moqBox.style.display = 'block';
+      }
+
+      const estimatedAmount = Math.round(billableUnits * selectedSubtype.rate);
+
+      document.getElementById('summary-subtype').textContent = selectedSubtype.label;
+      document.getElementById('summary-area-label').textContent = isRft ? 'Total Length (Billable Feet)' : 'Total Area (Billable Sq.Ft)';
+      document.getElementById('summary-sqft').textContent = `${billableUnits.toFixed(2)} ${isRft ? 'Feet' : 'Sq.Ft'}`;
+      document.getElementById('summary-amount').textContent = `₹${estimatedAmount.toLocaleString('en-IN')}`;
+      summaryBox.style.display = 'block';
+    }
 
     function bindProductEnquiry(defaultProduct) {
       var form = document.getElementById("productEnquiryForm");

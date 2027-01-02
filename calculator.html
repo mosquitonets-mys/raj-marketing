@@ -12,13 +12,13 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Request Custom Mosquito Net Quote in Mysuru | Raj Marketing</title>
-  <meta name="description" content="Request a custom mosquito net quote from Raj Marketing Mysore via WhatsApp or call +91 94830 37385. Prices are under revision.">
+  <title>Price Calculator | Raj Marketing Mysore</title>
+  <meta name="description" content="Estimate mosquito net installation cost with Raj Marketing Mysore price calculator.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#080808">
   <link rel="canonical" href="https://www.rajmarketingmysore.info/calculator.html">
-  <meta property="og:title" content="Request Custom Mosquito Net Quote in Mysuru | Raj Marketing">
-  <meta property="og:description" content="Request a custom mosquito net quote from Raj Marketing Mysore via WhatsApp or call +91 94830 37385. Prices are under revision.">
+  <meta property="og:title" content="Price Calculator | Raj Marketing Mysore">
+  <meta property="og:description" content="Estimate mosquito net installation cost with Raj Marketing Mysore price calculator.">
   <meta property="og:url" content="https://www.rajmarketingmysore.info/calculator.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.rajmarketingmysore.info/images/hero-product.png">
@@ -42,6 +42,10 @@
     .calc-field label { color: #ccc; font-size: 11px; }
     .calc-field input, .calc-field select { width: 100%; padding: 13px; background: #080808; border: 1px solid #444; color: white; font-family: 'Poppins', sans-serif; font-size: 12px; border-radius: 0; }
     .calc-btn { width: 100%; border: none; margin-top: 25px; padding: 16px; background: #25d366; color: #061b0d; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .calc-result { display: none; margin-top: 20px; padding: 20px; background: #080808; border: 1px solid #25d366; }
+    .calc-result.show { display: block; }
+    .calc-result h3 { color: #25d366; font-family: 'Montserrat', sans-serif; font-size: 17px; margin-bottom: 10px; }
+    .calc-result p { color: #ddd; font-size: 13px; line-height: 1.8; white-space: pre-line; }
     .city-phone { color: #25d366; font-weight: 800; }
     @media(max-width: 600px) { .page-hero { padding: 65px 6%; } .page-section { padding: 65px 6%; } .calc-container { padding: 22px 16px; } .calc-grid { grid-template-columns: 1fr; } .calc-field.full { grid-column: auto; } }
   </style>
@@ -72,8 +76,28 @@
 <main>
   <section class="page-hero" id="home">
     <p class="eyebrow">RAJ MARKETING • MYSORE</p>
-    <h1>REQUEST CUSTOM QUOTE</h1>
-    <p>Prices are under revision. Share your details and Raj Marketing will confirm a custom quote for your windows and doors.</p>
+    <h1>PRICE CALCULATOR</h1>
+    <p>Get a rough estimate for your mosquito net installation. Final pricing depends on site measurement and product selection.</p>
+  </section>
+  <section class="page-section" id="estimate">
+    <div class="calc-container">
+      <p class="eyebrow">ESTIMATE TOOL</p>
+      <h2 class="page-heading">Calculate your <span>estimate.</span></h2>
+      <p class="page-intro">This calculator provides an indicative estimate only. Actual charges are confirmed after site inspection.</p>
+      <form id="calcForm">
+        <div class="calc-grid">
+          <div class="calc-field"><label for="netType">Type of Net *</label><select id="netType" required><option value="">Select product</option><option value="500">Velcro System </option><option value="800">Frame System</option><option value="1200">Pleated Net</option><option value="1500">Security Pleated Net</option><option value="1000">Mesh Door System</option><option value="1400">Sliding Mesh </option><option value="1300">Retractable Magnetic Screen</option><option value="900">Window Security Grille</option></select></div>
+          <div class="calc-field"><label for="quantity">Quantity (windows / doors) *</label><input id="quantity" type="number" min="1" value="1" required></div>
+          <div class="calc-field"><label for="visit">Site Visit Required?</label><select id="visit"><option value="0">No</option><option value="1">Yes (add visit charge)</option></select></div>
+          <div class="calc-field"><label for="distance">Distance from Mysore (km)</label><input id="distance" type="number" min="0" value="0"></div>
+        </div>
+        <button type="submit" class="calc-btn">CALCULATE ESTIMATE →</button>
+      </form>
+      <div class="calc-result" id="calcResult">
+        <h3>Estimated Cost</h3>
+        <p id="calcText"></p>
+      </div>
+    </div>
   </section>
   <section class="page-section" id="contact">
     <div class="calc-container">
@@ -131,6 +155,18 @@
 </footer>
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("calcForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const rate = Number(document.getElementById("netType").value || 0);
+    const qty = Number(document.getElementById("quantity").value || 0);
+    const visit = Number(document.getElementById("visit").value || 0);
+    const dist = Number(document.getElementById("distance").value || 0);
+    const productCost = rate * qty;
+    const visitCost = visit ? dist * 15 : 0;
+    const total = productCost + visitCost;
+    document.getElementById("calcText").textContent = `Product estimate: ₹${productCost} (${qty} × ₹${rate})\nVisit charge: ₹${visitCost}\nEstimated total: ₹${total}\n\nNote: This is an indicative estimate only. Final price depends on site measurement.`;
+    document.getElementById("calcResult").classList.add("show");
+  });
   document.getElementById("quoteForm").addEventListener("submit", function(e) {
     e.preventDefault();
     if (!this.reportValidity()) return;

@@ -587,7 +587,7 @@
         "name": "How can I get an estimate in Mysore?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Use the enquiry form on this page, or call / WhatsApp +91 94830 37385, to request a custom quote."
+          "text": "Select your preferred model in the calculator on this page and enter your width, height, and quantity. Call or WhatsApp 9483037385 for a free site measurement and final quotation."
         }
       }
     ]
@@ -670,9 +670,95 @@
     </div>
 
     <!-- Custom quote enquiry: prices under revision -->
+    <!-- Product Estimate Calculator -->
     <section class="calc-section" id="estimate-calculator" aria-labelledby="calc-heading">
       <div class="calc-header">
-        <h2 id="calc-heading">Request Custom Quote via WhatsApp / Call</h2>
+        <h2 id="calc-heading">Get Estimate of This Product</h2>
+        <span class="calc-product-badge">Product: Double Sliding Pleated Nets</span>
+
+        <div class="calc-subtype-wrap">
+          <label for="calc-subtype" class="calc-subtype-label">Subtype</label>
+          <select id="calc-subtype" class="calc-select" aria-label="Select product subtype">
+            <option value="econ_reg">Economic Model – Regular Colour</option>
+            <option value="econ_wood">Economic Model – Woodgrain Colour</option>
+            <option value="prem_wood">Premium Model – Woodgrain Colour</option>
+            <option value="wood_ss_double">Woodgrain SS Pleated – Double Sliding</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-table-wrap">
+        <table class="calc-table" id="calc-table">
+          <thead>
+            <tr>
+              <th>Width (Feet)</th>
+              <th>Height (Feet)</th>
+              <th>Quantity</th>
+              <th>Total Sq.Ft</th>
+              <th style="width: 96px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="calc-tbody">
+            <tr class="calc-row">
+              <td><input type="number" step="0.1" min="0.1" class="calc-input input-width" placeholder="e.g. 6.0" aria-label="Width in feet"></td>
+              <td><input type="number" step="0.1" min="0.1" class="calc-input input-height" placeholder="e.g. 7.0" aria-label="Height in feet"></td>
+              <td><input type="number" step="1" min="1" class="calc-input input-qty" value="1" aria-label="Quantity"></td>
+              <td class="calc-row-sqft">0.00 sq.ft</td>
+              <td><button type="button" class="calc-remove-btn" onclick="removeCalcRow(this)">Remove</button></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" style="text-align: right;">Grand Total Sq.Ft:</td>
+              <td id="calc-grand-sqft">0.00 sq.ft</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" class="btn-add-row" onclick="addCalcRow()">+ Add Row</button>
+        <button type="button" class="btn-calculate" onclick="calculateEstimate()">Calculate</button>
+      </div>
+
+      <div class="calc-error" id="calc-error" role="alert"></div>
+
+      <div class="calc-moq-box" id="calc-moq-box" role="status">
+        Minimum 15 Sq.Ft is considered for this product. Your entered measurement is below 15 Sq.Ft, so the estimated price below is calculated for the minimum 15 Sq.Ft.
+      </div>
+
+      <div class="calc-summary-box" id="calc-summary-box" role="status">
+        <h3>Estimate Summary</h3>
+        <div class="summary-row">
+          <span>Product</span>
+          <strong>Double Sliding Pleated Nets</strong>
+        </div>
+        <div class="summary-row">
+          <span>Subtype</span>
+          <strong id="summary-subtype">Economic Model – Regular Colour</strong>
+        </div>
+        <div class="summary-row">
+          <span>Total Area (Billable Sq.Ft)</span>
+          <strong id="summary-sqft">0.00 Sq.Ft</strong>
+        </div>
+        <div class="summary-total-row">
+          <span class="summary-total-label">Estimated Amount</span>
+          <span class="summary-total-amount" id="summary-amount">₹0</span>
+        </div>
+
+        <div class="calc-disclaimer">
+          Please note: This is only an approximate estimate and not a final quotation. The exact price will be confirmed after our site visit and verification of actual measurements. Our team will inspect your requirements and provide the final quotation.<br><br>
+          For further information, please feel free to contact us.<br><br>
+          Call: <a href="tel:+919483037385">9483037385</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom quote enquiry -->
+    <section class="calc-section" id="quote-enquiry" aria-labelledby="quote-heading">
+      <div class="calc-header">
+        <h2 id="quote-heading">Request Custom Quote via WhatsApp / Call</h2>
         <span class="calc-product-badge">Product: Double Sliding Pleated Nets</span>
       </div>
       <p class="product-tagline">Prices are under revision. Share your details and Raj Marketing will confirm a custom quote. Call or WhatsApp +91 94830 37385.</p>
@@ -747,7 +833,7 @@
             <span>4. How can I get an estimate in Mysore?</span>
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer">Use the enquiry form on this page, or call / WhatsApp +91 94830 37385, to request a custom quote.</div>
+          <div class="faq-answer">Select your preferred model in the calculator on this page and enter your width, height, and quantity. Call or WhatsApp <a href="tel:+919483037385" style="color:#22c55e;text-decoration:none;font-weight:600;">9483037385</a> for a free site measurement and final quotation.</div>
         </div>
       </div>
     </section>
@@ -851,6 +937,152 @@
         });
       });
     })();
+
+    /* Restored product estimate calculator */
+    /* ============================================================
+       ADMIN-CONFIGURABLE RATES (NEVER DISPLAYED TO CUSTOMERS)
+       ============================================================ */
+    const DOUBLE_PLEATED_CONFIG = {
+      subtypes: {
+        econ_reg:       { label: 'Economic Model – Regular Colour',      rate: 500 },
+        econ_wood:      { label: 'Economic Model – Woodgrain Colour',    rate: 570 },
+        prem_wood:      { label: 'Premium Model – Woodgrain Colour',     rate: 590 },
+        wood_ss_double: { label: 'Woodgrain SS Pleated – Double Sliding', rate: 700 }
+      },
+      minOrderSqFt: 15
+    };
+
+    function roundMeasurement(value) {
+      return Math.ceil(value * 2) / 2;
+    }
+
+    // Calculator
+    function addCalcRow() {
+      const tbody = document.getElementById('calc-tbody');
+      const tr = document.createElement('tr');
+      tr.className = 'calc-row';
+      tr.innerHTML = `
+        <td><input type="number" step="0.1" min="0.1" class="calc-input input-width" placeholder="e.g. 6.0" aria-label="Width in feet"></td>
+        <td><input type="number" step="0.1" min="0.1" class="calc-input input-height" placeholder="e.g. 7.0" aria-label="Height in feet"></td>
+        <td><input type="number" step="1" min="1" class="calc-input input-qty" value="1" aria-label="Quantity"></td>
+        <td class="calc-row-sqft">0.00 sq.ft</td>
+        <td><button type="button" class="calc-remove-btn" onclick="removeCalcRow(this)">Remove</button></td>
+      `;
+      tbody.appendChild(tr);
+      bindRowAutoUpdate(tr);
+    }
+
+    function removeCalcRow(btn) {
+      const tbody = document.getElementById('calc-tbody');
+      if (tbody.querySelectorAll('.calc-row').length <= 1) {
+        const row = btn.closest('.calc-row');
+        row.querySelector('.input-width').value = '';
+        row.querySelector('.input-height').value = '';
+        row.querySelector('.input-qty').value = '1';
+        row.querySelector('.calc-row-sqft').textContent = '0.00 sq.ft';
+      } else {
+        btn.closest('.calc-row').remove();
+      }
+      updateSqFtPreviewOnly();
+    }
+
+    function updateSqFtPreviewOnly() {
+      const rows = document.querySelectorAll('#calc-tbody .calc-row');
+      let grandSqFt = 0;
+
+      rows.forEach((row) => {
+        const w = parseFloat(row.querySelector('.input-width').value);
+        const h = parseFloat(row.querySelector('.input-height').value);
+        const q = parseFloat(row.querySelector('.input-qty').value);
+
+        if (!isNaN(w) && w > 0 && !isNaN(h) && h > 0 && !isNaN(q) && q > 0) {
+          const rowSqFt = roundMeasurement(w) * roundMeasurement(h) * Math.floor(q);
+          grandSqFt += rowSqFt;
+          row.querySelector('.calc-row-sqft').textContent = `${rowSqFt.toFixed(2)} sq.ft`;
+        } else {
+          row.querySelector('.calc-row-sqft').textContent = '0.00 sq.ft';
+        }
+      });
+
+      document.getElementById('calc-grand-sqft').textContent = `${grandSqFt.toFixed(2)} sq.ft`;
+    }
+
+    function bindRowAutoUpdate(row) {
+      row.querySelectorAll('.calc-input').forEach((input) => {
+        input.addEventListener('input', updateSqFtPreviewOnly);
+      });
+    }
+
+    document.querySelectorAll('#calc-tbody .calc-row').forEach(bindRowAutoUpdate);
+
+    function calculateEstimate() {
+      const errorBox = document.getElementById('calc-error');
+      const moqBox = document.getElementById('calc-moq-box');
+      const summaryBox = document.getElementById('calc-summary-box');
+
+      errorBox.style.display = 'none';
+      moqBox.style.display = 'none';
+      summaryBox.style.display = 'none';
+
+      const rows = document.querySelectorAll('#calc-tbody .calc-row');
+      let grandSqFt = 0;
+      let hasValidRow = false;
+
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const wVal = row.querySelector('.input-width').value.trim();
+        const hVal = row.querySelector('.input-height').value.trim();
+        const qVal = row.querySelector('.input-qty').value.trim();
+
+        const w = parseFloat(wVal);
+        const h = parseFloat(hVal);
+        const q = parseFloat(qVal);
+
+        if (wVal === '' || hVal === '' || qVal === '') {
+          errorBox.textContent = `Please enter Width, Height, and Quantity for row ${i + 1}.`;
+          errorBox.style.display = 'block';
+          return;
+        }
+        if (isNaN(w) || w <= 0 || isNaN(h) || h <= 0) {
+          errorBox.textContent = `Width and Height in row ${i + 1} must be greater than zero.`;
+          errorBox.style.display = 'block';
+          return;
+        }
+        if (isNaN(q) || q <= 0 || !Number.isInteger(q)) {
+          errorBox.textContent = `Quantity in row ${i + 1} must be a positive whole number.`;
+          errorBox.style.display = 'block';
+          return;
+        }
+
+        const rowSqFt = roundMeasurement(w) * roundMeasurement(h) * q;
+        row.querySelector('.calc-row-sqft').textContent = `${rowSqFt.toFixed(2)} sq.ft`;
+        grandSqFt += rowSqFt;
+        hasValidRow = true;
+      }
+
+      if (!hasValidRow || grandSqFt <= 0) {
+        errorBox.textContent = 'Please enter valid measurements to calculate your estimate.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      document.getElementById('calc-grand-sqft').textContent = `${grandSqFt.toFixed(2)} sq.ft`;
+
+      let billableSqFt = grandSqFt;
+      if (grandSqFt < DOUBLE_PLEATED_CONFIG.minOrderSqFt) {
+        billableSqFt = DOUBLE_PLEATED_CONFIG.minOrderSqFt;
+        moqBox.style.display = 'block';
+      }
+
+      const subtypeKey = document.getElementById('calc-subtype').value;
+      const selected = DOUBLE_PLEATED_CONFIG.subtypes[subtypeKey] || DOUBLE_PLEATED_CONFIG.subtypes.econ_reg;
+      const estimatedAmount = Math.round(billableSqFt * selected.rate);
+
+      document.getElementById('summary-subtype').textContent = selected.label;
+      document.getElementById('summary-sqft').textContent = `${billableSqFt.toFixed(2)} Sq.Ft`;
+      document.getElementById('summary-amount').textContent = `₹${estimatedAmount.toLocaleString('en-IN')}`;
+      summaryBox.style.display = 'block';
+    }
 
     function bindProductEnquiry(defaultProduct) {
       var form = document.getElementById("productEnquiryForm");
