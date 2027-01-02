@@ -718,6 +718,122 @@ button, a {
   }
 }
 
+/* Reserve space for JS-injected chrome and media to limit layout shift. */
+#site-header,
+.header {
+  min-height: 78px;
+}
+
+#site-footer,
+.footer {
+  min-height: 433px;
+}
+
+.hero-image-placeholder picture {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-visual picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 1;
+}
+
+.pd-slide picture,
+.recent-gallery-slide picture,
+.cd-cover-slide picture,
+.dd-cover-slide picture,
+.slide picture {
+  display: block;
+  width: 100%;
+}
+
+.pd-slider-stage,
+.pd-slide {
+  min-height: 320px;
+}
+
+.about-video-area,
+.about-video-track {
+  min-height: 420px;
+}
+
+.recent-gallery-track,
+.recent-gallery-slide {
+  min-height: 240px;
+}
+
+#recent-work .pd-slider-stage,
+#recent-work .pd-slide {
+  min-height: 360px;
+}
+
+.city-video-track,
+.city-video-card video {
+  min-height: 280px;
+}
+
+/* Enlarge carousel dots to a 24px tap target without changing the 8px mark. */
+.pd-dot,
+.city-recent-dots button {
+  box-sizing: border-box !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 8px !important;
+  background-clip: content-box !important;
+  background-origin: content-box !important;
+}
+
+.pd-dot.active {
+  width: 40px !important;
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  #site-header,
+  .header {
+    min-height: 131px;
+  }
+
+  #site-footer,
+  .footer {
+    min-height: 483px;
+  }
+}
+
+@media (max-width: 600px) {
+  #site-header,
+  .header {
+    min-height: 128px;
+  }
+
+  #site-footer,
+  .footer {
+    min-height: 519px;
+  }
+}
+
+@media (max-width: 414px) {
+  #site-footer,
+  .footer {
+    min-height: 618px;
+  }
+}
+
+@media (max-width: 390px) {
+  #site-footer,
+  .footer {
+    min-height: 668px;
+  }
+}
+
 /* ACCESSIBILITY */
 
 a:focus-visible {
