@@ -1,0 +1,190 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: stats
+    //   visitors: { count: int }  — public homepage counter; writes may only +1
+    //   customer_id_seq / dealer_id_seq / order_id_seq / dealer_order_seq:
+    //     { seq: int } — signed-in dashboards increment by 1 (first value 1001)
+    //
+    // Collection: users  Document ID: Firebase Auth uid
+    //   uid, role ('customer'|'dealer'), name, company, phone, email, createdAt
+    //   optional later: customerId, dealerId
+    //   role is set at sign-up and cannot be changed by the account owner
+    //
+    // Collection: enquiries / referrals / customer_messages / dealer_orders
+    //   created by the signed-in owner (uid field); admin updates/deletes
+    //
+    // Collection: dealer_prices  Document ID: product name
+    //   product, pricePerSqft, updatedDate, updatedAt — admin writes
+    //
+    // Admin is the Firebase Auth account rajmarketingmys@gmail.com
+    // ===============================================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'rajmarketingmys@gmail.com';
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isSeqStat(statId) {
+      return statId in [
+        'customer_id_seq',
+        'dealer_id_seq',
+        'order_id_seq',
+        'dealer_order_seq'
+      ];
+    }
+
+    function visitorCount() {
+      return request.resource.data.count;
+    }
+
+    function isValidVisitorCreate() {
+      return request.resource.data.keys().hasOnly(['count'])
+        && visitorCount() is int
+        && visitorCount() == 1;
+    }
+
+    function isValidVisitorIncrement() {
+      return resource.data.count is int
+        && visitorCount() is int
+        && visitorCount() == resource.data.count + 1
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count']);
+    }
+
+    function isValidSeqCreate() {
+      return request.resource.data.keys().hasOnly(['seq'])
+        && request.resource.data.seq is int
+        && request.resource.data.seq == 1001;
+    }
+
+    function previousSeq() {
+      return ('seq' in resource.data && resource.data.seq is int)
+        ? resource.data.seq
+        : 1000;
+    }
+
+    function isValidSeqIncrement() {
+      return request.resource.data.seq is int
+        && request.resource.data.seq == previousSeq() + 1
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seq']);
+    }
+
+    function isValidSignupProfile(userId) {
+      return request.resource.data.keys().hasOnly([
+          'uid', 'role', 'name', 'company', 'phone', 'email', 'createdAt'
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.role in ['customer', 'dealer']
+        && request.resource.data.name is string
+        && request.resource.data.company is string
+        && request.resource.data.phone is string
+        && request.resource.data.email is string
+        && request.resource.data.createdAt is timestamp;
+    }
+
+    function isValidIdOnlyProfile() {
+      return (
+          request.resource.data.keys().hasOnly(['customerId'])
+          && request.resource.data.customerId is string
+        ) || (
+          request.resource.data.keys().hasOnly(['dealerId'])
+          && request.resource.data.dealerId is string
+        );
+    }
+
+    function isValidUser(data) {
+      return (!('uid' in data) || data.uid is string)
+        && (!('role' in data) || data.role in ['customer', 'dealer', 'admin'])
+        && (!('name' in data) || data.name is string)
+        && (!('company' in data) || data.company is string)
+        && (!('phone' in data) || data.phone is string)
+        && (!('email' in data) || data.email is string)
+        && (!('customerId' in data) || data.customerId is string)
+        && (!('dealerId' in data) || data.dealerId is string);
+    }
+
+    function ownerProfileUpdate() {
+      return isValidUser(request.resource.data)
+        && request.resource.data.get('uid', request.auth.uid) == request.auth.uid
+        && request.resource.data.get('role', null) == resource.data.get('role', null)
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['name', 'company', 'phone', 'email', 'customerId', 'dealerId']);
+    }
+
+    function ownsNewDoc() {
+      return isSignedIn() && request.resource.data.uid == request.auth.uid;
+    }
+
+    function ownsExistingDoc() {
+      return isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /stats/{statId} {
+      allow read: if statId == 'visitors' || isSignedIn();
+
+      allow create: if isAdmin()
+        || (statId == 'visitors' && isValidVisitorCreate())
+        || (isSignedIn() && isSeqStat(statId) && isValidSeqCreate());
+
+      allow update: if isAdmin()
+        || (statId == 'visitors' && isValidVisitorIncrement())
+        || (isSignedIn() && isSeqStat(statId) && isValidSeqIncrement());
+
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+
+      allow create: if isAdmin()
+        || (isOwner(userId) && (isValidSignupProfile(userId) || isValidIdOnlyProfile()));
+
+      allow update: if isAdmin()
+        || (isOwner(userId) && ownerProfileUpdate());
+
+      allow delete: if isAdmin();
+    }
+
+    match /enquiries/{enquiryId} {
+      allow create: if ownsNewDoc();
+      allow read: if ownsExistingDoc() || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /referrals/{refId} {
+      allow create: if ownsNewDoc();
+      allow read: if ownsExistingDoc() || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /customer_messages/{msgId} {
+      allow create: if ownsNewDoc();
+      allow read: if ownsExistingDoc() || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /dealer_orders/{orderId} {
+      allow create: if ownsNewDoc();
+      allow read: if ownsExistingDoc() || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /dealer_prices/{productId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

@@ -332,7 +332,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc,
+      getFirestore, collection, doc, setDoc, updateDoc,
       deleteDoc, onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -395,12 +395,10 @@
       }
       currentAdmin = user;
 
-      // Check role in users/{uid}
-      const snap = await getDoc(doc(db, "users", user.uid));
-      const role = snap.exists() ? (snap.data().role || "").toLowerCase() : "";
-      const isAdminEmail = user.email === "rajmarketingmysore@gmail.com"; // change if needed
+      const adminEmail = "rajmarketingmys@gmail.com";
+      const signedInEmail = (user.email || "").toLowerCase();
 
-      if (role !== "admin" && !isAdminEmail) {
+      if (signedInEmail !== adminEmail) {
         pill.textContent = "ACCESS DENIED";
         pill.className = "ad-pill cancelled";
         alert("You do not have admin access.");
